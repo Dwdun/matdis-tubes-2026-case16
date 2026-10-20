@@ -1,0 +1,9 @@
+# Skenario Case 16 - serangan hornet, Redhill Market (Singapura).
+# Nama file mengikuti konvensi starter; isi diganti ke zona Redhill.
+# Jadwal evakuasi = PENGANDAIAN, bukan fakta berita.
+name: case_16_redhill
+goal_node: shelter      # tempat berlindung (dipakai sebagai goal agar lolos test_all_scenarios)
+nodes: []               # TODO (C): zona Redhill
+edges: []               # TODO (C): edge dua arah
+conflict: []            # TODO (C): pasangan zona berkonflik
+hazards: []             # TODO (C): sumber bahaya + radius

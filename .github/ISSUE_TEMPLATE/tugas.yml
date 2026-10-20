@@ -1,0 +1,21 @@
+name: Tugas
+description: Satu unit pekerjaan untuk satu peran
+labels: ["tugas"]
+body:
+  - type: dropdown
+    id: peran
+    attributes:
+      label: Peran
+      options: ["A - integrator", "B - algoritma", "C - data & dokumen", "D - GUI"]
+    validations:
+      required: true
+  - type: textarea
+    id: deskripsi
+    attributes:
+      label: Deskripsi
+    validations:
+      required: true
+  - type: textarea
+    id: selesai
+    attributes:
+      label: Kriteria selesai
