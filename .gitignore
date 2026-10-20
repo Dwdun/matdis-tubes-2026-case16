@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Output & referensi (PDF paper berhak cipta, jangan di-push)
+output/*
+!output/.gitkeep
+ref/*
+!ref/.gitkeep
+*.pdf
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*

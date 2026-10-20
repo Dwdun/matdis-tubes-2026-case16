@@ -1,0 +1,10 @@
+# Ganti placeholder dengan username GitHub tiap orang.
+# A = integrator, B = algoritma, C = data & dokumen, D = GUI
+/core/        @USERNAME_A
+/scripts/     @USERNAME_A
+/.github/     @USERNAME_A
+/algorithms/  @USERNAME_B
+/cases/       @USERNAME_C
+/docs/        @USERNAME_C
+/tracer/      @USERNAME_D
+/visualizer/  @USERNAME_D
