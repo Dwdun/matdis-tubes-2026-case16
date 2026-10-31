@@ -1,0 +1,195 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram name="Fishbone" id="TC1sQXT_jeaO0xLY2fvH">
+    <mxGraphModel dx="4239" dy="1146" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fishbone-3" edge="1" parent="1" source="idRwb5LZP7NIZaEPQwzW-1" style="endArrow=block;endFill=1;html=1;strokeWidth=5;strokeColor=#23445D;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="650" as="sourcePoint" />
+            <mxPoint x="1640" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fishbone-4" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=20;fillColor=#23445D;strokeColor=none;fontColor=#FFFFFF;fontSize=15;spacingLeft=30;spacingRight=40;" value="&lt;div&gt;&lt;b style=&quot;font-size: 16px;&quot;&gt;RISIKO KESELAMATAN PEJALAN KAKI&lt;/b&gt;&lt;br style=&quot;font-size: 16px;&quot;&gt;&lt;br style=&quot;font-size: 16px;&quot;&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;Saat insiden tawon di koridor publik sekitar Redhill Market&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="240" width="340" x="1640" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-5" edge="1" parent="1" source="fishbone-6" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#23445D;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="340" y="150" as="sourcePoint" />
+            <mxPoint x="640" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fishbone-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=none;fontColor=#FFFFFF;fontSize=14;" value="&lt;b&gt;Keberadaan Sarang&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="240" x="220" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Sarang berada pada pohon di dekat jalur pejalan kaki." vertex="1">
+          <mxGeometry height="56" width="330" x="50" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Tawon keluar dari sarang dan menyerang orang di sekitar jalur." vertex="1">
+          <mxGeometry height="56" width="330" x="110" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Lokasi sarang berdekatan dengan area yang digunakan masyarakat" vertex="1">
+          <mxGeometry height="56" width="330" x="150" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-13" edge="1" parent="1" source="fishbone-14" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#23445D;exitX=0.473;exitY=0.949;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="820" y="150" as="sourcePoint" />
+            <mxPoint x="1120" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fishbone-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=none;fontColor=#FFFFFF;fontSize=14;" value="&lt;b&gt;Kondisi Lingkungan&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="240" x="700" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Lokasi berada dekat pasar dan food centre." vertex="1">
+          <mxGeometry height="56" width="330" x="500" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Area ramai oleh aktivitas masyarakat." vertex="1">
+          <mxGeometry height="56" width="330" x="566" y="299" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Insiden terjadi pada siang hari pukul 13.00" vertex="1">
+          <mxGeometry height="56" width="330" x="620" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Keberadaan sarang tidak mudah diketahui oleh orang yang melintas. &lt;strong&gt;(Asumsi)&lt;/strong&gt;" vertex="1">
+          <mxGeometry height="56" width="330" x="677" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-22" edge="1" parent="1" source="fishbone-23" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#23445D;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1300" y="150" as="sourcePoint" />
+            <mxPoint x="1600" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fishbone-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=none;fontColor=#FFFFFF;fontSize=14;" value="&lt;b&gt;Fasilitas dan Akses&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="240" x="1180" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur berada di antara Block 78 Redhill Lane dan SPBU Shell." vertex="1">
+          <mxGeometry height="56" width="330" x="990" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur digunakan sebagai akses pejalan kaki." vertex="1">
+          <mxGeometry height="56" width="330" x="1050" y="299" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur berdekatan dengan pasar, permukiman, SPBU, dan area parkir." vertex="1">
+          <mxGeometry height="56" width="330" x="1100" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Lebar dan kapasitas jalur tidak dijelaskan dalam berita. &lt;strong&gt;(Keterbatasan data)&lt;/strong&gt;" vertex="1">
+          <mxGeometry height="56" width="330" x="1158" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-30" edge="1" parent="1" source="fishbone-31" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#23445D;exitX=0.48;exitY=0.05;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="340" y="1150" as="sourcePoint" />
+            <mxPoint x="640" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fishbone-31" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=none;fontColor=#FFFFFF;fontSize=14;" value="&lt;b&gt;Manusia&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="240" x="220" y="1155" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Pejalan kaki berada di sekitar lokasi sarang ketika kejadian berlangsung." vertex="1">
+          <mxGeometry height="56" width="330" x="250" y="662" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang-orang berusaha menjauh ketika tawon menyerang." vertex="1">
+          <mxGeometry height="56" width="330" x="200" y="746" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Seorang lansia dilaporkan terjatuh ketika menyelamatkan diri." vertex="1">
+          <mxGeometry height="56" width="330" x="160" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Seorang perempuan lansia dilaporkan mengalami serangan tawon" vertex="1">
+          <mxGeometry height="56" width="330" x="80" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="kepanikan menyebabkan pergerakan masyarakat menjadi tidak teratur. &lt;strong&gt;(Interpretasi)&lt;/strong&gt;" vertex="1">
+          <mxGeometry height="56" width="330" x="20" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-39" edge="1" parent="1" source="fishbone-40" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#23445D;exitX=0.542;exitY=0.1;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="820" y="1150" as="sourcePoint" />
+            <mxPoint x="1120" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fishbone-40" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=none;fontColor=#FFFFFF;fontSize=14;" value="&lt;b&gt;&amp;nbsp;Informasi dan Peringatan&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="240" x="700" y="1155" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-41" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Koordinat pasti sarang tidak tersedia dalam berita, lokasi diperkirakan berdasarkan deskripsi, foto, dan peta. &lt;b&gt;(keterbatasan data)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="330" x="730" y="662" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-42" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Radius pertahanan tawon pada lokasi kejadian tidak tersedia dalam berita. &lt;b&gt;(keterbatasan data)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="330" x="690" y="746" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-43" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Tidak tersedia informasi mengenai batas area berbahaya. (&lt;b&gt;keterbatasan data)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="330" x="640" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-44" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jumlah orang pada setiap area tidak diketahui &lt;b&gt;(keterbatasan data)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="330" x="590" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="fishbone-46" edge="1" parent="1" source="fishbone-47" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#23445D;exitX=0.532;exitY=0.053;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1300" y="1150" as="sourcePoint" />
+            <mxPoint x="1600" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fishbone-47" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=none;fontColor=#FFFFFF;fontSize=14;" value="&lt;b&gt;Penanganan Awal&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="240" x="1180" y="1155" as="geometry" />
+        </mxCell>
+        <mxCell id="idRwb5LZP7NIZaEPQwzW-2" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeWidth=5;strokeColor=#23445D;" target="idRwb5LZP7NIZaEPQwzW-1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="650" as="sourcePoint" />
+            <mxPoint x="1640" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="idRwb5LZP7NIZaEPQwzW-1" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=20;fillColor=#23445D;strokeColor=none;fontColor=#FFFFFF;fontSize=15;spacingLeft=30;spacingRight=40;" value="" vertex="1">
+          <mxGeometry height="184" width="160" x="-70" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="IyOFVrTBIth_yGt9Su54-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Masyarakat perlu diarahkan untuk menjauh dari sarang." vertex="1">
+          <mxGeometry height="56" width="330" x="1200" y="678" as="geometry" />
+        </mxCell>
+        <mxCell id="IyOFVrTBIth_yGt9Su54-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Area diamankan setelah kejadian diketahui." vertex="1">
+          <mxGeometry height="56" width="330" x="1150" y="774" as="geometry" />
+        </mxCell>
+        <mxCell id="IyOFVrTBIth_yGt9Su54-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Berita tidak menjelaskan pembagian zona dan mekanisme pengosongan wilayah&amp;nbsp;&lt;b&gt;(keterbatasan data)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="330" x="1100" y="864" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Skenario" id="lP0jfyKFAI0OVTMZ2v4S">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1500" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="skenario-2" parent="1" style="whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=#FFFFFF;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="Skenario" vertex="1">
+          <mxGeometry height="34" width="150" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-3" parent="1" style="whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=#FFFFFF;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="Kondisi" vertex="1">
+          <mxGeometry height="34" width="380" x="190" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-4" parent="1" style="whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=#FFFFFF;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="Pertanyaan yang dijawab" vertex="1">
+          <mxGeometry height="34" width="380" x="570" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-6" parent="1" style="whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#C3CAD5;fontSize=12;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" value="&lt;b&gt;S0&lt;/b&gt;&lt;br&gt;sarang tenang" vertex="1">
+          <mxGeometry height="90" width="150" x="40" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-7" parent="1" style="whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#C3CAD5;fontSize=12;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" value="Belum ada event. Hanya Aturan 1 (zona yang melewati jalur sempit yang sama tidak boleh bergerak bersamaan)." vertex="1">
+          <mxGeometry height="90" width="380" x="190" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-8" parent="1" style="whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#C3CAD5;fontSize=12;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" value="Berapa sesi (warna) minimal pada kondisi normal?" vertex="1">
+          <mxGeometry height="90" width="380" x="570" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-10" parent="1" style="whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C3CAD5;fontSize=12;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" value="&lt;b&gt;S1&lt;/b&gt;&lt;br&gt;sarang terganggu" vertex="1">
+          <mxGeometry height="90" width="150" x="40" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-11" parent="1" style="whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C3CAD5;fontSize=12;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" value="Event pada langkah ke-t, zona dalam radius R dari Hazard H1 saling berkonflik." vertex="1">
+          <mxGeometry height="90" width="380" x="190" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-12" parent="1" style="whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C3CAD5;fontSize=12;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" value="Berapa sesi bertambah setelah event? Zona mana yang warnanya berubah?" vertex="1">
+          <mxGeometry height="90" width="380" x="570" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-14" parent="1" style="whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#C3CAD5;fontSize=12;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" value="&lt;b&gt;S2&lt;/b&gt;&lt;br&gt;radius lebih besar (what-if)" vertex="1">
+          <mxGeometry height="90" width="150" x="40" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-15" parent="1" style="whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#C3CAD5;fontSize=12;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" value="Sama dengan S1, tetapi radius R diperbesar (misal. 1,5× atau 2× R)." vertex="1">
+          <mxGeometry height="90" width="380" x="190" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="skenario-16" parent="1" style="whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#C3CAD5;fontSize=12;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" value="Seberapa sensitif jumlah sesi terhadap radius, yang angkanya tidak pasti?" vertex="1">
+          <mxGeometry height="90" width="380" x="570" y="294" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
