@@ -1,1 +1,1 @@
-"""Registri algoritma: daftarkan Greedy, Welsh-Powell dinamis, DSATUR, RLF."""
+"""Registri algoritma: daftarkan Greedy dan DSATUR (lingkup perbandingan tim)."""

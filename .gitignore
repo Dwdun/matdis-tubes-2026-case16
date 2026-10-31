@@ -12,6 +12,7 @@ output/*
 ref/*
 !ref/.gitkeep
 *.pdf
+/ref *.docx
 
 # Editor / OS
 .vscode/
@@ -19,3 +20,4 @@ ref/*
 .DS_Store
 Thumbs.db
 ~$*
+.tmp_*/

@@ -1,10 +1,32 @@
-# Ganti placeholder dengan username GitHub tiap orang.
-# A = integrator, B = algoritma, C = data & dokumen, D = GUI
-/core/        @USERNAME_A
-/scripts/     @USERNAME_A
-/.github/     @USERNAME_A
-/algorithms/  @USERNAME_B
-/cases/       @USERNAME_C
-/docs/        @USERNAME_C
-/tracer/      @USERNAME_D
-/visualizer/  @USERNAME_D
+# Ganti @ORANG1 .. @ORANG4 dengan username GitHub masing-masing.
+# Orang 1: fishbone, parser, loader, denah 3D | Orang 2: graf 2D dan halaman web, graf uji, tes integrasi, kliping
+# Orang 3: kelas dasar, DSATUR, model graf, tracer, benchmark, README | Orang 4: Greedy, runner, node dan peta, data bangunan
+# Pola yang lebih bawah menang atas yang lebih atas.
+/.github/                               @ORANG1
+/README.md                              @ORANG3
+/scripts/                               @ORANG3
+/scripts/osm_to_meters.py               @ORANG4
+/core/                                  @ORANG3
+/core/coloring_runner.py                @ORANG4
+/algorithms/                            @ORANG3
+/algorithms/coloring/greedy_coloring.py @ORANG4
+/tracer/                                @ORANG3
+/cases/                                 @ORANG4
+/cases/fishbone_parser.py               @ORANG1
+/cases/scenario_loader.py               @ORANG1
+/cases/fixtures/                        @ORANG1
+/cases/benchmarks/                      @ORANG2
+/visualizer/                            @ORANG2
+/visualizer/static/scene3d.js           @ORANG1
+/visualizer/static/demo3d.html          @ORANG1
+/visualizer/static/vendor/              @ORANG1
+/docs/                                  @ORANG4
+/docs/fishbone/                         @ORANG1
+/docs/model/                            @ORANG4
+/docs/riset/                            @ORANG3
+/docs/riset/kliping_berita.md           @ORANG2
+/ref/README.md                          @ORANG2
+/tests/                                 @ORANG3
+/tests/test_pipeline.py                 @ORANG2
+/tests/test_fishbone_parser.py          @ORANG1
+/tests/test_scenario_loader.py          @ORANG1
