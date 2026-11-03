@@ -53,7 +53,7 @@ Urutan menurut ketergantungan, tanpa tanggal.
 
 | Wajib | Sebaiknya | Opsional |
 |---|---|---|
-| Minimal 20 node dari fishbone bertag, parser, loader, Greedy dan DSATUR valid, runner dinamis `local_repair`, trace JSON, graf 2D di halaman web | `full_recolor` sebagai pembanding, skenario S1a/S1b/S2, graf uji, tabel metrik | Denah 3D dari bangunan OpenStreetMap, `node_trigger` dengan mode `neighbors`/`locked`, grafik perbandingan di tampilan web |
+| Minimal 20 node dari fishbone bertag, parser, loader, Greedy dan DSATUR valid, runner dinamis `local_repair`, trace JSON, graf 2D di halaman web | `full_recolor` sebagai pembanding, skenario S1/S2, graf uji, tabel metrik | Denah 3D dari bangunan OpenStreetMap, `node_trigger` dengan mode `neighbors`/`locked`, grafik perbandingan di tampilan web |
 
 ## 5. Hal yang belum jelas
 
@@ -67,7 +67,7 @@ Urutan menurut ketergantungan, tanpa tanggal.
 ### Perlu keputusan tim
 
 5. **Starter kit.** *Sudah diputuskan:* tidak ada, jadi `coloring_base`, `ConflictModel`, dan registry dirancang sendiri.
-6. **Nilai radius.** Radius pertahanan sarang (±3 m) dan radius jarak aman orang adalah dua hal yang berbeda. Skenario S1a/S1b/S2 memisahkannya.
+6. **Nilai radius.** Radius pertahanan sarang (±3 m, data pembanding) berbeda dari radius yang dipakai laporan (R = 35 m, perkiraan jarak aman dari peta). Pada R = 3 m tidak ada zona yang terkena (zona terdekat ±19 m), jadi model memakai R = 35 m (S1) dan R = 40 m (S2).
 7. **Definisi jalur sempit.** Laporan menulis ≤2,5 m di satu tempat dan ≤3 m di tempat lain.
 8. **Pemetaan orang ke peran** dan username GitHub.
 9. **Letak titik acuan koordinat.** *Sudah diputuskan:* satu titik lintang-bujur dari OpenStreetMap (`ref_lat`, `ref_lon`), dipilih Orang 4.

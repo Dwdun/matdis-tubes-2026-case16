@@ -60,7 +60,7 @@ Halaman web (Orang 2) memanggil keduanya dari satu pengendali. Teknologi: HTML, 
 
 | Dari | Ke | Berkas |
 |---|---|---|
-| Orang 4 | Orang 1 | Daftar node dan tabel sisi dengan tanda sempit atau lebar ([daftar_node_v1.md](../docs/model/daftar_node_v1.md), ditulis jadi tag di fishbone) |
+| Orang 4 | Orang 1 | Daftar node dan tabel sisi dengan tanda sempit atau lebar ([daftar_node_v2.md](../docs/model/daftar_node_v2.md), ditulis jadi tag di fishbone) |
 | Orang 4 | Orang 1, 2 | `docs/model/osm_redhill.json` (bangunan dalam meter dari titik acuan) |
 | Orang 1 | semua | `cases/fixtures/mini.yaml`, `mini.drawio`, `osm_mini.json` |
 | Orang 3 | Orang 1, 2 | `cases/fixtures/contoh_trace.json` (trace contoh), lalu trace nyata |
@@ -74,7 +74,7 @@ Halaman web (Orang 2) memanggil keduanya dari satu pengendali. Teknologi: HTML, 
 **Tujuan.** Satu kasus kecil sebagai kontrak hidup: dipakai parser, model graf, runner, dan kedua tampilan sebelum data nyata siap.
 
 **Langkah.**
-1. Buat `cases/fixtures/mini.drawio` berisi sekitar 6 zona `Z01` sampai `Z06`, satu `T01` (`kind=tujuan`), satu `H01`, satu `EV1`, dan skenario `S0` dan `S1a`. Sertakan minimal satu jalur sempit dan satu jalur lebar. `#meta` berisi `ref_lat` dan `ref_lon` (nilai contoh).
+1. Buat `cases/fixtures/mini.drawio` berisi sekitar 6 zona `Z01` sampai `Z06`, satu `T01` (`kind=tujuan`), satu `H01`, satu `EV1`, dan skenario `S0` dan `S1`. Sertakan minimal satu jalur sempit dan satu jalur lebar. `#meta` berisi `ref_lat` dan `ref_lon` (nilai contoh).
 2. Atur koordinat supaya perhitungan mudah: `H01` di (0,0), tiga zona berjarak kurang dari 3 m, tiga zona lebih jauh. Dengan radius 3 m, event menambah tiga sisi baru (klik antar tiga zona dekat).
 3. Hitung tangan YAML yang diharapkan, simpan sebagai `cases/fixtures/mini.yaml`.
 4. Buat `cases/fixtures/osm_mini.json` berisi dua tiga bangunan kotak sederhana dalam meter, untuk menguji `Scene3D`.
@@ -93,7 +93,7 @@ Halaman web (Orang 2) memanggil keduanya dari satu pengendali. Teknologi: HTML, 
 3. Tambahkan tag menurut pemetaan tulang:
    - Informasi dan Peringatan: `#meta` (termasuk `ref_lat`, `ref_lon`), `#rule R1`, `#rule R2`.
    - Keberadaan Sarang: `#hazard H01` (pos diisi nanti), `#event EV1`.
-   - Penanganan Awal: `#scenario S0`, `S1a`, `S1b`, `S2` (bagian 6 standar).
+   - Penanganan Awal: `#scenario S0`, `S1`, `S2` (bagian 6 standar).
 4. Simpan **tanpa kompresi** (File, Properties, matikan Compressed).
 
 **Hasil.** `docs/fishbone/case16_usecase_tagged.drawio`.
@@ -301,7 +301,7 @@ Tabel tracing manual DSATUR (langkah, node, saturasi, derajat, warna, alasan) pa
 
 **Tujuan.** Satu tempat untuk semua angka dan asal-usulnya.
 
-Buat `docs/riset/inventaris_data.md` dengan kolom: data, nilai, sumber dan tanggal akses, basis (`fakta`, `data_tambahan`, `asumsi`). Isi minimal: radius pertahanan sarang 2 sampai 4 m (leaflet Landkreis Northeim, spesies pembanding), pagar pengaman sekitar 5 m (leaflet yang sama), jam kejadian dan perbedaan antar sumber, jumlah korban, imbauan, serta nilai asumsi tim: step `t`, radius S1a/S1b/S2, batas lebar jalur sempit (satu angka).
+Buat `docs/riset/inventaris_data.md` dengan kolom: data, nilai, sumber dan tanggal akses, basis (`fakta`, `data_tambahan`, `asumsi`). Isi minimal: radius pertahanan sarang 2 sampai 4 m (leaflet Landkreis Northeim, spesies pembanding), pagar pengaman sekitar 5 m (leaflet yang sama), jam kejadian dan perbedaan antar sumber, jumlah korban, imbauan, serta nilai asumsi tim: step `t`, radius S1/S2, batas lebar jalur sempit (satu angka).
 **Selesai bila.** Tidak ada angka tanpa sumber atau label asumsi.
 
 ### 3.11 Laporan bab 3 landasan teori (2)
@@ -350,7 +350,7 @@ Isi 3.1 Teori Graf (graf, simpul, sisi, derajat, graf tak berarah sederhana) dan
 4. Serahkan ke Orang 1 sebagai teks atau docx. Daftar nama dulu, koordinat menyusul.
 
 **Selesai bila.** Sekurangnya 20 zona, tiap baris punya basis.
-**Status.** Daftar versi 1 sudah ada di `docs/model/daftar_node_v1.md`: 23 zona berwarna, dan Z17 dipilih sebagai tempat berlindung (`T01`).
+**Status.** Daftar versi 2 sudah ada di `docs/model/daftar_node_v2.md`: 24 zona berwarna (Z17 menjadi `T01`), 21 sisi sempit, dan R = 35 m. Koordinat belum ada.
 
 ### 4.4 Koordinat dan peta (4)
 
@@ -364,7 +364,7 @@ Isi 3.1 Teori Graf (graf, simpul, sisi, derajat, graf tak berarah sederhana) dan
 
 ### 4.5 Tanda sempit atau lebar pada tiap sisi (2)
 
-Tandai tiap jalur fisik di tabel `docs/model/daftar_node_v1.md` (kolom **Sempit?**) dengan `ya` atau `tidak`, plus lebar perkiraan dalam meter bila bisa. Jalur sempit berkonflik, jalur lebar tidak (sebelum event radius). Diserahkan ke Orang 1 untuk ditulis sebagai `#edge`.
+Tandai tiap jalur fisik di `docs/model/daftar_node_v2.md`. Versi 2 sudah memuat 21 jalur sempit; sisa pekerjaan hanya jalur lebar (opsional, untuk denah 3D) dan lebar perkiraan. Diserahkan ke Orang 1 untuk ditulis sebagai `#edge`.
 **Menunggu.** 4.4, dan batas lebar jalur sempit dari inventaris data (3.10).
 
 ### 4.6 Data bangunan OpenStreetMap (3)

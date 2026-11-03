@@ -7,7 +7,7 @@ Gambaran urutan dan sambungan antar tugas. Angka dalam kurung adalah nomor tugas
 ```
 A. DATA DASAR
 │
-├── Orang 4: daftar node ........................... docs/model/daftar_node_v1.md        (4.3)
+├── Orang 4: daftar node ........................... docs/model/daftar_node_v2.md        (4.3)
 │     ├── tandai 27 jalur: sempit atau lebar ........ (4.5)
 │     ├── titik acuan + lintang-bujur zona, T01, H01  (4.4)
 │     └── skrip osm_to_meters ───────────────► posisi tiap zona dalam meter (pos)       (4.4, 4.6)

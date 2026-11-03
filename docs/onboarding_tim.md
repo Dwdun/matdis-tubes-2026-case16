@@ -8,4 +8,4 @@ Lihat README.md untuk cara jalan. Aturan kerja: main dilindungi, semua perubahan
 - [Breakdown implementasi](breakdown_implementasi.md)
 - [Tugas per orang (rinci)](tugas_per_orang.md)
 - [Alur kerja dari awal sampai akhir](alur_kerja.md)
-- [Daftar node versi 1](model/daftar_node_v1.md)
+- [Daftar node versi 2](model/daftar_node_v2.md)
