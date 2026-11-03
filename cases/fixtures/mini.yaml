@@ -1,0 +1,32 @@
+# Fixture mini: dihitung tangan dari mini.drawio. Rujukan hasil parser (bagian 7 standar).
+meta: {case_id: mini, title: "Fixture mini", version: "0.1", ref_lat: 1.285, ref_lon: 103.807}
+goal_node: T01
+nodes:
+  - {id: Z01, label: "Dekat sarang utara", kind: zone, pos: [1.0, 0.0], basis: asumsi, src: "m-Z01"}
+  - {id: Z02, label: "Dekat sarang barat", kind: zone, pos: [-1.5, 1.5], basis: asumsi, src: "m-Z02"}
+  - {id: Z03, label: "Dekat sarang selatan", kind: zone, pos: [0.0, 2.5], basis: asumsi, src: "m-Z03"}
+  - {id: Z04, label: "Simpang timur", kind: zone, pos: [8.0, 0.0], basis: asumsi, src: "m-Z04"}
+  - {id: Z05, label: "Pojok tenggara", kind: zone, pos: [8.0, 8.0], basis: asumsi, src: "m-Z05"}
+  - {id: Z06, label: "Pojok barat daya", kind: zone, pos: [-6.0, 8.0], basis: asumsi, src: "m-Z06"}
+  - {id: T01, label: "Tempat berlindung", kind: tujuan, pos: [16.0, 8.0], basis: asumsi, src: "m-T01"}
+edges:
+  - {a: Z01, b: Z02, narrow: tidak, width: 4.0, basis: asumsi, src: "m-e1"}
+  - {a: Z02, b: Z03, narrow: tidak, width: 6.0, basis: asumsi, src: "m-e2"}
+  - {a: Z01, b: Z04, narrow: ya, width: 2.0, basis: asumsi, src: "m-e3"}
+  - {a: Z03, b: Z04, narrow: ya, width: 2.5, basis: asumsi, src: "m-e4"}
+  - {a: Z04, b: Z05, narrow: ya, width: 2.0, basis: asumsi, src: "m-e5"}
+  - {a: Z05, b: Z06, narrow: tidak, width: 5.0, basis: asumsi, src: "m-e6"}
+  - {a: Z02, b: Z06, narrow: ya, width: 2.5, basis: asumsi, src: "m-e7"}
+  - {a: Z05, b: T01, narrow: tidak, width: 6.0, basis: asumsi, src: "m-e8"}
+conflict:
+  - {a: Z01, b: Z04, rule: R1}
+  - {a: Z03, b: Z04, rule: R1}
+  - {a: Z04, b: Z05, rule: R1}
+  - {a: Z02, b: Z06, rule: R1}
+hazards:
+  - {id: H01, pos: [0.0, 0.0], basis: asumsi, src: "m-hazard"}
+events:
+  - {id: EV1, type: hazard_disturbed, target: H01, step: 3, radius: 3.0, rule: R2, basis: asumsi, src: "m-event"}
+scenarios:
+  - {id: S0, events: []}
+  - {id: S1, events: [EV1], radius: 3.0}
