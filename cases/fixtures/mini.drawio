@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net" pages="1">
+  <diagram name="Fixture mini" id="mini-fixture">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1300" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="m-title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#BFBFBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Fixture mini Case 16: enam zona, satu tempat berlindung, satu sarang. Dipakai parser, model graf, runner, dan tampilan sebelum data nyata siap." vertex="1">
+          <mxGeometry height="40" width="1200" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m-meta" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Informasi dan Peringatan: titik acuan peta (nilai contoh).&lt;br&gt;#meta case_id=mini title=&quot;Fixture mini&quot; version=0.1 ref_lat=1.285 ref_lon=103.807" vertex="1">
+          <mxGeometry height="80" width="380" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="m-rules" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur sempit membuat dua zona berkonflik; zona dalam radius bahaya saling berkonflik setelah event.&lt;br&gt;#rule id=R1 type=jalur_sempit narrow_max=3.0&lt;br&gt;#rule id=R2 type=radius_bahaya" vertex="1">
+          <mxGeometry height="80" width="380" x="440" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="m-hazard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Keberadaan Sarang: sarang berada di titik acuan.&lt;br&gt;#hazard id=H01 pos=0.0,0.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="400" x="840" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="m-event" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Sarang terganggu pada step 3 dan zona dalam radius 3 m saling berkonflik.&lt;br&gt;#event id=EV1 type=hazard_disturbed target=H01 step=3 radius=3.0 rule=R2 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="400" x="840" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="m-scen" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Penanganan Awal: dua skenario untuk dibandingkan.&lt;br&gt;#scenario id=S0 events=none label=&quot;Sarang tenang&quot; basis=asumsi&lt;br&gt;#scenario id=S1 events=EV1 radius=3.0 label=&quot;Sarang terganggu&quot; basis=asumsi" vertex="1">
+          <mxGeometry height="100" width="380" x="440" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="m-Z01" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di dekat sarang utara dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z01 label=&quot;Dekat sarang utara&quot; kind=zone pos=1.0,0.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="40" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="m-Z02" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di dekat sarang barat dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z02 label=&quot;Dekat sarang barat&quot; kind=zone pos=-1.5,1.5 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="340" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="m-Z03" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di dekat sarang selatan dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z03 label=&quot;Dekat sarang selatan&quot; kind=zone pos=0.0,2.5 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="640" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="m-Z04" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di simpang timur dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z04 label=&quot;Simpang timur&quot; kind=zone pos=8.0,0.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="940" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="m-Z05" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di pojok tenggara dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z05 label=&quot;Pojok tenggara&quot; kind=zone pos=8.0,8.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="40" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="m-Z06" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di pojok barat daya dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z06 label=&quot;Pojok barat daya&quot; kind=zone pos=-6.0,8.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="340" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="m-T01" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang yang dievakuasi menuju tempat berlindung.&lt;br&gt;#node id=T01 label=&quot;Tempat berlindung&quot; kind=tujuan pos=16.0,8.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="640" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="m-e1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur lebar: kedua zona tidak berkonflik.&lt;br&gt;#edge a=Z01 b=Z02 narrow=tidak width=4.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="40" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="m-e2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur lebar: kedua zona tidak berkonflik.&lt;br&gt;#edge a=Z02 b=Z03 narrow=tidak width=6.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="340" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="m-e3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur sempit: kedua zona tidak boleh bergerak bersamaan.&lt;br&gt;#edge a=Z01 b=Z04 narrow=ya width=2.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="640" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="m-e4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur sempit: kedua zona tidak boleh bergerak bersamaan.&lt;br&gt;#edge a=Z03 b=Z04 narrow=ya width=2.5 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="940" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="m-e5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur sempit: kedua zona tidak boleh bergerak bersamaan.&lt;br&gt;#edge a=Z04 b=Z05 narrow=ya width=2.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="40" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="m-e6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur lebar: kedua zona tidak berkonflik.&lt;br&gt;#edge a=Z05 b=Z06 narrow=tidak width=5.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="340" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="m-e7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur sempit: kedua zona tidak boleh bergerak bersamaan.&lt;br&gt;#edge a=Z02 b=Z06 narrow=ya width=2.5 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="640" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="m-e8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Jalur lebar: kedua zona tidak berkonflik.&lt;br&gt;#edge a=Z05 b=T01 narrow=tidak width=6.0 basis=asumsi" vertex="1">
+          <mxGeometry height="80" width="280" x="940" y="640" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

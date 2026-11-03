@@ -90,10 +90,10 @@ Nilai yang diizinkan:
 
 Konvensi:
 
-- **ID:** zona `Z01`..`Z99` (dua digit), tujuan `T01`, hazard `H01`, event `EV1`, skenario `S0`, `S1a`, ... ID unik di seluruh berkas.
+- **ID:** zona `Z01`..`Z99` (dua digit), tujuan `T01`, hazard `H01`, event `EV1`, skenario `S0`, `S1`, `S2` ID unik di seluruh berkas.
 - **Koordinat:** `pos=x,y` dalam **meter** dari titik acuan `#meta ref_lat` dan `ref_lon` (lintang dan bujur dari OpenStreetMap). x ke timur, y ke selatan (sama dengan template PDF onboarding). Titik acuan yang sama dipakai untuk mengubah bangunan OpenStreetMap ke meter, supaya node sejajar dengan bangunan di denah 3D.
 - **Basis:** `fakta` hanya bila bisa ditunjuk ke sumber. Bila ragu, tulis `asumsi`.
-- **Jarak antar node:** disarankan 5 sampai 15 m. Radius pertahanan sarang hanya sekitar 2 sampai 4 m (data pembanding), jadi node terlalu jarang membuat radius tidak berpengaruh.
+- **Jarak antar node:** disarankan 5 sampai 15 m. Radius bahaya yang dipakai R = 35 m, jadi jarak node yang terlalu jauh dari sarang membuat radius tidak berpengaruh.
 
 ## 4. Aturan konflik menjadi sisi
 
@@ -120,9 +120,10 @@ Metrik tiap step: `n_colors`, `recolored` (node yang berganti warna), `valid`, `
 | ID | Kondisi | Radius | Basis radius |
 |---|---|---|---|
 | S0 | Tanpa event, hanya Aturan 1 | – | – |
-| S1a | `EV1` pada step t, radius pertahanan sarang | 3 m | `data_tambahan` (pembanding spesies lain, Landkreis Northeim) |
-| S1b | Sama, radius jarak aman | 10 m | `asumsi` |
-| S2 | Sama, radius lebih besar | 30 m | `asumsi` (angka FFPRI belum terverifikasi) |
+| S1 | `EV1` pada step t, radius bahaya hasil ukur peta tim (Google Maps, 21 Okt 2026) | 35 m | `asumsi` (perkiraan jarak aman; zona dalam radius: Z01, Z25, Z07, Z02, Z06) |
+| S2 | Sama, radius lebih besar (what-if) | 40 m | `asumsi` (menambah Z08, ±39 m) |
+
+Radius pertahanan sarang pada data pembanding hanya 2 sampai 4 m (Landkreis Northeim), tetapi zona terdekat sarang ±19 m, sehingga radius sekecil itu tidak menambah sisi. Karena itu skenario memakai radius jarak aman.
 
 Semua skenario adalah pengandaian. Berita tidak menyebut adanya penjadwalan evakuasi.
 
@@ -144,10 +145,10 @@ conflict:            # diturunkan dari edges yang narrow: ya
 hazards:
   - {id: H01, pos: [1.5, 0.5], basis: asumsi, src: "cell-3"}
 events:
-  - {id: EV1, type: hazard_disturbed, target: H01, step: 3, radius: 3.0, rule: R2, basis: asumsi}
+  - {id: EV1, type: hazard_disturbed, target: H01, step: 3, radius: 35.0, rule: R2, basis: asumsi}
 scenarios:
   - {id: S0, events: []}
-  - {id: S1a, events: [EV1], radius: 3.0}
+  - {id: S1, events: [EV1], radius: 35.0}
 ```
 
 Sisi bersifat tak berarah: `(a,b)` sama dengan `(b,a)`. Loader menyimpan keduanya.
@@ -164,11 +165,11 @@ Sisi bersifat tak berarah: `(a,b)` sama dengan `(b,a)`. Loader menyimpan keduany
 
 ## 8. Trace JSON (kontrak runner/tracer ke GUI)
 
-Satu berkas per kombinasi skenario, algoritma, dan kebijakan di `output/`, mis. `output/S1a__dsatur__local_repair.json`.
+Satu berkas per kombinasi skenario, algoritma, dan kebijakan di `output/`, mis. `output/S1__dsatur__local_repair.json`.
 
 ```json
 {
-  "scenario": "S1a", "algorithm": "dsatur", "policy": "local_repair",
+  "scenario": "S1", "algorithm": "dsatur", "policy": "local_repair",
   "steps": [
     {"step": 0, "event": null, "edges_added": [],
      "colors": {"Z01": 1, "Z02": 2}, "n_colors": 2, "recolored": [], "valid": true, "ms": 0.2},
