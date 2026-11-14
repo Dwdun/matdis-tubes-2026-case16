@@ -91,15 +91,15 @@ Nilai yang diizinkan:
 Konvensi:
 
 - **ID:** zona `Z01`..`Z99` (dua digit), tujuan `T01`, hazard `H01`, event `EV1`, skenario `S0`, `S1`, `S2` ID unik di seluruh berkas.
-- **Koordinat:** `pos=x,y` dalam **meter** dari titik acuan `#meta ref_lat` dan `ref_lon` (lintang dan bujur dari OpenStreetMap). x ke timur, y ke selatan (sama dengan template PDF onboarding). Titik acuan yang sama dipakai untuk mengubah bangunan OpenStreetMap ke meter, supaya node sejajar dengan bangunan di denah 3D.
+- **Koordinat:** `pos=x,y` dalam **meter** dari titik acuan `#meta ref_lat` dan `ref_lon` (lintang dan bujur dari OpenStreetMap). x ke timur, y ke selatan (sama dengan template PDF onboarding). Titik acuan yang sama dipakai untuk mengubah bangunan OpenStreetMap ke meter, supaya node sejajar dengan bangunan di denah 3D. Pada kasus Redhill, titik acuan adalah sarang `H01`, jadi `pos` H01 = `0.0,0.0`.
 - **Basis:** `fakta` hanya bila bisa ditunjuk ke sumber. Bila ragu, tulis `asumsi`.
-- **Jarak antar node:** disarankan 5 sampai 15 m. Radius bahaya yang dipakai R = 35 m, jadi jarak node yang terlalu jauh dari sarang membuat radius tidak berpengaruh.
+- **Jarak antar node:** disarankan 5 sampai 15 m. Radius bahaya yang dipakai R = 42 m, jadi jarak node yang terlalu jauh dari sarang membuat radius tidak berpengaruh.
 
 ## 4. Aturan konflik menjadi sisi
 
 - **Jalur fisik:** dua zona yang bertetangga langsung dihubungkan `#edge`. Semua jalur fisik ditulis, lebar maupun sempit.
-- **Aturan 1 (dari jalur fisik):** jika jalurnya **sempit** (`narrow=ya`, lebar sampai `narrow_max` di `#rule R1`), dua zona itu berkonflik dan tidak boleh bergerak bersamaan. Jika jalurnya **lebar** (`narrow=tidak`), mereka tidak berkonflik secara bawaan. Aturan ini berlaku sebelum ada event radius sarang. Jalur yang menyentuh node `tujuan` ditulis sebagai `#edge` (konektivitas) tetapi tidak pernah menjadi konflik, karena tempat berlindung tidak diwarnai.
-- **Aturan 2 (dihitung):** saat event `hazard_disturbed` terjadi, semua zona dengan jarak Euclid ke hazard ≤ `radius` saling berkonflik (klik antar zona itu). Dihitung `core/conflict_model.py` dari `pos`, bukan ditulis tangan.
+- **Aturan 1 (dari jalur fisik):** jika jalurnya **sempit** (`narrow=ya`), dua zona itu berkonflik dan tidak boleh bergerak bersamaan. **[Keputusan]** Sempit ditentukan secara fungsional: ruas yang menjadi jalur utama menuju tempat berlindung dan hanya dapat dilalui satu kelompok sekaligus. Penandaan tidak memakai ambang lebar, karena sebagian ruas tidak terukur dan galat pembacaan citra ±1 m. `width` hanya informasi pendukung, dan `narrow_max` di `#rule R1` tidak dipakai pada kasus ini. Jika jalurnya **lebar** (`narrow=tidak`), mereka tidak berkonflik secara bawaan. Aturan ini berlaku sebelum ada event radius sarang. Jalur yang menyentuh node `tujuan` ditulis sebagai `#edge` (konektivitas) tetapi tidak pernah menjadi konflik, karena tempat berlindung tidak diwarnai.
+- **Aturan 2 (dihitung):** saat event `hazard_disturbed` terjadi, semua zona dengan jarak Euclid ke hazard **kurang dari** `radius` saling berkonflik (klik antar zona itu). Dihitung `core/conflict_model.py` dari `pos`, bukan ditulis tangan.
 - **[Usulan]** Event `node_trigger`: target dan zona yang terkena (menurut `spread`) saling berkonflik. Cara penyebaran dari event ini belum dikonfirmasi dosen, jadi cukup diimplementasi `radius` dulu.
 
 ## 5. Pewarnaan dinamis
@@ -120,10 +120,12 @@ Metrik tiap step: `n_colors`, `recolored` (node yang berganti warna), `valid`, `
 | ID | Kondisi | Radius | Basis radius |
 |---|---|---|---|
 | S0 | Tanpa event, hanya Aturan 1 | – | – |
-| S1 | `EV1` pada step t, radius bahaya hasil ukur peta tim (Google Maps, 21 Okt 2026) | 35 m | `asumsi` (perkiraan jarak aman; zona dalam radius: Z01, Z25, Z07, Z02, Z06) |
-| S2 | Sama, radius lebih besar (what-if) | 40 m | `asumsi` (menambah Z08, ±39 m) |
+| S1 | `EV1` pada step t, sarang terganggu | 42 m | `asumsi` (zona dalam radius: Z25, Z01, Z06, Z02, Z08, Z07; 13 sisi baru, \|E\| = 34) |
+| S2 | Sama, radius lebih besar (what-if) | 46 m | `asumsi` (menambah Z09 ±45,1 m dan Z04 ±45,4 m; 23 sisi baru, \|E\| = 44). Usulan, belum ada di laporan |
 
-Radius pertahanan sarang pada data pembanding hanya 2 sampai 4 m (Landkreis Northeim), tetapi zona terdekat sarang ±19 m, sehingga radius sekecil itu tidak menambah sisi. Karena itu skenario memakai radius jarak aman.
+R = 42 m dipilih di celah antara Z07 (±38,3 m) dan Z09 (±45,1 m), sehingga keanggotaan radius tidak berubah oleh galat penentuan titik sekitar 3 m. Rincian sensitivitas ada di [daftar_node_v2.md](model/daftar_node_v2.md).
+
+Radius pertahanan sarang pada data pembanding hanya sekitar 1 sampai 6 m (Lee et al., 2023, dan leaflet Landkreis Northeim), tetapi zona terdekat sarang ±18,6 m, sehingga radius sekecil itu tidak menambah sisi. Karena itu skenario memakai radius pengaruh yang lebih besar sebagai parameter simulasi, bukan radius pertahanan terukur.
 
 Semua skenario adalah pengandaian. Berita tidak menyebut adanya penjadwalan evakuasi.
 
@@ -145,10 +147,10 @@ conflict:            # diturunkan dari edges yang narrow: ya
 hazards:
   - {id: H01, pos: [1.5, 0.5], basis: asumsi, src: "cell-3"}
 events:
-  - {id: EV1, type: hazard_disturbed, target: H01, step: 3, radius: 35.0, rule: R2, basis: asumsi}
+  - {id: EV1, type: hazard_disturbed, target: H01, step: 3, radius: 42.0, rule: R2, basis: asumsi}
 scenarios:
   - {id: S0, events: []}
-  - {id: S1, events: [EV1], radius: 35.0}
+  - {id: S1, events: [EV1], radius: 42.0}
 ```
 
 Sisi bersifat tak berarah: `(a,b)` sama dengan `(b,a)`. Loader menyimpan keduanya.
