@@ -301,7 +301,7 @@ Tabel tracing manual DSATUR (langkah, node, saturasi, derajat, warna, alasan) pa
 
 **Tujuan.** Satu tempat untuk semua angka dan asal-usulnya.
 
-Buat `docs/riset/inventaris_data.md` dengan kolom: data, nilai, sumber dan tanggal akses, basis (`fakta`, `data_tambahan`, `asumsi`). Isi minimal: radius pertahanan sarang 2 sampai 4 m (leaflet Landkreis Northeim, spesies pembanding), pagar pengaman sekitar 5 m (leaflet yang sama), jam kejadian dan perbedaan antar sumber, jumlah korban, imbauan, serta nilai asumsi tim: step `t`, radius S1/S2, batas lebar jalur sempit (satu angka).
+Buat `docs/riset/inventaris_data.md` dengan kolom: data, nilai, sumber dan tanggal akses, basis (`fakta`, `data_tambahan`, `asumsi`). Isi minimal: radius pertahanan sarang 2 sampai 4 m (leaflet Landkreis Northeim, spesies pembanding), pagar pengaman sekitar 5 m (leaflet yang sama), jam kejadian dan perbedaan antar sumber, jumlah korban, imbauan, serta nilai asumsi tim: step `t`, radius S1/S2 (42 m dan 46 m), dan definisi fungsional jalur sempit.
 **Selesai bila.** Tidak ada angka tanpa sumber atau label asumsi.
 
 ### 3.11 Laporan bab 3 landasan teori (2)
@@ -350,7 +350,7 @@ Isi 3.1 Teori Graf (graf, simpul, sisi, derajat, graf tak berarah sederhana) dan
 4. Serahkan ke Orang 1 sebagai teks atau docx. Daftar nama dulu, koordinat menyusul.
 
 **Selesai bila.** Sekurangnya 20 zona, tiap baris punya basis.
-**Status.** Daftar versi 2 sudah ada di `docs/model/daftar_node_v2.md`: 24 zona berwarna (Z17 menjadi `T01`), 21 sisi sempit, dan R = 35 m. Koordinat belum ada.
+**Status.** Daftar versi 2 sudah ada di `docs/model/daftar_node_v2.md`: 24 zona berwarna (Z17 menjadi `T01`), 21 sisi sempit, 14 jalur lebar, R = 42 m, dan koordinat OpenStreetMap (titik acuan H01).
 
 ### 4.4 Koordinat dan peta (4)
 

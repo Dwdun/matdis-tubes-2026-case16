@@ -67,8 +67,8 @@ Urutan menurut ketergantungan, tanpa tanggal.
 ### Perlu keputusan tim
 
 5. **Starter kit.** *Sudah diputuskan:* tidak ada, jadi `coloring_base`, `ConflictModel`, dan registry dirancang sendiri.
-6. **Nilai radius.** Radius pertahanan sarang (±3 m, data pembanding) berbeda dari radius yang dipakai laporan (R = 35 m, perkiraan jarak aman dari peta). Pada R = 3 m tidak ada zona yang terkena (zona terdekat ±19 m), jadi model memakai R = 35 m (S1) dan R = 40 m (S2).
-7. **Definisi jalur sempit.** Laporan menulis ≤2,5 m di satu tempat dan ≤3 m di tempat lain.
+6. **Nilai radius.** *Sudah diputuskan:* radius pertahanan sarang (±1 sampai 6 m, data pembanding) berbeda dari radius pengaruh yang dipakai model. Pada radius sekecil itu tidak ada zona yang terkena (zona terdekat ±18,6 m), jadi model memakai R = 42 m (S1), di celah antara Z07 dan Z09. S2 = 46 m sebagai what-if (usulan, belum ada di laporan).
+7. **Definisi jalur sempit.** *Sudah diputuskan:* fungsional (jalur utama menuju tempat berlindung, satu kelompok sekaligus), bukan ambang lebar. Lebar hanya informasi pendukung.
 8. **Pemetaan orang ke peran** dan username GitHub.
 9. **Letak titik acuan koordinat.** *Sudah diputuskan:* satu titik lintang-bujur dari OpenStreetMap (`ref_lat`, `ref_lon`), dipilih Orang 4.
 
