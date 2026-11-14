@@ -34,10 +34,30 @@ Contoh: `feat/o1-parser`, `feat/o3-dsatur`, `docs/o4-peta`.
 
 - Buat cabang dari `main` terbaru.
 - Satu cabang satu topik. Hapus cabang setelah merge.
+- Cabang dibuat sendiri oleh pemiliknya saat mulai tugas, bukan dibuatkan di muka.
 
-## 4. Commit
+Template awalan cabang:
 
-Format: `<jenis>: <ringkasan singkat>`. Jenis: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
+| Awalan | Dipakai untuk | Contoh |
+|---|---|---|
+| `feat/<peran>-<topik>` | Fitur atau kode baru | `feat/o1-parser`, `feat/o3-dsatur` |
+| `fix/<peran>-<topik>` | Perbaikan bug | `fix/o3-saturasi-seri` |
+| `docs/<peran>-<topik>` | Dokumen, laporan, riset, fishbone | `docs/o4-peta`, `docs/o2-kliping` |
+| `test/<peran>-<topik>` | Tes saja | `test/o2-pipeline` |
+| `refactor/<peran>-<topik>` | Merapikan kode tanpa ubah perilaku | `refactor/o4-runner` |
+| `chore/<peran>-<topik>` | Setelan, skrip bantu, bersih-bersih | `chore/o1-codeowners` |
+
+Membuat cabang:
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b feat/o1-parser
+```
+
+## 4. Commit dan push
+
+Format: `<jenis>: <ringkasan singkat>`. Jenis: `feat`, `fix`, `docs`, `test`, `refactor`, `chore` (sama dengan awalan cabang).
 
 ```
 feat: parser membaca tag #node dari drawio
@@ -45,7 +65,26 @@ fix: dsatur salah memilih saat saturasi seri
 docs: tambah tabel inventaris radius
 ```
 
-Commit kecil dan sering. Jangan menggabungkan perubahan di folder milik orang berbeda dalam satu commit.
+- Ringkasan bahasa Indonesia, huruf kecil, tanpa titik, sekitar 70 karakter. Hindari `update`, `fix bug`, `wip`.
+- Commit kecil dan sering. Jangan menggabungkan perubahan di folder milik orang berbeda dalam satu commit.
+- Jangan commit kode yang membuat tes merah.
+- Jangan menambahkan `Co-Authored-By` atau atribusi agen apa pun.
+- `git add` berkas yang spesifik, bukan `git add .`, supaya berkas terlarang (bagian 7) tidak ikut.
+- Push hanya ke cabang sendiri, tidak pernah ke `main`.
+
+```bash
+git add cases/fishbone_parser.py tests/test_fishbone_parser.py
+git commit -m "feat: parser membaca tag #node dari drawio"
+git push -u origin feat/o1-parser      # -u hanya untuk push pertama
+```
+
+Kalau `main` bergerak saat bekerja:
+
+```bash
+git fetch origin
+git rebase origin/main
+git push --force-with-lease            # hanya untuk cabang sendiri
+```
 
 ## 5. Pull Request dan review
 
