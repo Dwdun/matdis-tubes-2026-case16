@@ -25,8 +25,8 @@ Menggantikan versi 1 (dihapus). Bersumber dari laporan tim (Tabel 4.2, 4.3, 4.4;
 | Z06 | timur | Z04 | 1 | 2.1, 32.1 | 1.288226, 103.819181 | 32.2 | Gedung 682 bagian selatan |
 | Z07 | koridor | Z08, Z23, Z25 | 3 | -38.1, 3.7 | 1.288482, 103.818819 | 38.3 | Koridor utara dekat Madam Chan Fortune Telling |
 | Z08 | koridor | Z07, Z09, Z22 | 3 | -35.5, 12.7 | 1.288401, 103.818843 | 37.7 | Koridor beratap merah bagian utara |
-| Z09 | koridor | Z08, Z10 | 2 | -37.2, 25.5 | 1.288286, 103.818827 | 45.1 | Koridor bagian tengah |
-| Z10 | koridor | Z09, Z13 | 2 | -38.1, 37.7 | 1.288176, 103.818819 | 53.6 | Koridor bagian bawah dekat Redhill Ln |
+| Z09 | koridor | Z08, Z10 | 2 | -32.8, 26.5 | 1.288277, 103.818867 | 42.1 | Koridor bagian tengah |
+| Z10 | koridor | Z09, Z13 | 2 | -33.7, 36.0 | 1.288191, 103.818859 | 49.3 | Koridor bagian bawah dekat Redhill Ln |
 | Z11 | redhill_ln | – | 0 | -18.7, 52.8 | 1.288040, 103.818994 | 56.0 | Redhill Ln dekat penanda Block 80 |
 | Z12 | redhill_ln | – | 0 | -3.9, 53.7 | 1.288032, 103.819127 | 53.8 | Redhill Ln sisi timur, dekat Block 81 |
 | Z13 | koridor | Z10, Z14 | 2 | -33.2, 59.7 | 1.287978, 103.818863 | 68.3 | Ujung selatan koridor, masuk area parkir Block 80 |
@@ -42,7 +42,7 @@ Menggantikan versi 1 (dihapus). Bersumber dari laporan tim (Tabel 4.2, 4.3, 4.4;
 | Z24 | blok78 | Z20, Z23 | 2 | -66.7, 13.9 | 1.288390, 103.818562 | 68.1 | Blok 78 bagian barat |
 | Z25 | halte | Z07 | 1 | -16.5, -8.6 | 1.288592, 103.819014 | 18.6 | Halte bus dan trotoar Tiong Bahru Rd |
 
-Tempat berlindung: `T01` (ID asal `Z17`), Redhill Market sisi timur, `pos` = -14.0, 150.7 (1.287160, 103.819036), 151.3 m dari H01. Sarang: `H01` (ID asal `H1`), `pos` = 0.0, 0.0 (1.288515, 103.819162), dipakai sebagai titik acuan `#meta ref_lat` dan `ref_lon`.
+Tempat berlindung: `T01` (ID asal `Z17`), Redhill Market sisi timur, `pos` = -44.5, 93.3 (1.287676, 103.818762), 103.4 m dari H01. Sarang: `H01` (ID asal `H1`), `pos` = 0.0, 0.0 (1.288515, 103.819162), dipakai sebagai titik acuan `#meta ref_lat` dan `ref_lon`.
 
 ## Jalur fisik (laporan Tabel 4.3)
 
@@ -74,7 +74,7 @@ Z01-Z02, Z01-Z06, Z01-Z07, Z01-Z08, Z01-Z25, Z02-Z06, Z02-Z07, Z02-Z08, Z02-Z25,
 
 ## Sensitivitas terhadap R
 
-Zona terdekat H01: Z25 (18,6), Z01 (19,2), Z06 (32,2), Z02 (33,6), Z08 (37,7), Z07 (38,3), Z09 (45,1), Z04 (45,4), Z23 (48,8).
+Zona terdekat H01: Z25 (18,5), Z01 (19,2), Z06 (32,2), Z02 (33,6), Z08 (37,7), Z07 (38,3), Z09 (42,1), Z04 (45,4), Z23 (48,8).
 
 | R | Zona dalam radius | Sisi baru | \|E\| | Batas bawah warna | Dipakai |
 |---|---|---|---|---|---|
@@ -84,10 +84,10 @@ Zona terdekat H01: Z25 (18,6), Z01 (19,2), Z06 (32,2), Z02 (33,6), Z08 (37,7), Z
 | **42 m** | Z01, Z02, Z06, Z07, Z08, Z25 | 13 | 34 | 6 | **S1** |
 | **46 m** | + Z04, Z09 | 23 | 44 | 8 | **S2** (what-if, usulan; belum ada di laporan) |
 
-R = 42 m dipilih karena berada di celah antara Z07 (38,3 m) dan Z09 (45,1 m), sehingga keanggotaan radius tidak berubah oleh pergeseran titik sekitar 3 m.
+R = 42 m dipilih karena berada di celah antara Z07 (38,3 m) dan Z09 (42,1 m).
 
 ## Catatan
 
 1. Laporan dan standar sama-sama memakai "kurang dari R". Tidak ada zona yang tepat berada di 42 m atau 46 m.
-2. `T01` berjarak ±77 m dari `Z16`, padahal `Z16` disebut "tepat di utara T01" dan dihubungkan langsung oleh `Z16-T01`. Koordinat T01 perlu dicek ulang di OpenStreetMap.
+2. `T01` kini berjarak ±13,5 m di selatan `Z16`, konsisten dengan deskripsi Z16 "tepat di utara T01" dan terhubung langsung oleh sisi `Z16-T01`.
 3. Seluruh pembagian zona adalah rancangan tim, jadi basis node = `asumsi`.
