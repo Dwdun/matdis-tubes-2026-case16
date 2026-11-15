@@ -1,9 +1,94 @@
-# Skenario Case 16 - serangan hornet, Redhill Market (Singapura).
-# Nama file mengikuti konvensi starter; isi diganti ke zona Redhill.
-# Jadwal evakuasi = PENGANDAIAN, bukan fakta berita.
-name: case_16_redhill
-goal_node: shelter      # tempat berlindung (dipakai sebagai goal agar lolos test_all_scenarios)
-nodes: []               # TODO (C): zona Redhill
-edges: []               # TODO (C): edge dua arah
-conflict: []            # TODO (C): pasangan zona berkonflik
-hazards: []             # TODO (C): sumber bahaya + radius
+meta: {case_id: 16, title: "Redhill Market", version: "0.3", ref_lat: 1.288515, ref_lon: 103.819162}
+goal_node: T01
+nodes:
+  - {id: Z01, label: "Gedung 682 utara", kind: zone, pos: [8.0, 17.5], group: timur, basis: asumsi, src: "nj-Z01"}
+  - {id: Z02, label: "Shell barat", kind: zone, pos: [32.8, 7.2], group: timur, basis: asumsi, src: "nj-Z02"}
+  - {id: Z03, label: "Shell timur", kind: zone, pos: [50.5, 7.9], group: timur, basis: asumsi, src: "nj-Z03"}
+  - {id: Z04, label: "Bangunan 603 barat", kind: zone, pos: [35.8, 27.9], group: timur, basis: asumsi, src: "nj-Z04"}
+  - {id: Z05, label: "Bangunan 603 timur", kind: zone, pos: [58.6, 27.9], group: timur, basis: asumsi, src: "nj-Z05"}
+  - {id: Z06, label: "Gedung 682 selatan", kind: zone, pos: [2.1, 32.1], group: timur, basis: asumsi, src: "nj-Z06"}
+  - {id: Z07, label: "Koridor utara (Madam Chan)", kind: zone, pos: [-38.1, 3.7], group: koridor, basis: asumsi, src: "nj-Z07"}
+  - {id: Z08, label: "Koridor atap utara", kind: zone, pos: [-35.5, 12.7], group: koridor, basis: asumsi, src: "nj-Z08"}
+  - {id: Z09, label: "Koridor tengah", kind: zone, pos: [-32.8, 26.5], group: koridor, basis: asumsi, src: "nj-Z09"}
+  - {id: Z10, label: "Koridor bawah", kind: zone, pos: [-33.7, 36.0], group: koridor, basis: asumsi, src: "nj-Z10"}
+  - {id: Z13, label: "Ujung selatan koridor", kind: zone, pos: [-33.2, 59.7], group: koridor, basis: asumsi, src: "nj-Z13"}
+  - {id: Z22, label: "Ruang terbuka kecil", kind: zone, pos: [-43.0, 32.2], group: koridor, basis: asumsi, src: "nj-Z22"}
+  - {id: Z11, label: "Redhill Ln Block 80", kind: zone, pos: [-18.7, 52.8], group: redhill_ln, basis: asumsi, src: "nj-Z11"}
+  - {id: Z12, label: "Redhill Ln timur", kind: zone, pos: [-3.9, 53.7], group: redhill_ln, basis: asumsi, src: "nj-Z12"}
+  - {id: Z20, label: "Terbuka Blok 78 barat", kind: zone, pos: [-74.8, 31.0], group: blok78, basis: asumsi, src: "nj-Z20"}
+  - {id: Z21, label: "Terbuka Blok 78 timur", kind: zone, pos: [-58.7, 30.2], group: blok78, basis: asumsi, src: "nj-Z21"}
+  - {id: Z23, label: "Blok 78 timur", kind: zone, pos: [-46.8, 13.9], group: blok78, basis: asumsi, src: "nj-Z23"}
+  - {id: Z24, label: "Blok 78 barat", kind: zone, pos: [-66.7, 13.9], group: blok78, basis: asumsi, src: "nj-Z24"}
+  - {id: Z14, label: "Parkir timur pasar", kind: zone, pos: [-45.0, 60.4], group: parkir, basis: asumsi, src: "nj-Z14"}
+  - {id: Z15, label: "Timur pasar utara", kind: zone, pos: [-45.0, 69.1], group: parkir, basis: asumsi, src: "nj-Z15"}
+  - {id: Z16, label: "Timur pasar (utara T01)", kind: zone, pos: [-45.0, 79.8], group: parkir, basis: asumsi, src: "nj-Z16"}
+  - {id: Z18, label: "Parkir utara timur", kind: zone, pos: [-60.9, 55.7], group: parkir, basis: asumsi, src: "nj-Z18"}
+  - {id: Z19, label: "Parkir utara barat", kind: zone, pos: [-80.6, 53.7], group: parkir, basis: asumsi, src: "nj-Z19"}
+  - {id: Z25, label: "Halte Tiong Bahru Rd", kind: zone, pos: [-16.5, -8.6], group: halte, basis: asumsi, src: "nj-Z25"}
+  - {id: T01, label: "Redhill Market sisi timur (Z17)", kind: tujuan, pos: [-44.5, 93.3], basis: asumsi, src: "nj-T01"}
+edges:
+  - {a: Z02, b: Z03, narrow: ya, width: 7.0, basis: asumsi, src: "nj-e0"}
+  - {a: Z02, b: Z04, narrow: ya, width: 6.0, basis: asumsi, src: "nj-e0"}
+  - {a: Z03, b: Z05, narrow: ya, width: 8.0, basis: asumsi, src: "nj-e0"}
+  - {a: Z04, b: Z05, narrow: ya, width: 6.0, basis: asumsi, src: "nj-e0"}
+  - {a: Z04, b: Z06, narrow: ya, width: 11.0, basis: asumsi, src: "nj-e0"}
+  - {a: Z07, b: Z08, narrow: ya, width: 5.0, basis: asumsi, src: "nj-e0"}
+  - {a: Z07, b: Z23, narrow: ya, basis: asumsi, src: "nj-e0"}
+  - {a: Z07, b: Z25, narrow: ya, basis: asumsi, src: "nj-e1"}
+  - {a: Z08, b: Z09, narrow: ya, width: 4.5, basis: asumsi, src: "nj-e1"}
+  - {a: Z08, b: Z22, narrow: ya, width: 8.0, basis: asumsi, src: "nj-e1"}
+  - {a: Z09, b: Z10, narrow: ya, width: 4.5, basis: asumsi, src: "nj-e1"}
+  - {a: Z10, b: Z13, narrow: ya, width: 4.5, basis: asumsi, src: "nj-e1"}
+  - {a: Z13, b: Z14, narrow: ya, basis: asumsi, src: "nj-e1"}
+  - {a: Z14, b: Z15, narrow: ya, width: 4.5, basis: asumsi, src: "nj-e1"}
+  - {a: Z14, b: Z18, narrow: ya, width: 5.0, basis: asumsi, src: "nj-e2"}
+  - {a: Z15, b: Z16, narrow: ya, width: 4.5, basis: asumsi, src: "nj-e2"}
+  - {a: Z15, b: Z18, narrow: ya, basis: asumsi, src: "nj-e2"}
+  - {a: Z19, b: Z21, narrow: ya, basis: asumsi, src: "nj-e2"}
+  - {a: Z20, b: Z24, narrow: ya, basis: asumsi, src: "nj-e2"}
+  - {a: Z21, b: Z23, narrow: ya, basis: asumsi, src: "nj-e2"}
+  - {a: Z23, b: Z24, narrow: ya, width: 3.0, basis: asumsi, src: "nj-e2"}
+  - {a: Z16, b: T01, narrow: tidak, basis: asumsi, src: "nj-e3"}
+  - {a: Z01, b: Z02, narrow: tidak, width: 11.0, basis: asumsi, src: "nj-w0"}
+  - {a: Z01, b: Z04, narrow: tidak, width: 11.0, basis: asumsi, src: "nj-w0"}
+  - {a: Z01, b: Z06, narrow: tidak, width: 7.0, basis: asumsi, src: "nj-w0"}
+  - {a: Z06, b: Z10, narrow: tidak, width: 8.0, basis: asumsi, src: "nj-w0"}
+  - {a: Z08, b: Z23, narrow: tidak, width: 8.0, basis: asumsi, src: "nj-w0"}
+  - {a: Z09, b: Z22, narrow: tidak, width: 8.0, basis: asumsi, src: "nj-w1"}
+  - {a: Z10, b: Z11, narrow: tidak, width: 8.0, basis: asumsi, src: "nj-w1"}
+  - {a: Z11, b: Z12, narrow: tidak, width: 8.0, basis: asumsi, src: "nj-w1"}
+  - {a: Z11, b: Z13, narrow: tidak, basis: asumsi, src: "nj-w1"}
+  - {a: Z18, b: Z19, narrow: tidak, width: 5.0, basis: asumsi, src: "nj-w1"}
+  - {a: Z20, b: Z21, narrow: tidak, basis: asumsi, src: "nj-w2"}
+  - {a: Z21, b: Z22, narrow: tidak, width: 8.0, basis: asumsi, src: "nj-w2"}
+  - {a: Z22, b: Z23, narrow: tidak, width: 8.0, basis: asumsi, src: "nj-w2"}
+conflict:
+  - {a: Z02, b: Z03, rule: R1}
+  - {a: Z02, b: Z04, rule: R1}
+  - {a: Z03, b: Z05, rule: R1}
+  - {a: Z04, b: Z05, rule: R1}
+  - {a: Z04, b: Z06, rule: R1}
+  - {a: Z07, b: Z08, rule: R1}
+  - {a: Z07, b: Z23, rule: R1}
+  - {a: Z07, b: Z25, rule: R1}
+  - {a: Z08, b: Z09, rule: R1}
+  - {a: Z08, b: Z22, rule: R1}
+  - {a: Z09, b: Z10, rule: R1}
+  - {a: Z10, b: Z13, rule: R1}
+  - {a: Z13, b: Z14, rule: R1}
+  - {a: Z14, b: Z15, rule: R1}
+  - {a: Z14, b: Z18, rule: R1}
+  - {a: Z15, b: Z16, rule: R1}
+  - {a: Z15, b: Z18, rule: R1}
+  - {a: Z19, b: Z21, rule: R1}
+  - {a: Z20, b: Z24, rule: R1}
+  - {a: Z21, b: Z23, rule: R1}
+  - {a: Z23, b: Z24, rule: R1}
+hazards:
+  - {id: H01, pos: [0.0, 0.0], label: "Sarang tawon", basis: asumsi, src: "fishbone-7"}
+events:
+  - {id: EV1, type: hazard_disturbed, target: H01, step: 3, radius: 42.0, rule: R2, basis: asumsi, src: "fishbone-9"}
+scenarios:
+  - {id: S0, events: []}
+  - {id: S1, events: [EV1], radius: 42.0}
+  - {id: S2, events: [EV1], radius: 46.0}

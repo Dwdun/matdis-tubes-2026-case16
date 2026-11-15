@@ -121,9 +121,9 @@ Metrik tiap step: `n_colors`, `recolored` (node yang berganti warna), `valid`, `
 |---|---|---|---|
 | S0 | Tanpa event, hanya Aturan 1 | – | – |
 | S1 | `EV1` pada step t, sarang terganggu | 42 m | `asumsi` (zona dalam radius: Z25, Z01, Z06, Z02, Z08, Z07; 13 sisi baru, \|E\| = 34) |
-| S2 | Sama, radius lebih besar (what-if) | 46 m | `asumsi` (menambah Z09 ±45,1 m dan Z04 ±45,4 m; 23 sisi baru, \|E\| = 44). Usulan, belum ada di laporan |
+| S2 | Sama, radius lebih besar (what-if) | 46 m | `asumsi` (menambah Z09 ±42,1 m dan Z04 ±45,4 m; 23 sisi baru, \|E\| = 44). Usulan, belum ada di laporan |
 
-R = 42 m dipilih di celah antara Z07 (±38,3 m) dan Z09 (±45,1 m), sehingga keanggotaan radius tidak berubah oleh galat penentuan titik sekitar 3 m. Rincian sensitivitas ada di [daftar_node_v2.md](model/daftar_node_v2.md).
+R = 42 m dipilih di celah antara Z07 (±38,3 m) dan Z09 (±42,1 m), sehingga keanggotaan radius tidak berubah oleh galat penentuan titik sekitar 3 m. Rincian sensitivitas ada di [daftar_node_v2.md](model/daftar_node_v2.md).
 
 Radius pertahanan sarang pada data pembanding hanya sekitar 1 sampai 6 m (Lee et al., 2023, dan leaflet Landkreis Northeim), tetapi zona terdekat sarang ±18,6 m, sehingga radius sekecil itu tidak menambah sisi. Karena itu skenario memakai radius pengaruh yang lebih besar sebagai parameter simulasi, bukan radius pertahanan terukur.
 
