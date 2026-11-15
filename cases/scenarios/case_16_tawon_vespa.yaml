@@ -9,8 +9,8 @@ nodes:
   - {id: Z06, label: "Gedung 682 selatan", kind: zone, pos: [2.1, 32.1], group: timur, basis: asumsi, src: "nj-Z06"}
   - {id: Z07, label: "Koridor utara (Madam Chan)", kind: zone, pos: [-38.1, 3.7], group: koridor, basis: asumsi, src: "nj-Z07"}
   - {id: Z08, label: "Koridor atap utara", kind: zone, pos: [-35.5, 12.7], group: koridor, basis: asumsi, src: "nj-Z08"}
-  - {id: Z09, label: "Koridor tengah", kind: zone, pos: [-37.2, 25.5], group: koridor, basis: asumsi, src: "nj-Z09"}
-  - {id: Z10, label: "Koridor bawah", kind: zone, pos: [-38.1, 37.7], group: koridor, basis: asumsi, src: "nj-Z10"}
+  - {id: Z09, label: "Koridor tengah", kind: zone, pos: [-32.8, 26.5], group: koridor, basis: asumsi, src: "nj-Z09"}
+  - {id: Z10, label: "Koridor bawah", kind: zone, pos: [-33.7, 36.0], group: koridor, basis: asumsi, src: "nj-Z10"}
   - {id: Z13, label: "Ujung selatan koridor", kind: zone, pos: [-33.2, 59.7], group: koridor, basis: asumsi, src: "nj-Z13"}
   - {id: Z22, label: "Ruang terbuka kecil", kind: zone, pos: [-43.0, 32.2], group: koridor, basis: asumsi, src: "nj-Z22"}
   - {id: Z11, label: "Redhill Ln Block 80", kind: zone, pos: [-18.7, 52.8], group: redhill_ln, basis: asumsi, src: "nj-Z11"}
@@ -25,7 +25,7 @@ nodes:
   - {id: Z18, label: "Parkir utara timur", kind: zone, pos: [-60.9, 55.7], group: parkir, basis: asumsi, src: "nj-Z18"}
   - {id: Z19, label: "Parkir utara barat", kind: zone, pos: [-80.6, 53.7], group: parkir, basis: asumsi, src: "nj-Z19"}
   - {id: Z25, label: "Halte Tiong Bahru Rd", kind: zone, pos: [-16.5, -8.6], group: halte, basis: asumsi, src: "nj-Z25"}
-  - {id: T01, label: "Redhill Market sisi timur (Z17)", kind: tujuan, pos: [-14.0, 150.7], basis: asumsi, src: "nj-T01"}
+  - {id: T01, label: "Redhill Market sisi timur (Z17)", kind: tujuan, pos: [-44.5, 93.3], basis: asumsi, src: "nj-T01"}
 edges:
   - {a: Z02, b: Z03, narrow: ya, width: 7.0, basis: asumsi, src: "nj-e0"}
   - {a: Z02, b: Z04, narrow: ya, width: 6.0, basis: asumsi, src: "nj-e0"}

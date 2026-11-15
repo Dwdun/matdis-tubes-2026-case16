@@ -186,10 +186,10 @@
         <mxCell id="nj-Z08" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di koridor beratap bagian utara dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z08 label=&quot;Koridor atap utara&quot; kind=zone group=koridor pos=-35.5,12.7 basis=asumsi" vertex="1">
           <mxGeometry height="76" width="380" x="435" y="360" as="geometry" />
         </mxCell>
-        <mxCell id="nj-Z09" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di koridor bagian tengah dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z09 label=&quot;Koridor tengah&quot; kind=zone group=koridor pos=-37.2,25.5 basis=asumsi" vertex="1">
+        <mxCell id="nj-Z09" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di koridor bagian tengah dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z09 label=&quot;Koridor tengah&quot; kind=zone group=koridor pos=-32.8,26.5 basis=asumsi" vertex="1">
           <mxGeometry height="76" width="380" x="830" y="360" as="geometry" />
         </mxCell>
-        <mxCell id="nj-Z10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di koridor bagian bawah dekat Redhill Ln dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z10 label=&quot;Koridor bawah&quot; kind=zone group=koridor pos=-38.1,37.7 basis=asumsi" vertex="1">
+        <mxCell id="nj-Z10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di koridor bagian bawah dekat Redhill Ln dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z10 label=&quot;Koridor bawah&quot; kind=zone group=koridor pos=-33.7,36.0 basis=asumsi" vertex="1">
           <mxGeometry height="76" width="380" x="1225" y="360" as="geometry" />
         </mxCell>
         <mxCell id="nj-Z13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang di ujung selatan koridor dijadwalkan pada sesi evakuasi sendiri.&lt;br&gt;#node id=Z13 label=&quot;Ujung selatan koridor&quot; kind=zone group=koridor pos=-33.2,59.7 basis=asumsi" vertex="1">
@@ -249,7 +249,7 @@
         <mxCell id="nj-h-tujuan" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=#23445D;fontSize=13;align=left;spacingLeft=6;spacingRight=4;arcSize=8;fontColor=#FFFFFF;fontStyle=1;" value="Tempat berlindung  (tulang: Penanganan Awal)" vertex="1">
           <mxGeometry height="34" width="1560" x="40" y="1188" as="geometry" />
         </mxCell>
-        <mxCell id="nj-T01" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang yang dievakuasi menuju Redhill Market sisi timur sebagai tempat berlindung.&lt;br&gt;#node id=T01 label=&quot;Redhill Market sisi timur (Z17)&quot; kind=tujuan pos=-14.0,150.7 basis=asumsi" vertex="1">
+        <mxCell id="nj-T01" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=10;align=left;spacingLeft=6;spacingRight=4;arcSize=8;" value="Orang yang dievakuasi menuju Redhill Market sisi timur sebagai tempat berlindung.&lt;br&gt;#node id=T01 label=&quot;Redhill Market sisi timur (Z17)&quot; kind=tujuan pos=-44.5,93.3 basis=asumsi" vertex="1">
           <mxGeometry height="76" width="380" x="40" y="1232" as="geometry" />
         </mxCell>
         <mxCell id="nj-h-edge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23445D;strokeColor=#23445D;fontSize=13;align=left;spacingLeft=6;spacingRight=4;arcSize=8;fontColor=#FFFFFF;fontStyle=1;" value="Jalur sempit antar zona (Aturan 1, 21 sisi) dan jalur ke tempat berlindung" vertex="1">
