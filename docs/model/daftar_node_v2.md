@@ -82,7 +82,7 @@ Zona terdekat H01: Z25 (18,5), Z01 (19,2), Z06 (32,2), Z02 (33,6), Z08 (37,7), Z
 | 35 m | Z01, Z02, Z06, Z25 | 6 | 27 | 4 | – |
 | 40 m | Z01, Z02, Z06, Z07, Z08, Z25 | 13 | 34 | 6 | – |
 | **42 m** | Z01, Z02, Z06, Z07, Z08, Z25 | 13 | 34 | 6 | **S1** |
-| **46 m** | + Z04, Z09 | 23 | 44 | 8 | **S2** (what-if, usulan; belum ada di laporan) |
+| **46 m** | + Z04, Z09 | 23 | 44 | 8 | **S2** (uji sensitivitas; ada di laporan 4.7) |
 
 R = 42 m dipilih karena berada di celah antara Z07 (38,3 m) dan Z09 (42,1 m).
 
