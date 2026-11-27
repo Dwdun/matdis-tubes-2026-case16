@@ -1,0 +1,24 @@
+.gv-wrap { position: relative; width: 100%; max-width: 900px; font-family: system-ui, sans-serif; }
+.gv-svg { width: 100%; height: auto; background: #fafafa; border: 1px solid #ddd; border-radius: 8px; }
+
+.gv-edge-wide   { stroke: #aaa; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.gv-edge-narrow { stroke: #666; stroke-width: 5; stroke-linecap: round; }
+.gv-edge-added  { stroke: #d32f2f; stroke-width: 3; stroke-dasharray: 7 4; }
+
+.gv-shape { stroke: #333; stroke-width: 2; fill: #fff; transition: fill 0.35s; }
+.gv-num   { font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+            fill: #111; stroke: #fff; stroke-width: 3; paint-order: stroke; pointer-events: none; }
+.gv-ring  { fill: none; stroke: #111; stroke-width: 2.5; stroke-dasharray: 3 3; display: none; }
+.gv-recolored .gv-ring { display: block; }
+.gv-hl .gv-shape { stroke: #1d4ed8; stroke-width: 5; }
+
+.gv-hazard { fill: #c62828; stroke: #fff; stroke-width: 2; }
+.gv-hazard-txt { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle;
+                 dominant-baseline: central; pointer-events: none; }
+.gv-radius { fill: rgba(198, 40, 40, 0.10); stroke: #c62828; stroke-width: 2; stroke-dasharray: 8 5; }
+
+.gv-tooltip { position: absolute; display: none; pointer-events: none; background: #222; color: #fff;
+              padding: 6px 10px; border-radius: 6px; font-size: 12px; line-height: 1.4; z-index: 5; }
+.gv-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 13px; }
+.gv-legend-item { display: flex; align-items: center; gap: 5px; }
+.gv-swatch { width: 14px; height: 14px; border: 1px solid #333; border-radius: 50%; display: inline-block; }
