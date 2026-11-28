@@ -80,7 +80,19 @@ class Handler(SimpleHTTPRequestHandler):
     def _trace(self, name):
         if not SAFE.fullmatch(name.replace("__", "_")):
             return self._json({"error": "nama tidak valid"}, 400)
-        self._json(json.loads((OUTPUT / f"{name}.json").read_text(encoding="utf-8")))
+        trace_path = OUTPUT / f"{name}.json"
+        if trace_path.exists():
+            return self._json(json.loads(trace_path.read_text(encoding="utf-8")))
+        parts = name.split("__")
+        if len(parts) == 3:
+            sc_id, algo_name, policy = parts
+            from algorithms.registry import get_algorithm
+            from core.coloring_runner import run_from_data
+
+            data = yaml.safe_load(SCENARIO_FILES["case16"].read_text(encoding="utf-8"))
+            trace = run_from_data(data, sc_id, get_algorithm(algo_name), policy)
+            return self._json(trace)
+        raise FileNotFoundError(str(trace_path))
 
 
 def main(port=8000):
