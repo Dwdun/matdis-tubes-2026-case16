@@ -1,0 +1,240 @@
+/* visualizer/static/graphview.css
+ * Gaya minimalis ala Figma untuk komponen Graf 2D (GraphView).
+ */
+
+.gv-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  background-color: #f5f6f8;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1e1e1e;
+  user-select: none;
+}
+
+.gv-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.gv-svg:active {
+  cursor: grabbing;
+}
+
+/* Garis sisi */
+.gv-edge-wide {
+  stroke: #b8bec9;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+  fill: none;
+  opacity: 0.75;
+}
+
+.gv-edge-narrow {
+  stroke: #6b7280;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0.85;
+}
+
+.gv-edge-added {
+  stroke: #f24822;
+  stroke-width: 2.4;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0.92;
+}
+
+/* Radius bahaya */
+.gv-radius-circle {
+  fill: rgba(242, 72, 34, 0.06);
+  stroke: #f24822;
+  stroke-width: 1.6;
+  stroke-dasharray: 6 5;
+  pointer-events: none;
+}
+
+.gv-radius-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #d93814;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  pointer-events: none;
+}
+
+/* Simpul zona */
+.gv-node {
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.gv-node-circle {
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  transition: fill 0.25s ease, stroke 0.2s ease;
+}
+
+.gv-node:hover .gv-node-circle,
+.gv-node:hover .gv-node-goal {
+  stroke: #0d99ff;
+  stroke-width: 2.8;
+}
+
+.gv-node-recolored-ring {
+  fill: none;
+  stroke: #f24822;
+  stroke-width: 2.4;
+  stroke-dasharray: 3 2;
+  pointer-events: none;
+}
+
+.gv-node-highlight-ring {
+  fill: none;
+  stroke: #0d99ff;
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.gv-node-num {
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.gv-node-id {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: #374151;
+  text-anchor: middle;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: #f5f6f8;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* Simpul tujuan & hazard */
+.gv-node-goal {
+  fill: #14ae5c;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  rx: 5;
+  ry: 5;
+}
+
+.gv-hazard-shape {
+  fill: #f24822;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+/* Legenda mengambang */
+.gv-legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  font-size: 11px;
+  pointer-events: auto;
+}
+
+.gv-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gv-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.gv-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.gv-line-sample {
+  width: 18px;
+  height: 0;
+  display: inline-block;
+}
+
+.gv-line-wide {
+  border-top: 1.5px dashed #9ca3af;
+}
+
+.gv-line-narrow {
+  border-top: 2.8px solid #6b7280;
+}
+
+.gv-line-added {
+  border-top: 2.4px dashed #f24822;
+}
+
+/* Tooltip mengambang */
+.gv-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  background: rgba(30, 30, 30, 0.94);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  min-width: 160px;
+  max-width: 240px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.gv-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gv-tooltip-title {
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 2px;
+  color: #ffffff;
+}
+
+.gv-tooltip-meta {
+  color: #d1d5db;
+  font-size: 11px;
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Graf 2D (GraphView) — Fixture Mini</title>
+  <link rel="stylesheet" href="./graphview.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #eceef2;
+      color: #1e1e1e;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+    }
+    .canvas-shell {
+      position: relative;
+      flex: 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e2e5ea;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      background: #f5f6f8;
+    }
+    #graph-box {
+      width: 100%;
+      height: 100%;
+    }
+    .floating-bar {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      z-index: 30;
+      font-size: 12.5px;
+    }
+    button {
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #1e1e1e;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button.active {
+      background: #0d99ff;
+      color: #ffffff;
+      border-color: #0d99ff;
+    }
+    .badge {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+      color: #4b5563;
+      padding: 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-shell">
+    <div class="floating-bar">
+      <strong>Demo 2D (Mini)</strong>
+      <button id="btn-step0" class="active">Step 0 (Awal)</button>
+      <button id="btn-step1">Step 1</button>
+      <button id="btn-step3">Step 3 (Event R=3 m)</button>
+      <button id="btn-hl">Sorot Z01, Z03</button>
+      <span id="status-badge" class="badge">n_colors: 2</span>
+    </div>
+    <div id="graph-box"></div>
+  </div>
+
+  <script src="./graphview.js"></script>
+  <script>
+    const FALLBACK_MINI = {
+      goal_node: "T01",
+      nodes: [
+        { id: "Z01", label: "Dekat sarang utara", kind: "zone", pos: [1.0, 0.0] },
+        { id: "Z02", label: "Dekat sarang barat", kind: "zone", pos: [-1.5, 1.5] },
+        { id: "Z03", label: "Dekat sarang selatan", kind: "zone", pos: [0.0, 2.5] },
+        { id: "Z04", label: "Simpang timur", kind: "zone", pos: [8.0, 0.0] },
+        { id: "Z05", label: "Pojok tenggara", kind: "zone", pos: [8.0, 8.0] },
+        { id: "Z06", label: "Pojok barat daya", kind: "zone", pos: [-6.0, 8.0] },
+        { id: "T01", label: "Tempat berlindung", kind: "tujuan", pos: [16.0, 8.0] }
+      ],
+      edges: [
+        { a: "Z01", b: "Z02", narrow: "tidak" },
+        { a: "Z02", b: "Z03", narrow: "tidak" },
+        { a: "Z01", b: "Z04", narrow: "ya" },
+        { a: "Z03", b: "Z04", narrow: "ya" },
+        { a: "Z04", b: "Z05", narrow: "ya" },
+        { a: "Z05", b: "Z06", narrow: "tidak" },
+        { a: "Z02", b: "Z06", narrow: "ya" },
+        { a: "Z05", b: "T01", narrow: "tidak" }
+      ],
+      hazards: [{ id: "H01", pos: [0.0, 0.0] }],
+      scenarios: [{ id: "S0", events: [] }, { id: "S1", events: ["EV1"], radius: 3.0 }]
+    };
+
+    const FALLBACK_TRACE = {
+      steps: [
+        { step: 0, event: null, edges_added: [], colors: { Z01: 2, Z02: 1, Z03: 2, Z04: 1, Z05: 2, Z06: 2 }, n_colors: 2, recolored: [] },
+        { step: 1, event: null, edges_added: [], colors: { Z01: 2, Z02: 1, Z03: 2, Z04: 1, Z05: 2, Z06: 2 }, n_colors: 2, recolored: [] },
+        { step: 3, event: "EV1", edges_added: [["Z01","Z02"],["Z01","Z03"],["Z02","Z03"]], colors: { Z01: 2, Z02: 1, Z03: 3, Z04: 1, Z05: 2, Z06: 2 }, n_colors: 3, recolored: ["Z03"] }
+      ]
+    };
+
+    const view = new GraphView(document.getElementById("graph-box"));
+    let traceData = FALLBACK_TRACE;
+    let hlActive = false;
+
+    async function init() {
+      let scenario = FALLBACK_MINI;
+      try {
+        const res = await fetch("/api/scenario/mini");
+        if (res.ok) scenario = await res.json();
+      } catch (_) {}
+      view.setScenario(scenario, null);
+      selectStep(0, "btn-step0");
+    }
+
+    function selectStep(idx, btnId) {
+      const frame = traceData.steps[idx];
+      view.setFrame(frame);
+      view.setRadius(frame.event ? 3.0 : null);
+      document.getElementById("status-badge").textContent = `step: ${frame.step} | n_colors: ${frame.n_colors}`;
+      ["btn-step0", "btn-step1", "btn-step3"].forEach((id) => {
+        document.getElementById(id).classList.toggle("active", id === btnId);
+      });
+    }
+
+    document.getElementById("btn-step0").onclick = () => selectStep(0, "btn-step0");
+    document.getElementById("btn-step1").onclick = () => selectStep(1, "btn-step1");
+    document.getElementById("btn-step3").onclick = () => selectStep(2, "btn-step3");
+    document.getElementById("btn-hl").onclick = () => {
+      hlActive = !hlActive;
+      document.getElementById("btn-hl").classList.toggle("active", hlActive);
+      view.highlight(hlActive ? ["Z01", "Z03"] : []);
+    };
+
+    init();
+  </script>
+</body>
+</html>
