@@ -493,7 +493,7 @@
   async function init() {
     const [case16Data, osmData] = await Promise.all([
       fetchJson('/api/scenario/case16'),
-      fetchJson('/api/osm').catch(() => null),
+      fetchJson('./scene3d/redhill_osm.json').catch(() => fetchJson('/api/osm').catch(() => null)),
     ]);
     state.scenarioData = case16Data;
     state.osmData = osmData;
