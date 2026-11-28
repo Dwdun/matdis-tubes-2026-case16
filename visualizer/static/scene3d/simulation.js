@@ -412,6 +412,12 @@
       el.style.top = `${((-tempVec.y * 0.5 + 0.5) * height).toFixed(1)}px`;
     };
     for (const [, rec] of ctx._nodeRecords.entries()) {
+      const showTag = !ctx._focusTagMode || rec.isGoal || ctx._highlightedIds.has(rec.id);
+      if (!showTag) {
+        rec.badgeEl.style.display = 'none';
+        if (rec.waveTagEl) rec.waveTagEl.style.display = 'none';
+        continue;
+      }
       projectBadge(rec.badgeWorldPos, rec.badgeEl);
       if (rec.waveTagEl && rec._waveWorldPos) {
         projectBadge(new ctx.THREE.Vector3(rec._waveWorldPos.x, rec._waveWorldPos.y, rec._waveWorldPos.z), rec.waveTagEl);

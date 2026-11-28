@@ -355,6 +355,9 @@
       if (!hasEvent) {
         this._startHornetBuzz(false);
         this._startCalmMusic();
+        if (this._playingMovie && this.view && typeof this.view.highlight === 'function') {
+          this.view.highlight([]);
+        }
         if (this._playingMovie || isUserAction) {
           const msg = 'Kondisi awal normal. Warga beraktivitas di sekitar jalur pejalan kaki dan pasar.';
           this._renderBanner({
@@ -392,6 +395,9 @@
 
       this._startAlertMusic();
       this._startHornetBuzz(true);
+      if (this._playingMovie && this.view && typeof this.view.highlight === 'function') {
+        this.view.highlight([]);
+      }
       const alertMsg = `Peringatan! Radius bahaya ${radius} meter. Evakuasi bergelombang ke T01 dimulai.`;
       this._renderBanner({
         tone: 'danger',
@@ -424,7 +430,10 @@
           queue: nextWaves ? `Menunggu giliran: ${nextWaves}` : 'Gelombang terakhir menuju titik aman T01'
         });
 
-        // Aktifkan pergerakan gelombang ke-idx di Scene3D tepat sekarang!
+        // Sorot zona pada gelombang ini saja dan aktifkan pergerakannya di Scene3D
+        if (this._playingMovie && this.view && typeof this.view.highlight === 'function') {
+          this.view.highlight(w.zones);
+        }
         if (this.view && typeof this.view.activateWave === 'function') {
           this.view.activateWave(idx);
         }
@@ -449,6 +458,9 @@
       }
 
       if (myToken !== this._seqToken) return;
+      if (this._playingMovie && this.view && typeof this.view.highlight === 'function') {
+        this.view.highlight([]);
+      }
       this._playSafeChime();
       const doneMsg = 'Evakuasi selesai. Seluruh warga tiba aman di titik kumpul T01.';
       this._renderBanner({
@@ -468,6 +480,12 @@
       this.stopMovie();
       this._ensureAudio();
       this._playingMovie = true;
+      if (this.view && typeof this.view.setTagFocusOnly === 'function') {
+        this.view.setTagFocusOnly(true);
+      }
+      if (this.view && typeof this.view.highlight === 'function') {
+        this.view.highlight([]);
+      }
       this._movieToken = (this._movieToken || 0) + 1;
       const myMovie = this._movieToken;
       this.onStateChange({ playing: true, muted: this._muted });
@@ -485,6 +503,9 @@
 
       if (myMovie === this._movieToken) {
         this._playingMovie = false;
+        if (this.view && typeof this.view.setTagFocusOnly === 'function') {
+          this.view.setTagFocusOnly(false);
+        }
         this.onStateChange({ playing: false, muted: this._muted });
       }
     }
@@ -493,6 +514,12 @@
       this._playingMovie = false;
       this._movieToken = (this._movieToken || 0) + 1;
       this._seqToken = (this._seqToken || 0) + 1;
+      if (this.view && typeof this.view.setTagFocusOnly === 'function') {
+        this.view.setTagFocusOnly(false);
+      }
+      if (this.view && typeof this.view.highlight === 'function') {
+        this.view.highlight([]);
+      }
       this._clearMovieTimers();
       this._clearWaveTimers();
       this._stopFootsteps();

@@ -35,6 +35,7 @@
       this._currentFrame = null;
       this._currentRadius = null;
       this._highlightedIds = new Set();
+      this._focusTagMode = false;
 
       this._buildingMeshes = [];
       this._roadMeshes = [];
@@ -321,6 +322,10 @@
     replayEvacuation() { this._sim.replayEvacuation(this); }
     getWaveSchedule() { return Array.isArray(this._waveSchedule) ? this._waveSchedule : []; }
     activateWave(waveIdx) { if (this._sim.activateWave) this._sim.activateWave(this, waveIdx); }
+    setTagFocusOnly(enabled) {
+      this._focusTagMode = Boolean(enabled);
+      this._renderOnce();
+    }
 
     highlight(nodeIds) {
       this._highlightedIds = new Set(Array.isArray(nodeIds) ? nodeIds : []);
