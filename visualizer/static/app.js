@@ -65,7 +65,7 @@
 
   const bridge = new global.Scene3DBridge({
     container2D: els.stage2d,
-    container3D: els.stage3d,
+    container3D: els.scene3dContainer,
     view2D: graphView,
     defaultMode: '2d',
     onModeChange: (mode) => {
@@ -77,6 +77,13 @@
       els.stage2d.classList.toggle('is-hidden', is3d);
       els.stage3d.classList.toggle('is-visible', is3d);
       els.stage3d.classList.toggle('is-hidden', !is3d);
+      if (is3d) {
+        global.requestAnimationFrame(() => {
+          if (bridge.view3D && typeof bridge.view3D.resize === 'function') {
+            bridge.view3D.resize();
+          }
+        });
+      }
     },
   });
 
