@@ -70,6 +70,31 @@
 
   let director = null;
 
+  function setTopDown3DCamera() {
+    const v3 = bridge.view3D;
+    if (!v3 || !v3.camera || !v3.controls) return;
+    const t = v3.controls.target;
+    v3.camera.position.set(t.x, t.y + 138, t.z + 16);
+    v3.controls.update();
+  }
+
+  let bannerHideTimer = null;
+  if (els.directorBanner && typeof MutationObserver === 'function') {
+    const obs = new MutationObserver(() => {
+      if (bannerHideTimer) {
+        clearTimeout(bannerHideTimer);
+        bannerHideTimer = null;
+      }
+      const txt = els.directorBanner.textContent || '';
+      if (txt.includes('EVAKUASI SELESAI')) {
+        bannerHideTimer = setTimeout(() => {
+          els.directorBanner.classList.remove('is-visible');
+        }, 3500);
+      }
+    });
+    obs.observe(els.directorBanner, { childList: true, subtree: true, characterData: true });
+  }
+
   const bridge = new global.Scene3DBridge({
     container2D: els.stage2d,
     container3D: els.scene3dContainer,
@@ -95,8 +120,9 @@
           if (bridge.view3D && typeof bridge.view3D.resize === 'function') {
             bridge.view3D.resize();
           }
+          setTopDown3DCamera();
           if (director && state.timeline[state.substepIdx]) {
-            director.onFrameApplied(state.timeline[state.substepIdx].frame, state.scenarioData, false);
+            director.onFrameApplied(state.timeline[state.substepIdx].frame, getScenarioForDirector(), false);
           }
         });
       }
@@ -548,8 +574,9 @@
     els.btnResetView.onclick = () => {
       if (state.mode === '2d') {
         graphView.resetView();
-      } else if (bridge.view3D && typeof bridge.view3D.resetCamera === 'function') {
-        bridge.view3D.resetCamera();
+      } else if (bridge.view3D) {
+        if (typeof bridge.view3D.resetCamera === 'function') bridge.view3D.resetCamera();
+        setTopDown3DCamera();
       }
     };
     els.btnSaveImg.onclick = saveSnapshot;

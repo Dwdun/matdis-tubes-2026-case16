@@ -346,6 +346,7 @@ body {
   padding: 10px 16px;
   pointer-events: none;
   font-size: 12px;
+  transition: opacity 0.35s ease;
 }
 
 .director-banner.is-visible {
