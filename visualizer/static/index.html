@@ -3,119 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Case 16 — Visualisasi Pewarnaan Graf Redhill Market</title>
+  <title>Case 16 — Pewarnaan Graf Redhill Market</title>
   <link rel="stylesheet" href="./graphview.css" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <div class="app-workspace">
-    <!-- Toolbar mengambang atas -->
-    <header class="floating-toolbar">
-      <div class="brand-pill">
-        <span class="brand-dot"></span>
-        <span>Case 16 · Redhill</span>
-      </div>
-
-      <div class="toolbar-divider"></div>
-
-      <div class="ctrl-group">
-        <span class="ctrl-label">Skenario</span>
-        <select id="sel-scenario"></select>
-      </div>
-
-      <div class="ctrl-group">
-        <span class="ctrl-label">Kebijakan</span>
-        <select id="sel-policy">
-          <option value="local_repair">local_repair</option>
-          <option value="full_recolor">full_recolor</option>
-        </select>
-      </div>
-
-      <div class="ctrl-group">
-        <span class="ctrl-label">Algoritma 3D</span>
-        <select id="sel-algo">
-          <option value="dsatur">DSATUR</option>
-          <option value="greedy">Greedy</option>
-        </select>
-      </div>
-
-      <div class="toolbar-divider"></div>
-
-      <div class="mode-switch" role="tablist" aria-label="Mode Tampilan">
-        <button id="btn-mode-2d" class="active" type="button">2D Graf</button>
-        <button id="btn-mode-3d" type="button">3D Denah</button>
-      </div>
-
-      <button id="btn-toggle-inspector" type="button" title="Tampilkan/sembunyikan panel metrik">Panel</button>
-      <button id="btn-save-img" type="button" title="Simpan gambar PNG untuk README">Simpan Gambar</button>
-    </header>
-
-    <!-- Stage 2D: Perbandingan berdampingan Greedy vs DSATUR -->
+    <!-- Stage 2D (full-bleed tanpa container card) -->
     <main id="stage-2d" class="stage-layer is-visible">
-      <div class="compare-grid">
-        <section class="graph-card">
-          <div class="graph-card-header">
-            <span>Greedy Sequential</span>
-            <span id="badge-greedy" class="graph-card-sub">n_colors: -</span>
-          </div>
-          <div id="graph-greedy" class="graph-mount"></div>
-        </section>
-
-        <section class="graph-card">
-          <div class="graph-card-header">
-            <span>DSATUR</span>
-            <span id="badge-dsatur" class="graph-card-sub">n_colors: -</span>
-          </div>
-          <div id="graph-dsatur" class="graph-mount"></div>
-        </section>
-      </div>
+      <div id="graph-canvas" class="full-mount"></div>
     </main>
 
-    <!-- Stage 3D: Denah 3D untuk algoritma terpilih -->
+    <!-- Stage 3D (denah 3D mengikuti algoritma & step yang sama) -->
     <section id="stage-3d" class="stage-layer is-hidden">
-      <div id="scene3d-container" class="scene3d-shell"></div>
+      <div id="scene3d-container" class="full-mount"></div>
     </section>
 
-    <!-- Panel Inspector Mengambang di Kanan -->
-    <aside id="inspector-panel" class="floating-inspector">
-      <div class="inspector-section">
-        <h3 class="inspector-title">
-          <span>Metrik Perbandingan</span>
-          <span id="metrics-scenario-tag" class="graph-card-sub">-</span>
-        </h3>
-        <table class="metrics-table">
-          <thead>
-            <tr>
-              <th>Metrik</th>
-              <th>Greedy</th>
-              <th>DSATUR</th>
-            </tr>
-          </thead>
-          <tbody id="metrics-tbody"></tbody>
-        </table>
+    <!-- Informasi Kiri Atas (Transparan Frosted Glass) -->
+    <aside class="hud-top-left">
+      <div class="glass-card">
+        <div class="hud-heading">
+          <span>Jadwal Sesi Evakuasi</span>
+          <span id="hud-scenario-pill" style="font-family:var(--font-mono);color:#64748b;">S1</span>
+        </div>
+        <div id="session-pills" class="session-pills"></div>
       </div>
 
-      <div class="inspector-section">
-        <h3 class="inspector-title">
-          <span>Urutan Sesi (<span id="order-algo-label">DSATUR</span>)</span>
-          <button id="btn-clear-hl" type="button" style="padding:2px 6px;font-size:10.5px;">Reset</button>
-        </h3>
-        <div id="order-list" class="order-list"></div>
-      </div>
-
-      <div class="inspector-section">
-        <h3 class="inspector-title"><span>Log Event & Step</span></h3>
-        <div id="event-log" class="event-log">Memuat data...</div>
+      <div class="glass-card">
+        <div class="hud-heading">
+          <span>Telemetri Pewarnaan</span>
+          <button id="btn-toggle-compare" class="dock-btn" style="height:22px;padding:0 7px;font-size:10px;border-radius:6px;" type="button">Bandingkan</button>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Algoritma</span>
+          <span id="tel-algo" class="hud-val hud-val-text">DSATUR · Local Repair</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Tahap</span>
+          <span id="tel-phase" class="hud-val hud-val-text">-</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Jumlah Sesi</span>
+          <span id="tel-colors" class="hud-val">-</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Konflik Baru</span>
+          <span id="tel-edges" class="hud-val">0 sisi</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Recolored</span>
+          <span id="tel-recolored" class="hud-val">0</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Tunggu Terdekat</span>
+          <span id="tel-wait" class="hud-val">-</span>
+        </div>
+        <div id="compare-box" style="display:none;margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.22);font-size:11px;color:#475569;"></div>
+        <div id="step-narration" class="step-narration">Memuat skenario...</div>
       </div>
     </aside>
 
-    <!-- Kontrol Playback Mengambang di Bawah -->
-    <footer class="floating-playback">
-      <button id="btn-play" class="primary" type="button">Putar</button>
-      <button id="btn-pause" type="button">Jeda</button>
-      <input id="step-slider" class="step-slider" type="range" min="0" max="0" value="0" />
-      <span id="step-badge" class="step-badge">Step 0 / 0</span>
-    </footer>
+    <!-- Toolbox Mengambang Terpadu di Tengah Bawah (ala Figma & 3D) -->
+    <nav class="floating-dock" aria-label="Toolbox Visualisasi">
+      <div class="dock-row compact">
+        <button id="btn-play" class="dock-btn primary" type="button" title="Putar / Jeda step-by-step">▶ Putar</button>
+        <input id="step-slider" class="dock-slider" type="range" min="0" max="0" value="0" aria-label="Langkah pewarnaan dan evakuasi" />
+        <span id="step-badge" class="dock-badge">0 / 0</span>
+      </div>
+
+      <div class="dock-row">
+        <select id="sel-algo-policy" class="dock-select" aria-label="Pilih Algoritma dan Kebijakan">
+          <option value="dsatur__local_repair">DSATUR · Local Repair</option>
+          <option value="dsatur__full_recolor">DSATUR · Full Recolor</option>
+          <option value="greedy__local_repair">Greedy · Local Repair</option>
+          <option value="greedy__full_recolor">Greedy · Full Recolor</option>
+        </select>
+
+        <div class="dock-divider"></div>
+
+        <!-- Tombol Skenario ala 3D -->
+        <button class="dock-btn sc-btn" data-sc="S0" type="button" title="S0: Sarang Tenang">S0</button>
+        <button class="dock-btn sc-btn active" data-sc="S1" type="button" title="S1: Sarang Terganggu (R=42m)">S1</button>
+        <button class="dock-btn sc-btn" data-sc="S2" type="button" title="S2: Radius Diperbesar (R=46m)">S2</button>
+
+        <div class="dock-divider"></div>
+
+        <!-- Switch 2D <-> 3D -->
+        <div class="mode-pill" role="tablist" aria-label="Mode 2D atau 3D">
+          <button id="btn-mode-2d" class="active" type="button">2D</button>
+          <button id="btn-mode-3d" type="button">3D</button>
+        </div>
+
+        <button id="btn-reset-view" class="dock-btn" type="button" title="Reset posisi kamera / kanvas">⌖</button>
+        <button id="btn-save-img" class="dock-btn" type="button" title="Simpan gambar PNG">⬇ PNG</button>
+      </div>
+    </nav>
   </div>
 
   <!-- Vendor & modul 3D -->

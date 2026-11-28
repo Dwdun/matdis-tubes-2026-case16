@@ -1,64 +1,67 @@
 /**
  * visualizer/static/app.js
- * Pengendali utama halaman web: menyinkronkan GraphView (Greedy & DSATUR)
- * dan Scene3D pada frame, skenario, radius, dan highlight yang sama.
+ * Pengendali terpadu 2D (GraphView) & 3D (Scene3D) dengan animasi step-by-step
+ * pewarnaan simpul satu per satu lalu lanjut ke event dan alur evakuasi.
  */
 (function (global) {
   'use strict';
 
-  const SESSION_COLORS = [
-    { bg: '#0D99FF', fg: '#FFFFFF' },
-    { bg: '#F24822', fg: '#FFFFFF' },
-    { bg: '#14AE5C', fg: '#FFFFFF' },
-    { bg: '#FFCD29', fg: '#1E1E1E' },
-    { bg: '#9747FF', fg: '#FFFFFF' },
-    { bg: '#FF7262', fg: '#1E1E1E' },
-    { bg: '#00B6B6', fg: '#FFFFFF' },
-    { bg: '#EC4899', fg: '#FFFFFF' },
+  // Palet sama persis dengan scene3d/palette.js
+  const SESSION_HEX = [
+    '#f59e0b', // 1
+    '#8b5cf6', // 2
+    '#0ea5e9', // 3
+    '#ef4444', // 4
+    '#10b981', // 5
+    '#f97316', // 6
+    '#ec4899', // 7
+    '#3b82f6', // 8
   ];
 
   const state = {
-    scenariosMeta: [],
     scenarioData: null,
     osmData: null,
     selectedScenario: 'S1',
-    selectedPolicy: 'local_repair',
     selectedAlgo: 'dsatur',
+    selectedPolicy: 'local_repair',
     mode: '2d',
-    traces: { greedy: null, dsatur: null },
-    stepIndex: 0,
+    trace: null,
+    otherTrace: null,
+    timeline: [],
+    substepIdx: 0,
+    playing: false,
     timerId: null,
     activeSessionFilter: null,
+    showCompare: false,
   };
 
-  const viewGreedy = new global.GraphView(document.getElementById('graph-greedy'));
-  const viewDsatur = new global.GraphView(document.getElementById('graph-dsatur'));
+  const graphView = new global.GraphView(document.getElementById('graph-canvas'));
   let scene3d = null;
 
   const els = {
-    selScenario: document.getElementById('sel-scenario'),
-    selPolicy: document.getElementById('sel-policy'),
-    selAlgo: document.getElementById('sel-algo'),
-    btnMode2d: document.getElementById('btn-mode-2d'),
-    btnMode3d: document.getElementById('btn-mode-3d'),
-    btnInspector: document.getElementById('btn-toggle-inspector'),
-    btnSaveImg: document.getElementById('btn-save-img'),
     stage2d: document.getElementById('stage-2d'),
     stage3d: document.getElementById('stage-3d'),
     scene3dContainer: document.getElementById('scene3d-container'),
-    inspector: document.getElementById('inspector-panel'),
-    badgeGreedy: document.getElementById('badge-greedy'),
-    badgeDsatur: document.getElementById('badge-dsatur'),
-    metricsTag: document.getElementById('metrics-scenario-tag'),
-    metricsBody: document.getElementById('metrics-tbody'),
-    orderAlgoLabel: document.getElementById('order-algo-label'),
-    orderList: document.getElementById('order-list'),
-    btnClearHl: document.getElementById('btn-clear-hl'),
-    eventLog: document.getElementById('event-log'),
+    selAlgoPolicy: document.getElementById('sel-algo-policy'),
+    scBtns: Array.from(document.querySelectorAll('.sc-btn')),
+    btnMode2d: document.getElementById('btn-mode-2d'),
+    btnMode3d: document.getElementById('btn-mode-3d'),
     btnPlay: document.getElementById('btn-play'),
-    btnPause: document.getElementById('btn-pause'),
     stepSlider: document.getElementById('step-slider'),
     stepBadge: document.getElementById('step-badge'),
+    btnResetView: document.getElementById('btn-reset-view'),
+    btnSaveImg: document.getElementById('btn-save-img'),
+    hudScenarioPill: document.getElementById('hud-scenario-pill'),
+    sessionPills: document.getElementById('session-pills'),
+    telAlgo: document.getElementById('tel-algo'),
+    telPhase: document.getElementById('tel-phase'),
+    telColors: document.getElementById('tel-colors'),
+    telEdges: document.getElementById('tel-edges'),
+    telRecolored: document.getElementById('tel-recolored'),
+    telWait: document.getElementById('tel-wait'),
+    stepNarration: document.getElementById('step-narration'),
+    btnToggleCompare: document.getElementById('btn-toggle-compare'),
+    compareBox: document.getElementById('compare-box'),
   };
 
   async function fetchJson(url) {
@@ -78,9 +81,9 @@
     return scene3d;
   }
 
-  function getScenarioRadius(scenarioId) {
+  function getScenarioRadius(scId) {
     if (!state.scenarioData) return null;
-    const sc = (state.scenarioData.scenarios || []).find((s) => String(s.id) === String(scenarioId));
+    const sc = (state.scenarioData.scenarios || []).find((s) => String(s.id) === String(scId));
     if (!sc) return null;
     if (sc.radius != null) return Number(sc.radius);
     const evIds = sc.events || [];
@@ -89,14 +92,145 @@
     return ev && ev.radius != null ? Number(ev.radius) : null;
   }
 
+  /**
+   * Bangun timeline sub-step:
+   *   1) Belum diwarnai
+   *   2) Pewarnaan simpul satu per satu (step 0)
+   *   3) Event gangguan sarang & perbaikan warna satu per satu (jika ada step event)
+   *   4) Tahap alur evakuasi bergelombang
+   */
+  function buildTimeline(trace) {
+    if (!trace || !Array.isArray(trace.steps) || trace.steps.length === 0) return [];
+    const frames = [];
+    const step0 = trace.steps[0];
+    const order0 =
+      Array.isArray(step0.order) && step0.order.length > 0
+        ? step0.order
+        : Object.keys(step0.colors || {}).sort();
+
+    // 0. Kondisi awal sebelum pewarnaan
+    frames.push({
+      phase: 'Inisialisasi',
+      narration: 'Graf konflik awal (Aturan 1: jalur sempit). Simpul belum diwarnai.',
+      radius: null,
+      highlight: [],
+      evacuate: false,
+      frame: {
+        step: 0,
+        event: null,
+        edges_added: [],
+        colors: {},
+        n_colors: 0,
+        recolored: [],
+        valid: true,
+        ms: 0,
+      },
+    });
+
+    // 1..N. Pewarnaan simpul satu per satu
+    const partialColors = {};
+    for (let i = 0; i < order0.length; i++) {
+      const zid = order0[i];
+      const c = step0.colors[zid];
+      partialColors[zid] = c;
+      frames.push({
+        phase: `Pewarnaan (${i + 1}/${order0.length})`,
+        narration: `Simpul ${zid} diberi warna Sesi ${c}.`,
+        radius: null,
+        highlight: [zid],
+        evacuate: false,
+        frame: {
+          step: 0,
+          event: null,
+          edges_added: [],
+          colors: { ...partialColors },
+          n_colors: new Set(Object.values(partialColors)).size,
+          recolored: [],
+          valid: true,
+          ms: step0.ms,
+        },
+      });
+    }
+
+    // Jika ada step event (S1 / S2)
+    let latestFrame = step0;
+    const scRadius = getScenarioRadius(state.selectedScenario);
+
+    for (let sIdx = 1; sIdx < trace.steps.length; sIdx++) {
+      const evStep = trace.steps[sIdx];
+      const addedCount = (evStep.edges_added || []).length;
+      const recoloredList = evStep.recolored || [];
+
+      // Tahap munculnya event + sisi konflik baru
+      frames.push({
+        phase: `Event ${evStep.event || 'EV1'}`,
+        narration: `Sarang terganggu (R = ${scRadius ?? '-'} m): ${addedCount} sisi konflik baru muncul.`,
+        radius: scRadius,
+        highlight: recoloredList,
+        evacuate: false,
+        frame: {
+          step: evStep.step,
+          event: evStep.event,
+          edges_added: evStep.edges_added || [],
+          colors: { ...latestFrame.colors },
+          n_colors: latestFrame.n_colors,
+          recolored: recoloredList,
+          valid: false,
+          ms: evStep.ms,
+        },
+      });
+
+      // Pewarnaan ulang satu per satu simpul yang berubah
+      const workingColors = { ...latestFrame.colors };
+      if (recoloredList.length > 0) {
+        for (let r = 0; r < recoloredList.length; r++) {
+          const zid = recoloredList[r];
+          workingColors[zid] = evStep.colors[zid];
+          frames.push({
+            phase: `Perbaikan (${r + 1}/${recoloredList.length})`,
+            narration: `${zid} diperbarui menjadi Sesi ${evStep.colors[zid]} (${state.selectedPolicy}).`,
+            radius: scRadius,
+            highlight: [zid],
+            evacuate: false,
+            frame: {
+              step: evStep.step,
+              event: evStep.event,
+              edges_added: evStep.edges_added || [],
+              colors: { ...workingColors },
+              n_colors: new Set(Object.values(workingColors)).size,
+              recolored: recoloredList.slice(0, r + 1),
+              valid: r === recoloredList.length - 1 ? evStep.valid : false,
+              ms: evStep.ms,
+            },
+          });
+        }
+      }
+      latestFrame = evStep;
+    }
+
+    // Tahap akhir: Alur Evakuasi Bergelombang
+    const finalSessions = computeSessionOrder(latestFrame);
+    const firstWave = finalSessions[0];
+    frames.push({
+      phase: 'Alur Evakuasi',
+      narration: firstWave
+        ? `Jadwal siap: ${finalSessions.length} sesi. Gelombang #1 (Sesi ${firstWave.colorNum}) terdekat sarang dievakuasi lebih dulu.`
+        : 'Jadwal evakuasi siap.',
+      radius: trace.steps.length > 1 ? scRadius : null,
+      highlight: firstWave ? firstWave.members.map((m) => m.id) : [],
+      evacuate: true,
+      frame: latestFrame,
+    });
+
+    return frames;
+  }
+
   function computeSessionOrder(frame) {
     if (!frame || !frame.colors || !state.scenarioData) return [];
     const hazard = (state.scenarioData.hazards || [])[0];
     const hPos = hazard && hazard.pos ? hazard.pos : [0, 0];
     const posMap = new Map();
-    for (const n of state.scenarioData.nodes || []) {
-      posMap.set(n.id, n.pos);
-    }
+    for (const n of state.scenarioData.nodes || []) posMap.set(n.id, n.pos);
 
     const groups = new Map();
     for (const [zid, cNum] of Object.entries(frame.colors)) {
@@ -108,9 +242,12 @@
 
     const sessions = Array.from(groups.entries()).map(([colorNum, members]) => {
       const dists = members.map((m) => m.dist);
-      const minDist = Math.min(...dists);
-      const avgDist = dists.reduce((a, b) => a + b, 0) / dists.length;
-      return { colorNum: Number(colorNum), members, minDist, avgDist };
+      return {
+        colorNum: Number(colorNum),
+        members,
+        minDist: Math.min(...dists),
+        avgDist: dists.reduce((a, b) => a + b, 0) / dists.length,
+      };
     });
 
     sessions.sort((a, b) => {
@@ -121,162 +258,127 @@
     return sessions;
   }
 
-  function computeWaitMetrics(trace, frame, radius) {
-    const summary = (trace && trace.summary) || {};
-    if (summary.tunggu_terdekat != null && summary.tunggu_zona_bahaya != null) {
-      return {
-        tungguTerdekat: summary.tunggu_terdekat,
-        tungguBahaya: Number(summary.tunggu_zona_bahaya).toFixed(2),
-      };
-    }
-    const sessions = computeSessionOrder(frame);
-    if (sessions.length === 0) return { tungguTerdekat: '-', tungguBahaya: '-' };
+  function applySubstep(idx) {
+    if (state.timeline.length === 0) return;
+    state.substepIdx = Math.max(0, Math.min(idx, state.timeline.length - 1));
+    const entry = state.timeline[state.substepIdx];
+    const frame = entry.frame;
 
-    let nearestRank = 1;
-    let bestMin = Infinity;
-    sessions.forEach((s, idx) => {
-      if (s.minDist < bestMin) {
-        bestMin = s.minDist;
-        nearestRank = idx + 1;
-      }
-    });
-
-    if (!radius || radius <= 0) {
-      return { tungguTerdekat: nearestRank, tungguBahaya: '-' };
-    }
-    const dangerRanks = [];
-    sessions.forEach((s, idx) => {
-      const rank = idx + 1;
-      for (const m of s.members) {
-        if (m.dist <= radius) dangerRanks.push(rank);
-      }
-    });
-    const avgDanger =
-      dangerRanks.length > 0
-        ? (dangerRanks.reduce((a, b) => a + b, 0) / dangerRanks.length).toFixed(2)
-        : '-';
-    return { tungguTerdekat: nearestRank, tungguBahaya: avgDanger };
-  }
-
-  function applyStep(idx) {
-    const gSteps = (state.traces.greedy && state.traces.greedy.steps) || [];
-    const dSteps = (state.traces.dsatur && state.traces.dsatur.steps) || [];
-    const maxLen = Math.max(gSteps.length, dSteps.length, 1);
-    state.stepIndex = Math.max(0, Math.min(idx, maxLen - 1));
-
-    const gFrame = gSteps[Math.min(state.stepIndex, gSteps.length - 1)] || null;
-    const dFrame = dSteps[Math.min(state.stepIndex, dSteps.length - 1)] || null;
-    const activeFrame = state.selectedAlgo === 'greedy' ? gFrame : dFrame;
-
-    const hasEvent = Boolean(activeFrame && activeFrame.event);
-    const radius = hasEvent ? getScenarioRadius(state.selectedScenario) : null;
-
-    viewGreedy.setFrame(gFrame);
-    viewGreedy.setRadius(radius);
-    viewDsatur.setFrame(dFrame);
-    viewDsatur.setRadius(radius);
+    graphView.setFrame(frame);
+    graphView.setRadius(entry.radius);
+    graphView.highlight(state.activeSessionFilter ? getSessionMembers(frame, state.activeSessionFilter) : entry.highlight);
 
     if (scene3d && state.mode === '3d') {
-      scene3d.setFrame(activeFrame);
-      scene3d.setRadius(radius);
+      scene3d.setFrame(frame);
+      scene3d.setRadius(entry.radius);
+      scene3d.highlight(state.activeSessionFilter ? getSessionMembers(frame, state.activeSessionFilter) : entry.highlight);
+      if (entry.evacuate && typeof scene3d.replayEvacuation === 'function') {
+        scene3d.replayEvacuation();
+      }
     }
 
-    els.stepSlider.max = String(Math.max(0, maxLen - 1));
-    els.stepSlider.value = String(state.stepIndex);
-    const stepNum = activeFrame ? activeFrame.step : state.stepIndex;
-    els.stepBadge.textContent = `Step ${stepNum} (${state.stepIndex + 1}/${maxLen})`;
+    els.stepSlider.max = String(Math.max(0, state.timeline.length - 1));
+    els.stepSlider.value = String(state.substepIdx);
+    els.stepBadge.textContent = `${state.substepIdx} / ${state.timeline.length - 1}`;
 
-    els.badgeGreedy.textContent = gFrame ? `n_colors: ${gFrame.n_colors} · valid: ${gFrame.valid}` : '-';
-    els.badgeDsatur.textContent = dFrame ? `n_colors: ${dFrame.n_colors} · valid: ${dFrame.valid}` : '-';
-
-    renderMetrics(gFrame, dFrame, radius);
-    renderOrderList(activeFrame);
-    renderEventLog(activeFrame, radius);
+    renderHud(entry, frame);
   }
 
-  function renderMetrics(gFrame, dFrame, radius) {
-    els.metricsTag.textContent = `${state.selectedScenario} · ${state.selectedPolicy}`;
-    const gWait = computeWaitMetrics(state.traces.greedy, gFrame, radius);
-    const dWait = computeWaitMetrics(state.traces.dsatur, dFrame, radius);
-
-    const rows = [
-      ['n_colors', gFrame ? gFrame.n_colors : '-', dFrame ? dFrame.n_colors : '-'],
-      ['recolored', gFrame ? gFrame.recolored.length : '-', dFrame ? dFrame.recolored.length : '-'],
-      ['ms', gFrame ? Number(gFrame.ms).toFixed(2) : '-', dFrame ? Number(dFrame.ms).toFixed(2) : '-'],
-      ['tunggu_terdekat', gWait.tungguTerdekat, dWait.tungguTerdekat],
-      ['tunggu_zona_bahaya', gWait.tungguBahaya, dWait.tungguBahaya],
-    ];
-
-    els.metricsBody.innerHTML = rows
-      .map(([k, gv, dv]) => `<tr><td>${k}</td><td>${gv}</td><td>${dv}</td></tr>`)
-      .join('');
+  function getSessionMembers(frame, colorNum) {
+    if (!frame || !frame.colors) return [];
+    return Object.entries(frame.colors)
+      .filter(([, c]) => Number(c) === Number(colorNum))
+      .map(([id]) => id);
   }
 
-  function renderOrderList(frame) {
-    els.orderAlgoLabel.textContent = state.selectedAlgo.toUpperCase();
+  function renderHud(entry, frame) {
+    els.hudScenarioPill.textContent = state.selectedScenario;
+    const algoLabel = state.selectedAlgo === 'dsatur' ? 'DSATUR' : 'Greedy';
+    const polLabel = state.selectedPolicy === 'local_repair' ? 'Local Repair' : 'Full Recolor';
+    els.telAlgo.textContent = `${algoLabel} · ${polLabel}`;
+    els.telPhase.textContent = entry.phase;
+    els.telColors.textContent = `${frame.n_colors} sesi`;
+    els.telEdges.textContent = `${(frame.edges_added || []).length} sisi`;
+    els.telRecolored.textContent = `${(frame.recolored || []).length} zona`;
+    els.stepNarration.textContent = entry.narration;
+
     const sessions = computeSessionOrder(frame);
+    els.telWait.textContent = sessions.length > 0 ? `#1 (min ${sessions[0].minDist.toFixed(1)} m)` : '-';
+
+    els.sessionPills.innerHTML = '';
     if (sessions.length === 0) {
-      els.orderList.innerHTML = '<div class="event-log">Belum ada data pewarnaan.</div>';
-      return;
+      els.sessionPills.innerHTML = '<span style="font-size:11.5px;color:#64748b;">Belum ada sesi</span>';
+    } else {
+      sessions.forEach((s, i) => {
+        const hex = SESSION_HEX[(s.colorNum - 1) % SESSION_HEX.length];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'session-pill' + (state.activeSessionFilter === s.colorNum ? ' active' : '');
+        btn.innerHTML = `<span class="session-dot" style="background:${hex}"></span>G${i + 1} (#${s.colorNum})`;
+        btn.title = `${s.members.length} zona · min ${s.minDist.toFixed(1)} m`;
+        btn.onclick = () => {
+          state.activeSessionFilter = state.activeSessionFilter === s.colorNum ? null : s.colorNum;
+          applySubstep(state.substepIdx);
+        };
+        els.sessionPills.appendChild(btn);
+      });
     }
 
-    els.orderList.innerHTML = '';
-    sessions.forEach((s, idx) => {
-      const pal = SESSION_COLORS[(s.colorNum - 1) % SESSION_COLORS.length];
-      const chip = document.createElement('div');
-      chip.className = 'order-chip' + (state.activeSessionFilter === s.colorNum ? ' active' : '');
-      const ids = s.members.map((m) => m.id);
-      chip.innerHTML = `
-        <span>
-          <span class="order-swatch" style="background:${pal.bg};color:${pal.fg}">${s.colorNum}</span>
-          <strong>Urutan #${idx + 1}</strong> · ${ids.length} zona
-        </span>
-        <span class="graph-card-sub">min ${s.minDist.toFixed(1)} m</span>
+    if (state.otherTrace && state.trace) {
+      const aSum = state.trace.summary;
+      const bSum = state.otherTrace.summary;
+      const otherName = state.selectedAlgo === 'dsatur' ? 'Greedy' : 'DSATUR';
+      els.compareBox.innerHTML = `
+        <strong>${algoLabel}</strong>: ${aSum.max_colors} warna, ${aSum.total_recolored} recolored<br/>
+        <strong>${otherName}</strong>: ${bSum.max_colors} warna, ${bSum.total_recolored} recolored
       `;
-      chip.onclick = () => {
-        state.activeSessionFilter = state.activeSessionFilter === s.colorNum ? null : s.colorNum;
-        const hl = state.activeSessionFilter ? ids : [];
-        viewGreedy.highlight(hl);
-        viewDsatur.highlight(hl);
-        if (scene3d) scene3d.highlight(hl);
-        renderOrderList(frame);
-      };
-      els.orderList.appendChild(chip);
-    });
-  }
-
-  function renderEventLog(frame, radius) {
-    if (!frame) {
-      els.eventLog.textContent = 'Tidak ada frame.';
-      return;
     }
-    const isEvent = Boolean(frame.event);
-    const pill = isEvent
-      ? `<span class="event-pill alert">EVENT ${frame.event} (R=${radius ?? '-'} m)</span>`
-      : `<span class="event-pill calm">KONDISI AWAL / TENANG</span>`;
-    const added = (frame.edges_added || []).length;
-    const rec = (frame.recolored || []).length > 0 ? frame.recolored.join(', ') : 'tidak ada';
-    els.eventLog.innerHTML = `
-      <div style="margin-bottom:6px;">${pill}</div>
-      <div>Sisi baru ditambahkan: <strong>${added}</strong></div>
-      <div>Zona diwarnai ulang: <strong>${rec}</strong></div>
-    `;
   }
 
-  async function loadTracesForSelection() {
-    stopPlayback();
+  async function loadSelection() {
+    stopPlay();
     const sc = state.selectedScenario;
+    const algo = state.selectedAlgo;
     const pol = state.selectedPolicy;
-    const [gTrace, dTrace] = await Promise.all([
-      fetchJson(`/api/trace/${sc}__greedy__${pol}`).catch(() => null),
-      fetchJson(`/api/trace/${sc}__dsatur__${pol}`).catch(() => null),
+    const otherAlgo = algo === 'dsatur' ? 'greedy' : 'dsatur';
+
+    const [mainTrace, otherTrace] = await Promise.all([
+      fetchJson(`/api/trace/${sc}__${algo}__${pol}`),
+      fetchJson(`/api/trace/${sc}__${otherAlgo}__${pol}`).catch(() => null),
     ]);
-    state.traces.greedy = gTrace;
-    state.traces.dsatur = dTrace;
+
+    state.trace = mainTrace;
+    state.otherTrace = otherTrace;
     state.activeSessionFilter = null;
-    viewGreedy.highlight([]);
-    viewDsatur.highlight([]);
-    applyStep(0);
+    state.timeline = buildTimeline(mainTrace);
+
+    els.scBtns.forEach((b) => b.classList.toggle('active', b.dataset.sc === sc));
+    applySubstep(0);
+  }
+
+  function startPlay() {
+    if (state.playing || state.timeline.length <= 1) return;
+    state.playing = true;
+    els.btnPlay.textContent = '⏸ Jeda';
+    if (state.substepIdx >= state.timeline.length - 1) {
+      applySubstep(0);
+    }
+    state.timerId = setInterval(() => {
+      if (state.substepIdx >= state.timeline.length - 1) {
+        stopPlay();
+        return;
+      }
+      applySubstep(state.substepIdx + 1);
+    }, 340);
+  }
+
+  function stopPlay() {
+    state.playing = false;
+    els.btnPlay.textContent = '▶ Putar';
+    if (state.timerId) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
   }
 
   function setMode(nextMode) {
@@ -293,52 +395,37 @@
       const s3 = ensureScene3D();
       if (s3) {
         if (typeof s3.resize === 'function') s3.resize();
-        applyStep(state.stepIndex);
+        applySubstep(state.substepIdx);
       }
-    }
-  }
-
-  function startPlayback() {
-    if (state.timerId) return;
-    const steps = (state.traces[state.selectedAlgo] && state.traces[state.selectedAlgo].steps) || [];
-    if (steps.length <= 1) return;
-    state.timerId = setInterval(() => {
-      const next = (state.stepIndex + 1) % steps.length;
-      applyStep(next);
-    }, 1500);
-  }
-
-  function stopPlayback() {
-    if (state.timerId) {
-      clearInterval(state.timerId);
-      state.timerId = null;
     }
   }
 
   function saveSnapshot() {
     if (state.mode === '3d' && scene3d && scene3d.renderer && scene3d.renderer.domElement) {
-      const url = scene3d.renderer.domElement.toDataURL('image/png');
-      triggerDownload(url, `case16_3d_${state.selectedScenario}_${state.selectedAlgo}.png`);
+      triggerDownload(
+        scene3d.renderer.domElement.toDataURL('image/png'),
+        `case16_3d_${state.selectedScenario}_${state.selectedAlgo}.png`
+      );
       return;
     }
-    const targetId = state.selectedAlgo === 'greedy' ? 'graph-greedy' : 'graph-dsatur';
-    const svg = document.querySelector(`#${targetId} svg`);
+    const svg = document.querySelector('#graph-canvas svg');
     if (!svg) return;
-    const serializer = new XMLSerializer();
-    const svgStr = serializer.serializeToString(svg);
-    const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
+    const svgStr = new XMLSerializer().serializeToString(svg);
+    const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }));
     const img = new Image();
     img.onload = () => {
       const canvas = document.createElement('canvas');
-      canvas.width = 1200;
-      canvas.height = 840;
+      canvas.width = 1400;
+      canvas.height = 924;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#f5f6f8';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       URL.revokeObjectURL(url);
-      triggerDownload(canvas.toDataURL('image/png'), `case16_2d_${state.selectedScenario}_${state.selectedAlgo}.png`);
+      triggerDownload(
+        canvas.toDataURL('image/png'),
+        `case16_2d_${state.selectedScenario}_${state.selectedAlgo}.png`
+      );
     };
     img.src = url;
   }
@@ -353,62 +440,54 @@
   }
 
   async function init() {
-    const [scenariosList, case16Data, osmData] = await Promise.all([
-      fetchJson('/api/scenarios'),
+    const [case16Data, osmData] = await Promise.all([
       fetchJson('/api/scenario/case16'),
       fetchJson('/api/osm').catch(() => null),
     ]);
-
-    state.scenariosMeta = scenariosList;
     state.scenarioData = case16Data;
     state.osmData = osmData;
+    graphView.setScenario(case16Data, osmData);
 
-    const caseEntry = scenariosList.find((s) => s.name === 'case16') || scenariosList[0];
-    const scIds = (caseEntry && caseEntry.scenarios) || ['S0', 'S1', 'S2'];
-    els.selScenario.innerHTML = scIds.map((id) => `<option value="${id}">${id}</option>`).join('');
-    state.selectedScenario = scIds.includes('S1') ? 'S1' : scIds[0];
-    els.selScenario.value = state.selectedScenario;
+    els.selAlgoPolicy.onchange = () => {
+      const [algo, pol] = els.selAlgoPolicy.value.split('__');
+      state.selectedAlgo = algo;
+      state.selectedPolicy = pol;
+      loadSelection();
+    };
 
-    viewGreedy.setScenario(case16Data, osmData);
-    viewDsatur.setScenario(case16Data, osmData);
+    els.scBtns.forEach((btn) => {
+      btn.onclick = () => {
+        state.selectedScenario = btn.dataset.sc;
+        loadSelection();
+      };
+    });
 
-    els.selScenario.onchange = () => {
-      state.selectedScenario = els.selScenario.value;
-      loadTracesForSelection();
-    };
-    els.selPolicy.onchange = () => {
-      state.selectedPolicy = els.selPolicy.value;
-      loadTracesForSelection();
-    };
-    els.selAlgo.onchange = () => {
-      state.selectedAlgo = els.selAlgo.value;
-      applyStep(state.stepIndex);
-    };
     els.btnMode2d.onclick = () => setMode('2d');
     els.btnMode3d.onclick = () => setMode('3d');
-    els.btnToggleInspector?.addEventListener('click', () => {});
-    els.btnInspector.onclick = () => els.inspector.classList.toggle('collapsed');
-    els.btnSaveImg.onclick = saveSnapshot;
-    els.btnPlay.onclick = startPlayback;
-    els.btnPause.onclick = stopPlayback;
+    els.btnPlay.onclick = () => (state.playing ? stopPlay() : startPlay());
     els.stepSlider.oninput = () => {
-      stopPlayback();
-      applyStep(Number(els.stepSlider.value));
+      stopPlay();
+      applySubstep(Number(els.stepSlider.value));
     };
-    els.btnClearHl.onclick = () => {
-      state.activeSessionFilter = null;
-      viewGreedy.highlight([]);
-      viewDsatur.highlight([]);
-      if (scene3d) scene3d.highlight([]);
-      const steps = (state.traces[state.selectedAlgo] && state.traces[state.selectedAlgo].steps) || [];
-      renderOrderList(steps[state.stepIndex]);
+    els.btnResetView.onclick = () => {
+      if (state.mode === '2d') {
+        graphView.resetView();
+      } else if (scene3d && typeof scene3d.resetCamera === 'function') {
+        scene3d.resetCamera();
+      }
+    };
+    els.btnSaveImg.onclick = saveSnapshot;
+    els.btnToggleCompare.onclick = () => {
+      state.showCompare = !state.showCompare;
+      els.compareBox.style.display = state.showCompare ? 'block' : 'none';
+      els.btnToggleCompare.classList.toggle('active-blue', state.showCompare);
     };
 
-    await loadTracesForSelection();
+    await loadSelection();
   }
 
   init().catch((err) => {
     console.error(err);
-    els.eventLog.textContent = `Gagal memuat: ${err.message}`;
+    els.stepNarration.textContent = `Gagal memuat: ${err.message}`;
   });
 })(window);
