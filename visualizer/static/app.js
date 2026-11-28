@@ -50,7 +50,6 @@
     stepSlider: document.getElementById('step-slider'),
     stepBadge: document.getElementById('step-badge'),
     btnResetView: document.getElementById('btn-reset-view'),
-    btnSaveImg: document.getElementById('btn-save-img'),
     btnPov: document.getElementById('btn-pov'),
     btnMute: document.getElementById('btn-mute'),
     povPopover: document.getElementById('pov-popover'),
@@ -74,7 +73,7 @@
     const v3 = bridge.view3D;
     if (!v3 || !v3.camera || !v3.controls) return;
     const t = v3.controls.target;
-    v3.camera.position.set(t.x, t.y + 195, t.z + 24);
+    v3.camera.position.set(t.x, t.y + 265, t.z + 32);
     v3.controls.update();
   }
 
@@ -477,45 +476,6 @@
     bridge.setMode(nextMode);
   }
 
-  function saveSnapshot() {
-    if (state.mode === '3d' && bridge.view3D && bridge.view3D.renderer && bridge.view3D.renderer.domElement) {
-      triggerDownload(
-        bridge.view3D.renderer.domElement.toDataURL('image/png'),
-        `case16_3d_${state.selectedScenario}_${state.selectedAlgo}.png`
-      );
-      return;
-    }
-    const svg = document.querySelector('#graph-canvas svg');
-    if (!svg) return;
-    const svgStr = new XMLSerializer().serializeToString(svg);
-    const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }));
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 1400;
-      canvas.height = 924;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#f5f6f8';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(url);
-      triggerDownload(
-        canvas.toDataURL('image/png'),
-        `case16_2d_${state.selectedScenario}_${state.selectedAlgo}.png`
-      );
-    };
-    img.src = url;
-  }
-
-  function triggerDownload(href, filename) {
-    const a = document.createElement('a');
-    a.href = href;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }
-
   function buildPovMenu() {
     const options = [
       { id: '', label: 'Kamera Bebas (Orbit)' },
@@ -579,7 +539,6 @@
         setTopDown3DCamera();
       }
     };
-    els.btnSaveImg.onclick = saveSnapshot;
     els.btnPov.onclick = () => {
       if (state.mode !== '3d') return;
       buildPovMenu();

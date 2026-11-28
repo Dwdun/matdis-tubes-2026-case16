@@ -21,24 +21,22 @@
 
     <!-- Judul mengambang di tengah atas -->
     <header class="top-title-pill glass-card">
-      <div class="title-eyebrow">Matdis Lanjut · Kasus 16</div>
       <h1 class="title-main">Penjadwalan Zona Redhill Market</h1>
-      <div class="title-sub">Pewarnaan Graf Dinamis · Greedy &amp; DSATUR</div>
     </header>
 
     <!-- Informasi Kiri Atas (Transparan Frosted Glass) -->
     <aside class="hud-top-left">
       <div class="glass-card">
-        <div class="hud-heading">
+        <div class="hud-heading-lg">
           <span>Jadwal Sesi Evakuasi</span>
-          <span id="hud-scenario-pill" style="font-family:var(--font-mono);color:#64748b;">S1</span>
+          <span id="hud-scenario-pill" style="font-family:var(--font-mono);font-size:12px;color:#0284c7;">S1</span>
         </div>
         <div id="session-pills" class="session-pills"></div>
       </div>
 
       <div class="glass-card">
         <div class="hud-heading">
-          <span>Telemetri Pewarnaan</span>
+          <span>Info Pewarnaan</span>
           <button id="btn-toggle-compare" class="dock-btn" style="height:22px;padding:0 7px;font-size:10px;border-radius:6px;" type="button">Bandingkan</button>
         </div>
         <div class="hud-row">
@@ -58,11 +56,11 @@
           <span id="tel-edges" class="hud-val">0 sisi</span>
         </div>
         <div class="hud-row">
-          <span class="hud-key">Recolored</span>
-          <span id="tel-recolored" class="hud-val">0</span>
+          <span class="hud-key">Berubah Warna</span>
+          <span id="tel-recolored" class="hud-val">0 zona</span>
         </div>
         <div class="hud-row">
-          <span class="hud-key">Tunggu Terdekat</span>
+          <span class="hud-key">Prioritas Terdekat</span>
           <span id="tel-wait" class="hud-val">-</span>
         </div>
         <div id="compare-box" style="display:none;margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.22);font-size:11px;color:#475569;"></div>
@@ -104,7 +102,6 @@
         <button id="btn-pov" class="dock-btn" type="button" title="POV First-Person Warga (Mode 3D)" disabled>POV</button>
         <button id="btn-mute" class="dock-btn" type="button" title="Suara & Narasi (Mode 3D)" disabled>🔊</button>
         <button id="btn-reset-view" class="dock-btn" type="button" title="Reset posisi kamera / kanvas">⌖</button>
-        <button id="btn-save-img" class="dock-btn" type="button" title="Simpan gambar PNG">⬇ PNG</button>
       </div>
     </nav>
 

@@ -504,7 +504,7 @@
       const colors = (this._frame && this._frame.colors) || {};
       const used = Array.from(new Set(Object.values(colors).filter((v) => v != null))).sort((a, b) => a - b);
 
-      let html = '';
+      let html = '<div class="gv-legend-title">Legenda</div>';
       if (used.length > 0) {
         html += '<div class="gv-legend-row">';
         for (const num of used) {
