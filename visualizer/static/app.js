@@ -103,10 +103,18 @@
     },
   });
 
+  const directorViewProxy = {
+    highlight: (ids) => bridge.highlight(ids),
+    getWaveSchedule: () =>
+      bridge.view3D && typeof bridge.view3D.getWaveSchedule === 'function'
+        ? bridge.view3D.getWaveSchedule()
+        : [],
+  };
+
   director =
     global.Scene3DModules && global.Scene3DModules.director
       ? new global.Scene3DModules.director.Scene3DDirector({
-          view: bridge,
+          view: directorViewProxy,
           bannerEl: els.directorBanner,
           onStepRequest: () => {},
           onStateChange: ({ muted }) => {
@@ -133,10 +141,20 @@
     return ev && ev.radius != null ? Number(ev.radius) : null;
   }
 
+  function getScenarioForDirector() {
+    if (!state.scenarioData) return null;
+    const r = getScenarioRadius(state.selectedScenario);
+    if (r == null) return state.scenarioData;
+    return {
+      ...state.scenarioData,
+      events: (state.scenarioData.events || []).map((ev) => ({ ...ev, radius: r })),
+    };
+  }
+
   /**
    * Bangun timeline sub-step:
    *   1) Belum diwarnai
-   *   2) Pewarnaan simpul satu per satu (step 0)
+   *   2) Pewarnaan simpul satu per satu (step 0) sesuai urutan asli algoritma
    *   3) Event gangguan sarang & perbaikan warna satu per satu (jika ada step event)
    *   4) Tahap alur evakuasi bergelombang
    */
@@ -144,10 +162,14 @@
     if (!trace || !Array.isArray(trace.steps) || trace.steps.length === 0) return [];
     const frames = [];
     const step0 = trace.steps[0];
+    // Urutan penyisipan key pada step0.colors merekam urutan asli pemilihan simpul (Greedy vs DSATUR)
+    const colorKeys = Object.keys(step0.colors || {});
     const order0 =
-      Array.isArray(step0.order) && step0.order.length > 0
-        ? step0.order
-        : Object.keys(step0.colors || {}).sort();
+      colorKeys.length > 0
+        ? colorKeys
+        : Array.isArray(step0.order)
+          ? step0.order
+          : [];
 
     // 0. Kondisi awal sebelum pewarnaan
     frames.push({
@@ -209,7 +231,7 @@
         radius: scRadius,
         highlight: recoloredList,
         evacuate: false,
-        triggerDirector: true,
+        triggerDirector: false,
         frame: {
           step: evStep.step,
           event: evStep.event,
@@ -262,7 +284,10 @@
       highlight: firstWave ? firstWave.members.map((m) => m.id) : [],
       evacuate: true,
       triggerDirector: true,
-      frame: latestFrame,
+      frame: {
+        ...latestFrame,
+        order: finalSessions.map((s) => s.colorNum),
+      },
     });
 
     return frames;
@@ -315,7 +340,7 @@
       bridge.replayEvacuation();
     }
     if (director && state.mode === '3d' && entry.triggerDirector) {
-      director.onFrameApplied(frame, state.scenarioData, true);
+      director.onFrameApplied(frame, getScenarioForDirector(), true);
     }
 
     els.stepSlider.max = String(Math.max(0, state.timeline.length - 1));
