@@ -68,6 +68,8 @@
     compareBox: document.getElementById('compare-box'),
   };
 
+  let director = null;
+
   const bridge = new global.Scene3DBridge({
     container2D: els.stage2d,
     container3D: els.scene3dContainer,
@@ -101,7 +103,7 @@
     },
   });
 
-  const director =
+  director =
     global.Scene3DModules && global.Scene3DModules.director
       ? new global.Scene3DModules.director.Scene3DDirector({
           view: bridge,
