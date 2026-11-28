@@ -51,7 +51,16 @@
   }
 
   function setHoveredBuilding(ctx, buildingMesh) {
-    if (ctx._hoveredBuilding === buildingMesh) return;
+    // Hanya gedung yang berisi node/warga (containedNodes.length > 0) yang dibuat transparan; sisanya tetap solid
+    const canCutaway = Boolean(
+      buildingMesh &&
+      buildingMesh.userData &&
+      Array.isArray(buildingMesh.userData.containedNodes) &&
+      buildingMesh.userData.containedNodes.length > 0
+    );
+    const targetMesh = canCutaway ? buildingMesh : null;
+    if (ctx._hoveredBuilding === targetMesh) return;
+
     if (ctx._hoveredBuilding && ctx._hoveredBuilding.userData) {
       const prev = ctx._hoveredBuilding.userData;
       for (const mat of (prev.xrayMaterials || [])) {
@@ -62,7 +71,7 @@
       }
       if (prev.interiorGroup) prev.interiorGroup.visible = false;
     }
-    ctx._hoveredBuilding = buildingMesh || null;
+    ctx._hoveredBuilding = targetMesh;
     if (ctx._hoveredBuilding && ctx._hoveredBuilding.userData) {
       const next = ctx._hoveredBuilding.userData;
       for (const mat of (next.xrayMaterials || [])) {
@@ -129,7 +138,7 @@
       const floorsText = data.levels ? `${data.levels} lantai` : `~${Math.max(1, Math.round(data.height / 3))} lantai`;
       const dimText = (data.width && data.depth) ? `${Number(data.width).toFixed(1)} m × ${Number(data.depth).toFixed(1)} m` : '-';
       const areaText = data.area_m2 ? `${Number(data.area_m2).toFixed(0)} m²` : null;
-      let insideHtml = '<div class="scene3d-tooltip-xray">👁 Interior Aktif (tidak ada node zona di dalam gedung ini)</div>';
+      let insideHtml = '';
       if (Array.isArray(data.containedNodes) && data.containedNodes.length > 0) {
         const tags = data.containedNodes.map((nid) => {
           const nr = ctx._nodeRecords.get(nid);

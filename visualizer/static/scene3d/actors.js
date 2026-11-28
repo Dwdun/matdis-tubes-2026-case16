@@ -204,19 +204,19 @@
 
       let bodyMesh;
       if (isGoal) {
-        const bodyGeo = new THREE.BoxGeometry(2.6 * s, 0.14, 2.6 * s);
+        const bodyGeo = new THREE.BoxGeometry(2.3 * s, 0.14, 2.3 * s);
         bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
         bodyMesh.position.y = 0.11;
         bodyMesh.receiveShadow = true;
         bodyMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(bodyGeo), new THREE.LineBasicMaterial({ color: 0xffffff })));
       } else {
-        const discR = 1.42 * s;
+        const discR = 1.12 * s;
         bodyMesh = new THREE.Mesh(new THREE.CylinderGeometry(discR, discR, 0.08, 24), bodyMat);
         bodyMesh.position.y = 0.095;
         bodyMesh.receiveShadow = true;
         const rimMesh = new THREE.Mesh(
-          new THREE.RingGeometry(discR * 0.86, discR * 1.04, 24),
-          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, side: THREE.DoubleSide })
+          new THREE.RingGeometry(discR * 0.85, discR * 1.03, 24),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, side: THREE.DoubleSide })
         );
         rimMesh.rotation.x = -Math.PI / 2;
         rimMesh.position.y = 0.142;
@@ -227,7 +227,7 @@
       const citizens = [];
       for (let c = 0; c < 3; c++) {
         const angle = (c / 3) * Math.PI * 2 + 0.4;
-        const radius = (isGoal ? 1.15 : 0.95) * s;
+        const radius = (isGoal ? 1.0 : 0.78) * s;
         const personFig = createPersonFigure(ctx, s, bodyMat, nodeCounter * 7 + c);
         personFig.group.position.set(x + Math.cos(angle) * radius, baseY + 0.12, z + Math.sin(angle) * radius);
         personFig.group.rotation.y = -angle + Math.PI * 0.5;
@@ -252,7 +252,7 @@
       }
 
       const ringMat = new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide, transparent: true, opacity: 0.92 });
-      const ringMesh = new THREE.Mesh(new THREE.RingGeometry(1.55 * s, 1.92 * s, 24), ringMat);
+      const ringMesh = new THREE.Mesh(new THREE.RingGeometry(1.24 * s, 1.54 * s, 24), ringMat);
       ringMesh.rotation.x = -Math.PI / 2;
       ringMesh.position.y = 0.12;
       ringMesh.visible = false;
@@ -389,19 +389,62 @@
 
       for (const [id, rec] of ctx._nodeRecords.entries()) {
         if (id === goalId) continue;
-        const pts = [];
+        const rawPts = [];
         let cur = id, guard = 0;
         while (cur && guard < 40) {
           const r = ctx._nodeRecords.get(cur);
-          if (r) pts.push([r.pos[0], r.pos[1]]);
+          if (r) rawPts.push([r.pos[0], r.pos[1]]);
           if (cur === goalId) break;
           cur = nextHop.get(cur);
           guard++;
         }
-        if (pts.length < 2) {
+        if (rawPts.length < 2) {
           const gRec = ctx._nodeRecords.get(goalId);
-          if (gRec) { pts.length = 0; pts.push([rec.pos[0], rec.pos[1]], [gRec.pos[0], gRec.pos[1]]); }
+          if (gRec) { rawPts.length = 0; rawPts.push([rec.pos[0], rec.pos[1]], [gRec.pos[0], gRec.pos[1]]); }
         }
+
+        // Hindari menembus dinding bangunan padat: sisipkan titik pintu masuk/keluar & belokan luar
+        const solidBuildings = ctx._buildingMeshes
+          .map((bm) => bm.userData)
+          .filter((ud) => ud && ud.buildingType !== 'roof' && ud.bounds);
+
+        const segHitsBox = (ax, az, bx, bz, box) => {
+          const pad = 0.6;
+          const minX = box.minX - pad, maxX = box.maxX + pad;
+          const minZ = box.minZ - pad, maxZ = box.maxZ + pad;
+          for (let k = 1; k <= 5; k++) {
+            const t = k / 6;
+            const px = ax + (bx - ax) * t;
+            const pz = az + (bz - az) * t;
+            if (px > minX && px < maxX && pz > minZ && pz < maxZ) return true;
+          }
+          return false;
+        };
+
+        const pts = [rawPts[0]];
+        for (let i = 1; i < rawPts.length; i++) {
+          const [ax, az] = rawPts[i - 1];
+          const [bx, bz] = rawPts[i];
+          for (const b of solidBuildings) {
+            const aIn = ctx._geom.pointInPolygon(ax, az, b.polygon);
+            const bIn = ctx._geom.pointInPolygon(bx, bz, b.polygon);
+            if (!aIn && !bIn && segHitsBox(ax, az, bx, bz, b.bounds)) {
+              // Rute memotong sudut gedung: belokkan melewati tepi terdekat di luar dinding
+              const mx = (ax + bx) * 0.5, mz = (az + bz) * 0.5;
+              const dLeft = Math.abs(mx - b.bounds.minX), dRight = Math.abs(mx - b.bounds.maxX);
+              const dTop = Math.abs(mz - b.bounds.minZ), dBot = Math.abs(mz - b.bounds.maxZ);
+              const minD = Math.min(dLeft, dRight, dTop, dBot);
+              const margin = 1.6;
+              if (minD === dLeft) pts.push([b.bounds.minX - margin, mz]);
+              else if (minD === dRight) pts.push([b.bounds.maxX + margin, mz]);
+              else if (minD === dTop) pts.push([mx, b.bounds.minZ - margin]);
+              else pts.push([mx, b.bounds.maxZ + margin]);
+              break;
+            }
+          }
+          pts.push([bx, bz]);
+        }
+
         const cumDist = [0];
         let total = 0;
         for (let i = 1; i < pts.length; i++) {
@@ -517,11 +560,13 @@
       const carShadowGeo = new THREE.PlaneGeometry(2.3, 4.6);
       const carColors = [0xe2e8f0, 0x334155, 0xdc2626, 0x2563eb, 0xf8fafc, 0x475569];
       const cabinMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.4 });
-      const parkedSpots = [[-82, 53.5], [-77, 53.5], [-72, 53.5], [-66, 54.0], [-58, 54.5], [-53, 55.0], [-79, 49.0], [-70, 49.0], [-61, 49.5]];
+      // Mobil terparkir di petak parkir (dimundurkan ke z=45.5..48.2 agar bersih dari jalur pejalan kaki Z18-Z19)
+      const parkedSpots = [[-82, 46.2], [-76.5, 46.2], [-71, 46.2], [-65, 46.8], [-58.5, 47.2], [-53, 47.6]];
       parkedSpots.forEach(([px, pz], ci) => {
         if (!geom.isInsideDiorama(ctx._dioramaCenter, ctx._dioramaRadius, px, pz, 5.0) || ctx._findContainingBuilding(px, pz)) return;
         const car = new THREE.Group();
         car.position.set(px, 0.06, pz);
+        car.rotation.y = Math.PI * 0.5;
         const csh = new THREE.Mesh(carShadowGeo, treeShadowMat);
         csh.rotation.x = -Math.PI / 2;
         csh.position.y = 0.02;

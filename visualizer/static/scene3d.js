@@ -35,6 +35,7 @@
       this._currentFrame = null;
       this._currentRadius = null;
       this._highlightedIds = new Set();
+      this._focusTagMode = false;
 
       this._buildingMeshes = [];
       this._roadMeshes = [];
@@ -127,11 +128,12 @@
       this._sunLight.castShadow = true;
       if (this._sunLight.shadow) {
         if (this._sunLight.shadow.mapSize) {
-          this._sunLight.shadow.mapSize.width = 1024;
-          this._sunLight.shadow.mapSize.height = 1024;
+          this._sunLight.shadow.mapSize.width = 2048;
+          this._sunLight.shadow.mapSize.height = 2048;
         }
-        this._sunLight.shadow.bias = -0.0005;
-        if ('normalBias' in this._sunLight.shadow) this._sunLight.shadow.normalBias = 0.04;
+        this._sunLight.shadow.bias = -0.0004;
+        if ('normalBias' in this._sunLight.shadow) this._sunLight.shadow.normalBias = 0.03;
+        if ('radius' in this._sunLight.shadow) this._sunLight.shadow.radius = 2.2;
       }
       this._fillLight = new THREE.DirectionalLight(0xbae6fd, 0.62);
       this._fillLight.position.set(-85, 60, -75);
@@ -281,7 +283,7 @@
       this._sceneScale = Math.max(0.65, Math.min(0.85 + (focusSpan - 18) / 145, 1.75));
 
       if (this._sunLight && this._sunLight.shadow && this._sunLight.shadow.camera) {
-        const sh = Math.max(this._dioramaRadius * 1.15, 50);
+        const sh = Math.min(Math.max(this._dioramaRadius * 0.88, 50), 130);
         Object.assign(this._sunLight.shadow.camera, { left: -sh, right: sh, top: sh, bottom: -sh, near: 10, far: Math.max(sh * 4, 480) });
         if (this._sunLight.shadow.camera.updateProjectionMatrix) this._sunLight.shadow.camera.updateProjectionMatrix();
       }
@@ -318,6 +320,12 @@
     setRadius(r) { this._sim.applyRadius(this, r); }
     setPov(zoneId) { this._sim.setPov(this, zoneId); }
     replayEvacuation() { this._sim.replayEvacuation(this); }
+    getWaveSchedule() { return Array.isArray(this._waveSchedule) ? this._waveSchedule : []; }
+    activateWave(waveIdx) { if (this._sim.activateWave) this._sim.activateWave(this, waveIdx); }
+    setTagFocusOnly(enabled) {
+      this._focusTagMode = Boolean(enabled);
+      this._renderOnce();
+    }
 
     highlight(nodeIds) {
       this._highlightedIds = new Set(Array.isArray(nodeIds) ? nodeIds : []);

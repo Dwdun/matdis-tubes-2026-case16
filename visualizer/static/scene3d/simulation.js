@@ -100,6 +100,11 @@
     const wasEvac = ctx._evacActive;
     ctx._evacActive = Boolean(frame && frame.event);
     ctx._sessionWaveMap.clear();
+    ctx._waveSchedule = [];
+    ctx._waveScheduleMap = new Map();
+    ctx._waveActualStart = new Map();
+    ctx._directorControlled = false;
+
     if (frame && Array.isArray(frame.order)) {
       frame.order.forEach((cNum, wIdx) => ctx._sessionWaveMap.set(Number(cNum), wIdx));
     }
@@ -109,6 +114,34 @@
         ctx._evacStartTime = nowTs;
         ctx._lastEventId = frame.event;
       }
+
+      // Jadwal sekuensial satu per satu: Gelombang berikutnya baru berangkat setelah gelombang sebelumnya tiba di T01
+      const orderArr = Array.isArray(frame && frame.order) ? frame.order : [];
+      let cursorSec = 6.8; // Jeda 6,8 detik agar sirine + narasi peringatan selesai dibaca sebelum Gelombang 1 berangkat
+      orderArr.forEach((rawColor, wIdx) => {
+        const cNum = Number(rawColor);
+        const zones = [];
+        let maxLen = 25;
+        for (const [zid, rec] of ctx._nodeRecords.entries()) {
+          if (rec.isGoal || rec.colorIndex !== cNum) continue;
+          zones.push(zid);
+          const pLen = rec.citizens && rec.citizens[0] && rec.citizens[0].evacPath
+            ? rec.citizens[0].evacPath.totalLen
+            : 25;
+          if (pLen > maxLen) maxLen = pLen;
+        }
+        zones.sort();
+        if (zones.length === 0) return;
+
+        // Durasi jalan per gelombang: 5.0 - 7.5 detik agar langkah kaki & rute jelas terlihat
+        const travelDur = Math.max(5.0, Math.min(maxLen / 11.5, 7.5));
+        const startSec = cursorSec;
+        const endSec = startSec + travelDur + 0.55;
+        const entry = { waveNum: wIdx + 1, colorNum: cNum, zones, startSec, endSec, travelDur };
+        ctx._waveSchedule.push(entry);
+        ctx._waveScheduleMap.set(wIdx, entry);
+        cursorSec = endSec + 0.9; // Jeda 0.9 detik sebelum gelombang berikutnya berangkat
+      });
     } else {
       ctx._lastEventId = null;
     }
@@ -155,7 +188,21 @@
   function replayEvacuation(ctx) {
     if (!ctx._evacActive) return;
     ctx._evacStartTime = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    if (ctx._waveActualStart) ctx._waveActualStart.clear();
     ctx._renderOnce();
+  }
+
+  /**
+   * Dipanggil oleh Director saat narasi gelombang sebelumnya selesai dibaca 100%,
+   * sehingga gelombang ke-waveIdx baru berangkat tepat pada saat itu.
+   */
+  function activateWave(ctx, waveIdx) {
+    if (!ctx._evacActive) return;
+    ctx._directorControlled = true;
+    const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const elapsedSec = Math.max(0, (now - ctx._evacStartTime) * 0.001);
+    if (!ctx._waveActualStart) ctx._waveActualStart = new Map();
+    ctx._waveActualStart.set(waveIdx, elapsedSec);
   }
 
   function samplePathAt(pathObj, dist) {
@@ -244,10 +291,20 @@
 
         if (ctx._evacActive && c.evacPath) {
           totalEvacuees++;
-          const waveDelaySec = waveIdx * 2.2 + c.citizenIdx * 0.35;
-          const speedMps = (rec.isRecolored ? 12.0 : 9.0) * Math.max(ctx._sceneScale * 0.72, 0.55);
-          const activeTime = evacElapsedSec - waveDelaySec;
-          const travelDur = c.evacPath.totalLen / speedMps;
+          const sched = ctx._waveScheduleMap ? ctx._waveScheduleMap.get(waveIdx) : null;
+          const waveTravel = sched ? sched.travelDur : 5.5;
+          let waveStart;
+          if (ctx._directorControlled) {
+            waveStart = (ctx._waveActualStart && ctx._waveActualStart.has(waveIdx))
+              ? ctx._waveActualStart.get(waveIdx)
+              : 999999; // Tunggu giliran sampai Director mengaktifkan gelombang ini
+          } else {
+            waveStart = sched ? sched.startSec : (6.8 + waveIdx * 6.5);
+          }
+          const citizenDelay = waveStart + c.citizenIdx * 0.25;
+          const activeTime = evacElapsedSec - citizenDelay;
+          const speedMps = c.evacPath.totalLen / waveTravel;
+          const travelDur = waveTravel;
 
           if (activeTime <= 0) {
             const wx = c.homePos[0] + Math.cos(c.baseAngle) * c.orbitRadius;
@@ -355,6 +412,12 @@
       el.style.top = `${((-tempVec.y * 0.5 + 0.5) * height).toFixed(1)}px`;
     };
     for (const [, rec] of ctx._nodeRecords.entries()) {
+      const showTag = !ctx._focusTagMode || rec.isGoal || ctx._highlightedIds.has(rec.id);
+      if (!showTag) {
+        rec.badgeEl.style.display = 'none';
+        if (rec.waveTagEl) rec.waveTagEl.style.display = 'none';
+        continue;
+      }
       projectBadge(rec.badgeWorldPos, rec.badgeEl);
       if (rec.waveTagEl && rec._waveWorldPos) {
         projectBadge(new ctx.THREE.Vector3(rec._waveWorldPos.x, rec._waveWorldPos.y, rec._waveWorldPos.z), rec.waveTagEl);
@@ -369,6 +432,7 @@
     applyFrame,
     setPov,
     replayEvacuation,
+    activateWave,
     tick
   };
 })(typeof window !== 'undefined' ? window : globalThis);
