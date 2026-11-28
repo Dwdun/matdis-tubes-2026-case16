@@ -72,6 +72,45 @@ body {
   height: 100%;
 }
 
+/* Judul mengambang tengah atas dengan hierarki tipografi */
+.top-title-pill {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 38;
+  text-align: center;
+  padding: 9px 20px;
+  border-radius: 16px;
+  pointer-events: none;
+  max-width: calc(100vw - 640px);
+}
+
+.title-eyebrow {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0284c7;
+  margin-bottom: 2px;
+}
+
+.title-main {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.title-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
 /* Kartu info kiri atas (transparan frosted glass, selaras dengan 3D) */
 .hud-top-left {
   position: fixed;
@@ -98,14 +137,14 @@ body {
 }
 
 .hud-heading {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: #1d4ed8;
-  margin: 0 0 8px 0;
+  color: #0284c7;
+  margin: 0 0 9px 0;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -115,9 +154,9 @@ body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
-  padding: 2.5px 0;
+  gap: 10px;
+  font-size: 11.5px;
+  padding: 3px 0;
 }
 
 .hud-key {
@@ -126,17 +165,19 @@ body {
 }
 
 .hud-val {
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: 700;
+  color: #0f172a;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
 }
 
 .hud-val-text {
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 12px;
+  letter-spacing: -0.01em;
 }
 
 /* Jadwal sesi interaktif di kartu kiri atas */
@@ -334,7 +375,7 @@ body {
 /* Banner narasi 3D (top-center) & menu POV mengambang */
 .director-banner {
   position: fixed;
-  top: 18px;
+  top: 90px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 45;

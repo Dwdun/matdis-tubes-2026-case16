@@ -74,7 +74,7 @@
     const v3 = bridge.view3D;
     if (!v3 || !v3.camera || !v3.controls) return;
     const t = v3.controls.target;
-    v3.camera.position.set(t.x, t.y + 138, t.z + 16);
+    v3.camera.position.set(t.x, t.y + 195, t.z + 24);
     v3.controls.update();
   }
 
