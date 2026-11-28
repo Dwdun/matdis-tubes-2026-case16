@@ -396,7 +396,13 @@
         const facadeTex = pal.createBuildingFacadeTexture(THREE, palette);
         if (facadeTex && facadeTex.repeat) facadeTex.repeat.set(1 / 16, 1 / 24);
 
-        const extrudeGeo = new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false });
+        // Gedung yang menjadi tempat aktivitas/evakuasi (Block 80/T01, Block 78, Gedung 682, Bangunan 603)
+        // dibuat ber-void-deck / berlubang di lantai dasar (0..3m) dengan pilar & pintu terbuka nyata agar orang masuk tanpa menembus dinding!
+        const hasOpenGround = ['172111897', '172111907', '743811101', '172111902'].includes(String(b.id));
+        const groundGap = (hasOpenGround && height >= 4.2) ? 3.0 : 0.0;
+        const upperDepth = Math.max(height - groundGap, 1.5);
+
+        const extrudeGeo = new THREE.ExtrudeGeometry(shape, { depth: upperDepth, bevelEnabled: false });
         const wallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.72, metalness: 0.1, map: facadeTex || null });
         const isMarket = styleKey === 'market' || (b.name && (b.name.toLowerCase().includes('market') || b.name.toLowerCase().includes('food')));
         const roofMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(isMarket ? '#c94a38' : palette.roof), roughness: 0.82, metalness: 0.08 });
@@ -404,16 +410,60 @@
 
         mesh = new THREE.Mesh(extrudeGeo, [roofMat, wallMat]);
         mesh.rotation.x = -Math.PI / 2;
+        mesh.position.y = groundGap;
         mesh.castShadow = true;
         mesh.receiveShadow = true;
 
-        const plinthH = Math.min(2.6, height * 0.35);
-        const plinthMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(palette.plinth), roughness: 0.9 });
-        xrayMaterials.push(plinthMat);
-        mesh.add(new THREE.Mesh(
-          new THREE.ExtrudeGeometry(shape, { depth: plinthH, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.16, bevelSegments: 1 }),
-          plinthMat
-        ));
+        if (groundGap > 0) {
+          // Pilar sudut & balok bingkai pintu terbuka di lantai dasar (0..3.0m) -> orang lewat lubang pintu nyata!
+          const pillarMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(palette.plinth), roughness: 0.85 });
+          const doorTrimMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.5 });
+          const lobbyFloorMat = new THREE.MeshStandardMaterial({ color: 0xe7e0d3, roughness: 0.9 });
+          xrayMaterials.push(pillarMat);
+
+          // Lantai lobi datar
+          const lobbySlab = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.06, bevelEnabled: false }), lobbyFloorMat);
+          lobbySlab.rotation.x = -Math.PI / 2;
+          lobbySlab.position.y = 0.01;
+          lobbySlab.receiveShadow = true;
+          ctx._buildingGroup.add(lobbySlab);
+
+          // Pilar kolom di titik sudut & sepanjang sisi panjang (meninggalkan bukaan pintu lebar di antara kolom)
+          const pGeo = new THREE.BoxGeometry(0.95, groundGap, 0.95);
+          const inset = 0.75;
+          const pCoords = [
+            [minBX + inset, minBZ + inset],
+            [maxBX - inset, minBZ + inset],
+            [minBX + inset, maxBZ - inset],
+            [maxBX - inset, maxBZ - inset]
+          ];
+          if (bw > 24) {
+            pCoords.push([cx, minBZ + inset], [cx, maxBZ - inset]);
+          }
+          if (bd > 24) {
+            pCoords.push([minBX + inset, cz], [maxBX - inset, cz]);
+          }
+          for (const [px, pz] of pCoords) {
+            if (!pointInPolygon(px, pz, validPts)) continue;
+            const col = new THREE.Mesh(pGeo, pillarMat);
+            col.position.set(px, groundGap * 0.5, pz);
+            col.castShadow = true;
+            ctx._buildingGroup.add(col);
+          }
+
+          // Bingkai pintu masuk utama (gap bolong di tengah sisi selatan & utara)
+          const lintel = new THREE.Mesh(new THREE.BoxGeometry(Math.min(bw * 0.45, 5.0), 0.35, 0.4), doorTrimMat);
+          lintel.position.set(cx, groundGap - 0.18, maxBZ - 0.25);
+          ctx._buildingGroup.add(lintel);
+        } else {
+          const plinthH = Math.min(2.6, height * 0.35);
+          const plinthMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(palette.plinth), roughness: 0.9 });
+          xrayMaterials.push(plinthMat);
+          mesh.add(new THREE.Mesh(
+            new THREE.ExtrudeGeometry(shape, { depth: plinthH, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.16, bevelSegments: 1 }),
+            plinthMat
+          ));
+        }
 
         const roofLedgeMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(isMarket ? '#9a3412' : palette.trim), roughness: 0.65 });
         xrayMaterials.push(roofLedgeMat);
@@ -421,7 +471,7 @@
           new THREE.ExtrudeGeometry(shape, { depth: 0.5, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.16, bevelSegments: 1 }),
           roofLedgeMat
         );
-        roofLedgeMesh.position.z = Math.max(height - 0.3, 0.2);
+        roofLedgeMesh.position.z = Math.max(upperDepth - 0.3, 0.2);
         mesh.add(roofLedgeMesh);
 
         if (isMarket && bw > 12 && bd > 12) {
