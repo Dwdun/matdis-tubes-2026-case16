@@ -1,0 +1,428 @@
+/* visualizer/static/style.css
+ * Desain minimalis ala Figma: kanvas tunggal bergrid dengan kontrol mengambang.
+ */
+
+:root {
+  --bg-canvas: #f5f6f8;
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-surface-solid: #ffffff;
+  --border-subtle: #e5e7eb;
+  --text-primary: #1e1e1e;
+  --text-secondary: #6b7280;
+  --accent-blue: #0d99ff;
+  --accent-blue-soft: rgba(13, 153, 255, 0.12);
+  --danger-red: #f24822;
+  --success-green: #14ae5c;
+  --shadow-float: 0 8px 28px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, #e6e8ed 1px, transparent 1px),
+    linear-gradient(to bottom, #e6e8ed 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Workspace utama */
+.app-workspace {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Toolbar mengambang atas (ala Figma) */
+.floating-toolbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-float);
+  max-width: calc(100vw - 28px);
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-blue);
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-subtle);
+}
+
+.ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctrl-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+select,
+button {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+  padding: 5px 9px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+select:hover,
+button:hover {
+  border-color: #cbd5e1;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+button.primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+button.primary:hover {
+  background: #0084e6;
+}
+
+/* Segmented switch 2D <-> 3D */
+.mode-switch {
+  display: inline-flex;
+  background: #eef0f4;
+  padding: 2px;
+  border-radius: 9px;
+  border: 1px solid #e2e5ea;
+}
+
+.mode-switch button {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.mode-switch button.active {
+  background: #ffffff;
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Playback bar mengambang bawah */
+.floating-playback {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-float);
+  min-width: 340px;
+  max-width: calc(100vw - 32px);
+}
+
+.step-slider {
+  flex: 1;
+  min-width: 140px;
+  accent-color: var(--accent-blue);
+  cursor: pointer;
+}
+
+.step-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: #f3f4f6;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Stage 2D & 3D dengan transisi halus */
+.stage-layer {
+  position: absolute;
+  inset: 72px 16px 72px 16px;
+  transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+}
+
+.stage-layer.is-hidden {
+  opacity: 0;
+  transform: scale(0.985);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.stage-layer.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  padding-right: 320px;
+}
+
+.graph-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+
+.graph-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  border-bottom: 1px solid #f0f2f5;
+  background: rgba(255, 255, 255, 0.96);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.graph-card-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.graph-mount {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Kontainer 3D mengambang penuh */
+.scene3d-shell {
+  width: calc(100% - 320px);
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-float);
+  background: #e9eff6;
+  position: relative;
+}
+
+/* Inspector panel mengambang di kanan (ala Figma) */
+.floating-inspector {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  bottom: 72px;
+  width: 304px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 12px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-float);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.floating-inspector.collapsed {
+  transform: translateX(328px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.inspector-section {
+  background: #ffffff;
+  border: 1px solid #eef0f4;
+  border-radius: 10px;
+  padding: 10px 11px;
+}
+
+.inspector-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metrics-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.metrics-table th,
+.metrics-table td {
+  padding: 4px 4px;
+  border-bottom: 1px solid #f3f4f6;
+  text-align: right;
+}
+
+.metrics-table th:first-child,
+.metrics-table td:first-child {
+  text-align: left;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.metrics-table td {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.order-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid #eef0f4;
+  background: #fafbfc;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.order-chip:hover,
+.order-chip.active {
+  border-color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+}
+
+.order-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.event-log {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.event-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.event-pill.calm {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.event-pill.alert {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+@media (max-width: 1100px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+    padding-right: 0;
+  }
+  .scene3d-shell {
+    width: 100%;
+  }
+  .floating-inspector {
+    display: none;
+  }
+}

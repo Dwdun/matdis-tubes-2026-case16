@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case 16 — Visualisasi Pewarnaan Graf Redhill Market</title>
+  <link rel="stylesheet" href="./graphview.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-workspace">
+    <!-- Toolbar mengambang atas -->
+    <header class="floating-toolbar">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>Case 16 · Redhill</span>
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">Skenario</span>
+        <select id="sel-scenario"></select>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">Kebijakan</span>
+        <select id="sel-policy">
+          <option value="local_repair">local_repair</option>
+          <option value="full_recolor">full_recolor</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">Algoritma 3D</span>
+        <select id="sel-algo">
+          <option value="dsatur">DSATUR</option>
+          <option value="greedy">Greedy</option>
+        </select>
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <div class="mode-switch" role="tablist" aria-label="Mode Tampilan">
+        <button id="btn-mode-2d" class="active" type="button">2D Graf</button>
+        <button id="btn-mode-3d" type="button">3D Denah</button>
+      </div>
+
+      <button id="btn-toggle-inspector" type="button" title="Tampilkan/sembunyikan panel metrik">Panel</button>
+      <button id="btn-save-img" type="button" title="Simpan gambar PNG untuk README">Simpan Gambar</button>
+    </header>
+
+    <!-- Stage 2D: Perbandingan berdampingan Greedy vs DSATUR -->
+    <main id="stage-2d" class="stage-layer is-visible">
+      <div class="compare-grid">
+        <section class="graph-card">
+          <div class="graph-card-header">
+            <span>Greedy Sequential</span>
+            <span id="badge-greedy" class="graph-card-sub">n_colors: -</span>
+          </div>
+          <div id="graph-greedy" class="graph-mount"></div>
+        </section>
+
+        <section class="graph-card">
+          <div class="graph-card-header">
+            <span>DSATUR</span>
+            <span id="badge-dsatur" class="graph-card-sub">n_colors: -</span>
+          </div>
+          <div id="graph-dsatur" class="graph-mount"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Stage 3D: Denah 3D untuk algoritma terpilih -->
+    <section id="stage-3d" class="stage-layer is-hidden">
+      <div id="scene3d-container" class="scene3d-shell"></div>
+    </section>
+
+    <!-- Panel Inspector Mengambang di Kanan -->
+    <aside id="inspector-panel" class="floating-inspector">
+      <div class="inspector-section">
+        <h3 class="inspector-title">
+          <span>Metrik Perbandingan</span>
+          <span id="metrics-scenario-tag" class="graph-card-sub">-</span>
+        </h3>
+        <table class="metrics-table">
+          <thead>
+            <tr>
+              <th>Metrik</th>
+              <th>Greedy</th>
+              <th>DSATUR</th>
+            </tr>
+          </thead>
+          <tbody id="metrics-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="inspector-section">
+        <h3 class="inspector-title">
+          <span>Urutan Sesi (<span id="order-algo-label">DSATUR</span>)</span>
+          <button id="btn-clear-hl" type="button" style="padding:2px 6px;font-size:10.5px;">Reset</button>
+        </h3>
+        <div id="order-list" class="order-list"></div>
+      </div>
+
+      <div class="inspector-section">
+        <h3 class="inspector-title"><span>Log Event & Step</span></h3>
+        <div id="event-log" class="event-log">Memuat data...</div>
+      </div>
+    </aside>
+
+    <!-- Kontrol Playback Mengambang di Bawah -->
+    <footer class="floating-playback">
+      <button id="btn-play" class="primary" type="button">Putar</button>
+      <button id="btn-pause" type="button">Jeda</button>
+      <input id="step-slider" class="step-slider" type="range" min="0" max="0" value="0" />
+      <span id="step-badge" class="step-badge">Step 0 / 0</span>
+    </footer>
+  </div>
+
+  <!-- Vendor & modul 3D -->
+  <script src="./vendor/three.min.js"></script>
+  <script src="./vendor/OrbitControls.js"></script>
+  <script src="./scene3d/palette.js"></script>
+  <script src="./scene3d/geometry.js"></script>
+  <script src="./scene3d/actors.js"></script>
+  <script src="./scene3d/interaction.js"></script>
+  <script src="./scene3d/simulation.js"></script>
+  <script src="./scene3d.js"></script>
+
+  <!-- Komponen 2D & pengendali utama -->
+  <script src="./graphview.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
