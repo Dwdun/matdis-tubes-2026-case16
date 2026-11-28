@@ -33,6 +33,7 @@
     timerId: null,
     activeSessionFilter: null,
     showCompare: false,
+    activePovZone: '',
   };
 
   const graphView = new global.GraphView(document.getElementById('graph-canvas'));
@@ -50,6 +51,10 @@
     stepBadge: document.getElementById('step-badge'),
     btnResetView: document.getElementById('btn-reset-view'),
     btnSaveImg: document.getElementById('btn-save-img'),
+    btnPov: document.getElementById('btn-pov'),
+    btnMute: document.getElementById('btn-mute'),
+    povPopover: document.getElementById('pov-popover'),
+    directorBanner: document.getElementById('director-banner'),
     hudScenarioPill: document.getElementById('hud-scenario-pill'),
     sessionPills: document.getElementById('session-pills'),
     telAlgo: document.getElementById('tel-algo'),
@@ -77,15 +82,37 @@
       els.stage2d.classList.toggle('is-hidden', is3d);
       els.stage3d.classList.toggle('is-visible', is3d);
       els.stage3d.classList.toggle('is-hidden', !is3d);
-      if (is3d) {
+      els.btnPov.disabled = !is3d;
+      els.btnMute.disabled = !is3d;
+      if (!is3d) {
+        els.povPopover.classList.remove('is-open');
+        els.directorBanner.classList.remove('is-visible');
+        if (director) director.stopMovie();
+      } else {
         global.requestAnimationFrame(() => {
           if (bridge.view3D && typeof bridge.view3D.resize === 'function') {
             bridge.view3D.resize();
+          }
+          if (director && state.timeline[state.substepIdx]) {
+            director.onFrameApplied(state.timeline[state.substepIdx].frame, state.scenarioData, false);
           }
         });
       }
     },
   });
+
+  const director =
+    global.Scene3DModules && global.Scene3DModules.director
+      ? new global.Scene3DModules.director.Scene3DDirector({
+          view: bridge,
+          bannerEl: els.directorBanner,
+          onStepRequest: () => {},
+          onStateChange: ({ muted }) => {
+            els.btnMute.textContent = muted ? '🔇' : '🔊';
+            els.btnMute.classList.toggle('active-blue', !muted);
+          },
+        })
+      : null;
 
   async function fetchJson(url) {
     const res = await fetch(url);
@@ -180,6 +207,7 @@
         radius: scRadius,
         highlight: recoloredList,
         evacuate: false,
+        triggerDirector: true,
         frame: {
           step: evStep.step,
           event: evStep.event,
@@ -231,6 +259,7 @@
       radius: trace.steps.length > 1 ? scRadius : null,
       highlight: firstWave ? firstWave.members.map((m) => m.id) : [],
       evacuate: true,
+      triggerDirector: true,
       frame: latestFrame,
     });
 
@@ -282,6 +311,9 @@
     bridge.highlight(hlIds);
     if (entry.evacuate && state.mode === '3d') {
       bridge.replayEvacuation();
+    }
+    if (director && state.mode === '3d' && entry.triggerDirector) {
+      director.onFrameApplied(frame, state.scenarioData, true);
     }
 
     els.stepSlider.max = String(Math.max(0, state.timeline.length - 1));
@@ -431,6 +463,31 @@
     a.remove();
   }
 
+  function buildPovMenu() {
+    const options = [
+      { id: '', label: 'Kamera Bebas (Orbit)' },
+      { id: 'Z25', label: 'POV Z25 · Halte (Gelombang 1)' },
+      { id: 'Z01', label: 'POV Z01 · Gedung 682 Utara' },
+      { id: 'Z08', label: 'POV Z08 · Koridor Beratap' },
+      { id: 'Z02', label: 'POV Z02 · SPBU Shell Barat' },
+    ];
+    els.povPopover.innerHTML = options
+      .map(
+        (opt) =>
+          `<button type="button" class="pov-item${state.activePovZone === opt.id ? ' is-selected' : ''}" data-pov="${opt.id}">${opt.label}</button>`
+      )
+      .join('');
+    els.povPopover.querySelectorAll('.pov-item').forEach((item) => {
+      item.onclick = () => {
+        state.activePovZone = item.getAttribute('data-pov') || '';
+        bridge.setPov(state.activePovZone || null);
+        els.btnPov.classList.toggle('active-blue', Boolean(state.activePovZone));
+        els.povPopover.classList.remove('is-open');
+        buildPovMenu();
+      };
+    });
+  }
+
   async function init() {
     const [case16Data, osmData] = await Promise.all([
       fetchJson('/api/scenario/case16'),
@@ -469,6 +526,22 @@
       }
     };
     els.btnSaveImg.onclick = saveSnapshot;
+    els.btnPov.onclick = () => {
+      if (state.mode !== '3d') return;
+      buildPovMenu();
+      els.povPopover.classList.toggle('is-open');
+    };
+    els.btnMute.onclick = () => {
+      if (director) director.setMuted(!director.isMuted());
+    };
+    global.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.activePovZone) {
+        state.activePovZone = '';
+        bridge.setPov(null);
+        els.btnPov.classList.remove('active-blue');
+        els.povPopover.classList.remove('is-open');
+      }
+    });
     els.btnToggleCompare.onclick = () => {
       state.showCompare = !state.showCompare;
       els.compareBox.style.display = state.showCompare ? 'block' : 'none';
