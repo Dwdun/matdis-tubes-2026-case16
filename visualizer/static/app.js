@@ -36,7 +36,6 @@
   };
 
   const graphView = new global.GraphView(document.getElementById('graph-canvas'));
-  let scene3d = null;
 
   const els = {
     stage2d: document.getElementById('stage-2d'),
@@ -64,21 +63,27 @@
     compareBox: document.getElementById('compare-box'),
   };
 
+  const bridge = new global.Scene3DBridge({
+    container2D: els.stage2d,
+    container3D: els.stage3d,
+    view2D: graphView,
+    defaultMode: '2d',
+    onModeChange: (mode) => {
+      state.mode = mode;
+      const is3d = mode === '3d';
+      els.btnMode2d.classList.toggle('active', !is3d);
+      els.btnMode3d.classList.toggle('active', is3d);
+      els.stage2d.classList.toggle('is-visible', !is3d);
+      els.stage2d.classList.toggle('is-hidden', is3d);
+      els.stage3d.classList.toggle('is-visible', is3d);
+      els.stage3d.classList.toggle('is-hidden', !is3d);
+    },
+  });
+
   async function fetchJson(url) {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Gagal memuat ${url}: ${res.status}`);
     return res.json();
-  }
-
-  function ensureScene3D() {
-    if (scene3d) return scene3d;
-    if (typeof global.Scene3D === 'function') {
-      scene3d = new global.Scene3D(els.scene3dContainer);
-      if (state.scenarioData) {
-        scene3d.setScenario(state.scenarioData, state.osmData);
-      }
-    }
-    return scene3d;
   }
 
   function getScenarioRadius(scId) {
@@ -264,17 +269,12 @@
     const entry = state.timeline[state.substepIdx];
     const frame = entry.frame;
 
-    graphView.setFrame(frame);
-    graphView.setRadius(entry.radius);
-    graphView.highlight(state.activeSessionFilter ? getSessionMembers(frame, state.activeSessionFilter) : entry.highlight);
-
-    if (scene3d && state.mode === '3d') {
-      scene3d.setFrame(frame);
-      scene3d.setRadius(entry.radius);
-      scene3d.highlight(state.activeSessionFilter ? getSessionMembers(frame, state.activeSessionFilter) : entry.highlight);
-      if (entry.evacuate && typeof scene3d.replayEvacuation === 'function') {
-        scene3d.replayEvacuation();
-      }
+    const hlIds = state.activeSessionFilter ? getSessionMembers(frame, state.activeSessionFilter) : entry.highlight;
+    bridge.setFrame(frame);
+    bridge.setRadius(entry.radius);
+    bridge.highlight(hlIds);
+    if (entry.evacuate && state.mode === '3d') {
+      bridge.replayEvacuation();
     }
 
     els.stepSlider.max = String(Math.max(0, state.timeline.length - 1));
@@ -382,28 +382,13 @@
   }
 
   function setMode(nextMode) {
-    state.mode = nextMode;
-    const is3d = nextMode === '3d';
-    els.btnMode2d.classList.toggle('active', !is3d);
-    els.btnMode3d.classList.toggle('active', is3d);
-    els.stage2d.classList.toggle('is-visible', !is3d);
-    els.stage2d.classList.toggle('is-hidden', is3d);
-    els.stage3d.classList.toggle('is-visible', is3d);
-    els.stage3d.classList.toggle('is-hidden', !is3d);
-
-    if (is3d) {
-      const s3 = ensureScene3D();
-      if (s3) {
-        if (typeof s3.resize === 'function') s3.resize();
-        applySubstep(state.substepIdx);
-      }
-    }
+    bridge.setMode(nextMode);
   }
 
   function saveSnapshot() {
-    if (state.mode === '3d' && scene3d && scene3d.renderer && scene3d.renderer.domElement) {
+    if (state.mode === '3d' && bridge.view3D && bridge.view3D.renderer && bridge.view3D.renderer.domElement) {
       triggerDownload(
-        scene3d.renderer.domElement.toDataURL('image/png'),
+        bridge.view3D.renderer.domElement.toDataURL('image/png'),
         `case16_3d_${state.selectedScenario}_${state.selectedAlgo}.png`
       );
       return;
@@ -446,7 +431,7 @@
     ]);
     state.scenarioData = case16Data;
     state.osmData = osmData;
-    graphView.setScenario(case16Data, osmData);
+    bridge.setScenario(case16Data, osmData);
 
     els.selAlgoPolicy.onchange = () => {
       const [algo, pol] = els.selAlgoPolicy.value.split('__');
@@ -472,8 +457,8 @@
     els.btnResetView.onclick = () => {
       if (state.mode === '2d') {
         graphView.resetView();
-      } else if (scene3d && typeof scene3d.resetCamera === 'function') {
-        scene3d.resetCamera();
+      } else if (bridge.view3D && typeof bridge.view3D.resetCamera === 'function') {
+        bridge.view3D.resetCamera();
       }
     };
     els.btnSaveImg.onclick = saveSnapshot;
