@@ -248,9 +248,9 @@
         this._layerBuildings.appendChild(
           createSvgEl('polygon', {
             points: pts,
-            fill: 'rgba(148, 163, 184, 0.12)',
-            stroke: 'rgba(148, 163, 184, 0.28)',
-            'stroke-width': '1',
+            fill: '#ecebe6',
+            stroke: '#d2d0c8',
+            'stroke-width': '1.2',
           })
         );
       }

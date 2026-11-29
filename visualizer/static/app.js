@@ -47,6 +47,7 @@
     btnMode2d: document.getElementById('btn-mode-2d'),
     btnMode3d: document.getElementById('btn-mode-3d'),
     btnPlay: document.getElementById('btn-play'),
+    btnResetColoring: document.getElementById('btn-reset-coloring'),
     stepSlider: document.getElementById('step-slider'),
     stepBadge: document.getElementById('step-badge'),
     btnResetView: document.getElementById('btn-reset-view'),
@@ -502,13 +503,17 @@
   }
 
   async function init() {
-    const [case16Data, osmData] = await Promise.all([
+    const [case16Data, osm3dData, osm2dData] = await Promise.all([
       fetchJson('/api/scenario/case16'),
       fetchJson('./scene3d/redhill_osm.json').catch(() => fetchJson('/api/osm').catch(() => null)),
+      fetchJson('/api/osm').catch(() => null),
     ]);
     state.scenarioData = case16Data;
-    state.osmData = osmData;
-    bridge.setScenario(case16Data, osmData);
+    state.osmData = osm3dData;
+    bridge.setScenario(case16Data, osm3dData);
+    if (osm2dData) {
+      graphView.setScenario(case16Data, osm2dData);
+    }
 
     els.selAlgoPolicy.onchange = () => {
       const [algo, pol] = els.selAlgoPolicy.value.split('__');
@@ -527,6 +532,12 @@
     els.btnMode2d.onclick = () => setMode('2d');
     els.btnMode3d.onclick = () => setMode('3d');
     els.btnPlay.onclick = () => (state.playing ? stopPlay() : startPlay());
+    els.btnResetColoring.onclick = () => {
+      stopPlay();
+      if (director) director.stopMovie();
+      state.activeSessionFilter = null;
+      applySubstep(0);
+    };
     els.stepSlider.oninput = () => {
       stopPlay();
       applySubstep(Number(els.stepSlider.value));
