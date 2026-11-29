@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case 16 — Pewarnaan Graf Redhill Market</title>
+  <link rel="stylesheet" href="./graphview.css?v=20261129a" />
+  <link rel="stylesheet" href="./style.css?v=20261129a" />
+</head>
+<body>
+  <div class="app-workspace">
+    <!-- Stage 2D (full-bleed tanpa container card) -->
+    <main id="stage-2d" class="stage-layer is-visible">
+      <div id="graph-canvas" class="full-mount"></div>
+    </main>
+
+    <!-- Stage 3D (denah 3D mengikuti algoritma & step yang sama) -->
+    <section id="stage-3d" class="stage-layer is-hidden">
+      <div id="scene3d-container" class="full-mount"></div>
+    </section>
+
+    <!-- Judul mengambang di tengah atas -->
+    <header class="top-title-pill glass-card">
+      <h1 class="title-main">Penjadwalan Zona Redhill Market</h1>
+    </header>
+
+    <!-- Informasi Kiri Atas (Transparan Frosted Glass) -->
+    <aside class="hud-top-left">
+      <div class="glass-card">
+        <div class="hud-heading-lg">
+          <span>Jadwal Sesi Evakuasi</span>
+          <span id="hud-scenario-pill" style="font-family:var(--font-mono);font-size:12px;color:#fbbf24;">S1</span>
+        </div>
+        <div id="session-pills" class="session-pills"></div>
+      </div>
+
+      <div class="glass-card">
+        <div class="hud-heading-lg">
+          <span>Info Pewarnaan</span>
+          <button id="btn-toggle-compare" class="dock-btn" style="height:22px;padding:0 7px;font-size:10px;border-radius:6px;" type="button">Bandingkan</button>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Algoritma</span>
+          <span id="tel-algo" class="hud-val hud-val-text">DSATUR · Local Repair</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Tahap</span>
+          <span id="tel-phase" class="hud-val hud-val-text">-</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Jumlah Sesi</span>
+          <span id="tel-colors" class="hud-val">-</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Konflik Baru</span>
+          <span id="tel-edges" class="hud-val">0 sisi</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Berubah Warna</span>
+          <span id="tel-recolored" class="hud-val">0 zona</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">Prioritas Terdekat</span>
+          <span id="tel-wait" class="hud-val">-</span>
+        </div>
+        <div id="compare-box" style="display:none;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,245,235,0.14);font-size:11px;color:#d6ccc2;"></div>
+        <div id="step-narration" class="step-narration">Memuat skenario...</div>
+      </div>
+    </aside>
+
+    <!-- Toolbox Mengambang Terpadu di Tengah Bawah (ala Figma & 3D) -->
+    <nav class="floating-dock" aria-label="Toolbox Visualisasi">
+      <div class="dock-row compact">
+        <button id="btn-play" class="dock-btn primary" type="button" title="Putar / Jeda step-by-step">▶ Putar</button>
+        <button id="btn-reset-coloring" class="dock-btn" type="button" title="Ulangi tahapan pewarnaan dari awal">↺</button>
+        <input id="step-slider" class="dock-slider" type="range" min="0" max="0" value="0" aria-label="Langkah pewarnaan dan evakuasi" />
+        <span id="step-badge" class="dock-badge">0 / 0</span>
+      </div>
+
+      <div class="dock-row">
+        <select id="sel-algo-policy" class="dock-select" aria-label="Pilih Algoritma dan Kebijakan">
+          <option value="dsatur__local_repair">DSATUR · Local Repair</option>
+          <option value="dsatur__full_recolor">DSATUR · Full Recolor</option>
+          <option value="greedy__local_repair">Greedy · Local Repair</option>
+          <option value="greedy__full_recolor">Greedy · Full Recolor</option>
+        </select>
+
+        <div class="dock-divider"></div>
+
+        <!-- Tombol Skenario ala 3D -->
+        <button class="dock-btn sc-btn" data-sc="S0" type="button" title="S0: Sarang Tenang">S0</button>
+        <button class="dock-btn sc-btn active" data-sc="S1" type="button" title="S1: Sarang Terganggu (R=42m)">S1</button>
+        <button class="dock-btn sc-btn" data-sc="S2" type="button" title="S2: Radius Diperbesar (R=46m)">S2</button>
+
+        <div class="dock-divider"></div>
+
+        <!-- Switch 2D <-> 3D -->
+        <div class="mode-pill" role="tablist" aria-label="Mode 2D atau 3D">
+          <button id="btn-mode-2d" class="active" type="button">2D</button>
+          <button id="btn-mode-3d" type="button">3D</button>
+        </div>
+
+        <button id="btn-pov" class="dock-btn" type="button" title="POV First-Person Warga (Mode 3D)" disabled>POV</button>
+        <button id="btn-mute" class="dock-btn" type="button" title="Suara & Narasi (Mode 3D)" disabled>🔊</button>
+        <button id="btn-reset-view" class="dock-btn" type="button" title="Reset posisi kamera / kanvas">⌖</button>
+      </div>
+    </nav>
+
+    <div id="director-banner" class="director-banner glass-card" aria-live="polite"></div>
+    <div id="pov-popover" class="pov-popover glass-card"></div>
+  </div>
+
+  <!-- Vendor & modul 3D -->
+  <script src="./vendor/three.min.js"></script>
+  <script src="./vendor/OrbitControls.js"></script>
+  <script src="./scene3d/palette.js"></script>
+  <script src="./scene3d/geometry.js"></script>
+  <script src="./scene3d/actors.js"></script>
+  <script src="./scene3d/interaction.js"></script>
+  <script src="./scene3d/simulation.js"></script>
+  <script src="./scene3d/director.js"></script>
+  <script src="./scene3d.js"></script>
+  <script src="./scene3d/bridge.js"></script>
+
+  <!-- Komponen 2D & pengendali utama -->
+  <script src="./graphview.js?v=20261129b"></script>
+  <script src="./app.js?v=20261129b"></script>
+</body>
+</html>
