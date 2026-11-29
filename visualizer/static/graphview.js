@@ -206,13 +206,15 @@
     _toSvgPoint(pos) {
       const W = 1000;
       const H = 660;
-      const pad = 54;
+      const padX = 64;
+      const padTop = 54;
+      const padBottom = 108;
       const { minX, maxX, minY, maxY } = this._bounds;
       const spanX = Math.max(1, maxX - minX);
       const spanY = Math.max(1, maxY - minY);
-      const scale = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanY);
+      const scale = Math.min((W - padX * 2) / spanX, (H - padTop - padBottom) / spanY);
       const offsetX = (W - spanX * scale) / 2;
-      const offsetY = (H - spanY * scale) / 2;
+      const offsetY = padTop + (H - padTop - padBottom - spanY * scale) / 2;
       return {
         x: offsetX + (pos[0] - minX) * scale,
         y: offsetY + (pos[1] - minY) * scale,
@@ -238,8 +240,9 @@
       this._layerBuildings.innerHTML = '';
       if (!this._osm || !Array.isArray(this._osm.buildings)) return;
       for (const b of this._osm.buildings) {
-        if (!Array.isArray(b.polygon) || b.polygon.length < 3) continue;
-        const pts = b.polygon
+        const ring = b.footprint_m || b.polygon;
+        if (!Array.isArray(ring) || ring.length < 3) continue;
+        const pts = ring
           .map((pt) => {
             const p = this._toSvgPoint(pt);
             return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
