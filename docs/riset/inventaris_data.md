@@ -1,6 +1,6 @@
 # Inventaris Data Case 16 – Redhill Market
 
-**Diperbarui:** 14 November 2026  
+**Diperbarui:** 30 November 2026  
 **Tujuan:** mencatat angka, asal data, tanggal akses, dan statusnya supaya fakta berita tidak tercampur dengan asumsi simulasi.
 
 Keterangan basis:
@@ -34,16 +34,16 @@ Angka di bawah adalah **panduan pembanding dari Jerman**, bukan hasil pengukuran
 | Jarak pagar pembatas | Sekitar 5 m dari area sarang | [Bundesportal – Relocation of nests of protected insect species](https://verwaltung.bund.de/leistungsverzeichnis/EN/leistung/99090012000000/herausgeber/BB-109585315/region/120000000000), bagian “In exceptional cases: relocation of the nest”. Diakses 14 November 2026 | data_tambahan |
 | Leaflet Landkreis Northeim | Leaflet “Wespen und Hornissen”, status dokumen April 2017. Teks yang berhasil dibaca menjelaskan perilaku defensif di area sarang serta perlindungan hukum hornet, tetapi **tidak menampilkan angka 2–4 m atau pagar 5 m pada teks yang dapat diverifikasi**. Karena itu angka kuantitatif di atas tidak diatribusikan kepada leaflet Northeim. | [Landkreis Northeim – Wespen und Hornissen (April 2017)](https://www.landkreis-northeim.de/downloads/datei/N2MyMjdmYmRhODVhODYzZkxhMm9iZFQ0NExvRDN4NHpmaTZ2ckdGdGkwVlNtOVRPTkpQeHZyQ0czaXQ2Szk1QnVNdmVoQnV5QU1seEhsME15VnpQTDluNDdRWTRMbW56S0d2WVNDeXRLTGlEWjBqNnEyOC9tOUg4aXRxbmUrTGR3SnlyREhGNGVTYWxUNlJV). Diakses 14 November 2026 | data_tambahan |
 
-**Catatan penggunaan:** jarak 2–4 m dan pagar sekitar 5 m hanya menjadi konteks pembanding. Jarak tersebut tidak digunakan sebagai radius skenario utama karena daftar zona tim mencatat zona terdekat sekitar 19 m dari H01. Radius simulasi 35 m dan 40 m adalah asumsi jarak aman tim, bukan radius biologis pertahanan sarang.
+**Catatan penggunaan:** jarak 2–4 m dan pagar sekitar 5 m hanya menjadi konteks pembanding. Jarak tersebut tidak digunakan sebagai radius skenario utama karena daftar zona tim mencatat zona terdekat sekitar 18,6 m (`Z25`) dan 19,2 m (`Z01`) dari `H01`. Radius simulasi `42 m` (`S1`) dan `46 m` (`S2`) adalah asumsi jarak aman tim, bukan radius biologis pertahanan sarang.
 
 ## 3. Angka asumsi untuk simulasi tim
 
 | Data | Nilai yang dipakai | Alasan/asal keputusan | Sumber dan tanggal akses | Basis |
 |---|---:|---|---|---|
-| Langkah event `EV1` (`t`) | Step 3 | Dipakai sebagai titik perubahan simulasi dan sudah digunakan pada fixture mini. Berita hanya menyebut kejadian pada siang hari, bukan langkah simulasi. | Kontrak [standar_tag_dan_skenario.md](../standar_tag_dan_skenario.md) dan `cases/fixtures/mini.yaml`; diperiksa 14 November 2026 | asumsi |
-| Radius skenario S1 | 35 m | Radius jarak aman simulasi; daftar node tim menyebut lima zona berada di dalam radius dan menghasilkan sembilan sisi baru. Bukan radius pertahanan biologis. | [Daftar Node Versi 2](../model/daftar_node_v2.md) dan [standar skenario](../standar_tag_dan_skenario.md); diperiksa 14 November 2026 | asumsi |
-| Radius skenario S2 | 40 m | Skenario *what-if* dengan radius lebih besar; menurut daftar node tim menambahkan Z08 (sekitar 39 m). | [Standar skenario](../standar_tag_dan_skenario.md); diperiksa 14 November 2026 | asumsi |
-| Batas lebar jalur sempit (`narrow_max`) | 3,0 m | Satu batas operasional untuk menurunkan sisi konflik R1. Daftar node versi 2 memakai batas lebar sampai 3 m; dokumen mencatat versi laporan lama masih menulis 2,5 m. Gunakan 3,0 m secara konsisten pada model ini. | [Daftar Node Versi 2](../model/daftar_node_v2.md); diperiksa 14 November 2026 | asumsi |
+| Langkah event `EV1` (`t`) | Step 3 | Dipakai sebagai titik perubahan simulasi dan sudah digunakan pada fixture mini. Berita hanya menyebut kejadian pada siang hari, bukan langkah simulasi. | Kontrak [standar_tag_dan_skenario.md](../standar_tag_dan_skenario.md) dan `cases/scenarios/case_16_tawon_vespa.yaml`; diperiksa 30 November 2026 | asumsi |
+| Radius skenario S1 | 42 m | Radius jarak aman simulasi; memuat 6 zona di dalam radius (`Z01, Z02, Z06, Z07, Z08, Z25`) dan menambah 13 sisi konflik baru sehingga total menjadi 34 sisi. Bukan radius pertahanan biologis. | `cases/scenarios/case_16_tawon_vespa.yaml` dan [standar skenario](../standar_tag_dan_skenario.md); diperiksa 30 November 2026 | asumsi |
+| Radius skenario S2 | 46 m | Skenario uji sensitivitas (*what-if*) dengan radius lebih besar; menambahkan `Z09` dan `Z04` sehingga membentuk klik 8 simpul (+23 sisi baru dari `S0`, total 44 sisi konflik). | `cases/scenarios/case_16_tawon_vespa.yaml` dan [standar skenario](../standar_tag_dan_skenario.md); diperiksa 30 November 2026 | asumsi |
+| Kriteria jalur sempit (Aturan 1 / `R1`) | 21 jalur sempit fungsional (`3,0–11,0 m`) | Jalur utama menuju tujuan `T01` yang ditetapkan hanya dapat dilalui satu kelompok sekaligus (`narrow: ya`), ditambah 14 jalur lebar non-konflik (`narrow: tidak`). Versi rancangan awal (`daftar_node_v2.md`) sempat memakai ambang geometris 3,0 m sebelum disesuaikan dengan pembacaan peta di YAML final. | `cases/scenarios/case_16_tawon_vespa.yaml` dan [Daftar Node Versi 2](../model/daftar_node_v2.md); diperiksa 30 November 2026 | asumsi |
 
 ## 4. Batasan interpretasi
 
