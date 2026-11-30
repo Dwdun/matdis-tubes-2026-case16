@@ -109,6 +109,14 @@ http://127.0.0.1:8000
 
 Untuk menghentikan server, tekan `Ctrl + C` pada terminal.
 
+Atau
+
+Visualisasi proyek dapat diakses secara langsung melalui browser menggunakan GitHub Pages:
+
+https://dwdun.github.io/matdis-tubes-2026-case16/
+
+Pengguna dapat melihat simulasi pewarnaan graf, jadwal sesi evakuasi, dan perbandingan algoritma melalui halaman web tersebut.
+
 ### B. Menjalankan Fishbone Parser
 
 Parser digunakan untuk mengubah diagram fishbone `.drawio` menjadi berkas skenario YAML.
