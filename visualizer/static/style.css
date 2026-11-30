@@ -247,6 +247,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  width: max-content;
   max-width: calc(100vw - 24px);
   pointer-events: auto;
 }
@@ -254,10 +255,12 @@ body {
 .dock-row {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   gap: 6px;
   padding: 6px 10px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
   background: var(--glass-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -271,7 +274,14 @@ body {
   border-radius: 14px;
 }
 
+.dock-row > * {
+  flex-shrink: 0;
+}
+
 .dock-select {
+  width: 170px;
+  min-width: 0;
+  text-overflow: ellipsis;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
@@ -297,6 +307,7 @@ body {
 }
 
 .dock-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -315,6 +326,43 @@ body {
   transition: all 0.16s ease;
 }
 
+.dock-btn.dock-icon {
+  width: 36px;
+  padding: 0;
+}
+
+.dock-btn.dock-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.dock-btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(18, 13, 10, 0.94);
+  border: 1px solid rgba(255, 245, 235, 0.16);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  z-index: 40;
+}
+
+.dock-btn[data-tip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 .dock-btn:hover {
   background: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 245, 235, 0.3);
@@ -325,6 +373,30 @@ body {
   background: rgba(245, 158, 11, 0.22);
   border-color: #f59e0b;
   color: #fde68a;
+}
+
+.dock-btn.sc-btn.active[data-sc="S0"] {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.dock-btn.sc-btn.active[data-sc="S1"] {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+.dock-btn.sc-btn.active[data-sc="S2"] {
+  background: rgba(239, 68, 68, 0.24);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+.dock-btn.is-film-playing {
+  background: rgba(16, 185, 129, 0.26);
+  border-color: #10b981;
+  color: #6ee7b7;
 }
 
 .dock-btn.active-blue {
@@ -389,25 +461,27 @@ body {
 
 /* Sembunyikan overlay duplikat dari demo3d/scene3d jika muncul di dalam stage-3d agar kontrol terpadu di dock */
 #scene3d-container .scene3d-legend,
-#scene3d-container .scene3d-hud {
-  display: none;
+#scene3d-container .scene3d-hud,
+#scene3d-container .scene3d-evac-ticker {
+  display: none !important;
 }
 
-/* Banner narasi 3D (top-center) & menu POV mengambang */
+/* Banner narasi 3D (top-center, bergaya UX terstruktur ala demo3d) */
 .director-banner {
   position: fixed;
-  top: 90px;
+  top: 66px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 45;
   display: none;
   flex-direction: column;
-  gap: 3px;
-  min-width: 320px;
-  max-width: 520px;
-  padding: 10px 16px;
+  gap: 5px;
+  min-width: 360px;
+  max-width: 560px;
+  padding: 12px 18px;
+  border-radius: 16px;
   pointer-events: none;
-  font-size: 12px;
+  text-align: left;
   transition: opacity 0.35s ease;
 }
 
@@ -415,9 +489,77 @@ body {
   display: flex;
 }
 
+.dir-top-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.dir-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dir-pill.is-calm {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+.dir-pill.is-danger {
+  background: rgba(239, 68, 68, 0.24);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+}
+
+.dir-pill.is-safe {
+  background: rgba(59, 130, 246, 0.24);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.52);
+}
+
+.dir-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.3;
+}
+
+.dir-sub {
+  font-size: 12px;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.dir-queue {
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(255, 245, 235, 0.18);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fde68a;
+  line-height: 1.4;
+}
+
+.mode-pill.is-hidden-2d {
+  display: none;
+}
+
+.pov-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
 .pov-popover {
-  position: fixed;
-  bottom: 112px;
+  position: absolute;
+  bottom: calc(100% + 12px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 55;
@@ -460,6 +602,38 @@ body {
   opacity: 0.4;
   cursor: not-allowed;
   transform: none;
+}
+
+@media (max-width: 1060px) {
+  .dock-row {
+    gap: 4px;
+    padding: 5px 7px;
+  }
+  .dock-divider {
+    display: none;
+  }
+  .dock-row > .dock-select {
+    width: 128px;
+    padding: 6px 6px;
+    font-size: 11.5px;
+  }
+  .mode-pill button {
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dock-row > .dock-select {
+    width: 96px;
+  }
+  .dock-btn.dock-icon {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+  }
+  .dock-btn {
+    padding: 0 7px;
+  }
 }
 
 @media (max-width: 720px) {

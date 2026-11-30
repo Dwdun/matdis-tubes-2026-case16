@@ -25,6 +25,7 @@
     selectedAlgo: 'dsatur',
     selectedPolicy: 'local_repair',
     mode: '2d',
+    playbackMode: 'coloring',
     trace: null,
     otherTrace: null,
     timeline: [],
@@ -46,10 +47,11 @@
     scBtns: Array.from(document.querySelectorAll('.sc-btn')),
     btnMode2d: document.getElementById('btn-mode-2d'),
     btnMode3d: document.getElementById('btn-mode-3d'),
-    btnPlay: document.getElementById('btn-play'),
+    btnPlayMain: document.getElementById('btn-play-main'),
+    playbackModePill: document.getElementById('playback-mode-pill'),
+    btnPbColoring: document.getElementById('btn-pb-coloring'),
+    btnPbMovie: document.getElementById('btn-pb-movie'),
     btnResetColoring: document.getElementById('btn-reset-coloring'),
-    stepSlider: document.getElementById('step-slider'),
-    stepBadge: document.getElementById('step-badge'),
     btnResetView: document.getElementById('btn-reset-view'),
     btnPov: document.getElementById('btn-pov'),
     btnMute: document.getElementById('btn-mute'),
@@ -69,6 +71,12 @@
   };
 
   let director = null;
+
+  const ICON_PLAY_FILM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+  const ICON_STOP_FILM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
+  const ICON_MUTE_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  const ICON_MUTE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 
   function setTopDown3DCamera() {
     const v3 = bridge.view3D;
@@ -110,8 +118,11 @@
       els.stage3d.classList.toggle('is-visible', is3d);
       els.stage3d.classList.toggle('is-hidden', !is3d);
       els.btnPov.disabled = !is3d;
-      els.btnMute.disabled = !is3d;
+      if (els.playbackModePill) {
+        els.playbackModePill.classList.toggle('is-hidden-2d', !is3d);
+      }
       if (!is3d) {
+        setPlaybackMode('coloring');
         els.povPopover.classList.remove('is-open');
         els.directorBanner.classList.remove('is-visible');
         if (director) director.stopMovie();
@@ -135,17 +146,76 @@
       bridge.view3D && typeof bridge.view3D.getWaveSchedule === 'function'
         ? bridge.view3D.getWaveSchedule()
         : [],
+    activateWave: (waveIdx) => {
+      if (bridge.view3D && typeof bridge.view3D.activateWave === 'function') {
+        bridge.view3D.activateWave(waveIdx);
+      }
+    },
+    setTagFocusOnly: (enabled) => {
+      if (bridge.view3D && typeof bridge.view3D.setTagFocusOnly === 'function') {
+        bridge.view3D.setTagFocusOnly(enabled);
+      }
+    },
   };
+
+  async function handleMovieStep(stepIdx, triggerAudio) {
+    const targetSc = stepIdx === 0 ? 'S0' : (state.selectedScenario === 'S0' ? 'S1' : state.selectedScenario);
+    if (state.selectedScenario !== targetSc) {
+      state.selectedScenario = targetSc;
+      await loadSelection();
+    }
+    const evacIdx = Math.max(0, state.timeline.length - 1);
+    state.substepIdx = evacIdx;
+    const entry = state.timeline[evacIdx];
+    if (!entry) return;
+    const frame = entry.frame;
+    bridge.setFrame(frame);
+    bridge.setRadius(entry.radius);
+    bridge.highlight([]);
+    if (entry.evacuate && state.mode === '3d') {
+      bridge.replayEvacuation();
+    }
+    renderHud(entry, frame);
+    if (director && triggerAudio) {
+      return director.onFrameApplied(frame, getScenarioForDirector(), true);
+    }
+  }
+
+  function syncPlayButton() {
+    if (!els.btnPlayMain) return;
+    const isMoviePlaying = Boolean(director && director._playingMovie);
+    if (state.playing) {
+      els.btnPlayMain.innerHTML = ICON_PAUSE;
+      els.btnPlayMain.setAttribute('data-tip', 'Jeda Coloring');
+      els.btnPlayMain.classList.remove('is-film-playing');
+    } else if (isMoviePlaying) {
+      els.btnPlayMain.innerHTML = ICON_STOP_FILM;
+      els.btnPlayMain.setAttribute('data-tip', 'Stop Movie');
+      els.btnPlayMain.classList.add('is-film-playing');
+    } else {
+      els.btnPlayMain.innerHTML = ICON_PLAY_FILM;
+      els.btnPlayMain.setAttribute('data-tip', state.playbackMode === 'movie' ? 'Putar Movie 3D' : 'Putar Coloring');
+      els.btnPlayMain.classList.remove('is-film-playing');
+    }
+  }
+
+  function setPlaybackMode(nextPb) {
+    state.playbackMode = nextPb === 'movie' && state.mode === '3d' ? 'movie' : 'coloring';
+    if (els.btnPbColoring) els.btnPbColoring.classList.toggle('active', state.playbackMode === 'coloring');
+    if (els.btnPbMovie) els.btnPbMovie.classList.toggle('active', state.playbackMode === 'movie');
+    syncPlayButton();
+  }
 
   director =
     global.Scene3DModules && global.Scene3DModules.director
       ? new global.Scene3DModules.director.Scene3DDirector({
           view: directorViewProxy,
           bannerEl: els.directorBanner,
-          onStepRequest: () => {},
+          onStepRequest: handleMovieStep,
           onStateChange: ({ muted }) => {
-            els.btnMute.textContent = muted ? '🔇' : '🔊';
+            els.btnMute.innerHTML = muted ? ICON_MUTE_OFF : ICON_MUTE_ON;
             els.btnMute.classList.toggle('active-blue', !muted);
+            syncPlayButton();
           },
         })
       : null;
@@ -154,6 +224,14 @@
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Gagal memuat ${url}: ${res.status}`);
     return res.json();
+  }
+
+  async function fetchWithStaticFallback(apiUrl, staticUrl) {
+    try {
+      return await fetchJson(apiUrl);
+    } catch (_err) {
+      return await fetchJson(staticUrl);
+    }
   }
 
   function getScenarioRadius(scId) {
@@ -369,10 +447,6 @@
       director.onFrameApplied(frame, getScenarioForDirector(), true);
     }
 
-    els.stepSlider.max = String(Math.max(0, state.timeline.length - 1));
-    els.stepSlider.value = String(state.substepIdx);
-    els.stepBadge.textContent = `${state.substepIdx} / ${state.timeline.length - 1}`;
-
     renderHud(entry, frame);
   }
 
@@ -435,8 +509,8 @@
     const otherAlgo = algo === 'dsatur' ? 'greedy' : 'dsatur';
 
     const [mainTrace, otherTrace] = await Promise.all([
-      fetchJson(`/api/trace/${sc}__${algo}__${pol}`),
-      fetchJson(`/api/trace/${sc}__${otherAlgo}__${pol}`).catch(() => null),
+      fetchWithStaticFallback(`/api/trace/${sc}__${algo}__${pol}`, `./data/traces/${sc}__${algo}__${pol}.json`),
+      fetchWithStaticFallback(`/api/trace/${sc}__${otherAlgo}__${pol}`, `./data/traces/${sc}__${otherAlgo}__${pol}.json`).catch(() => null),
     ]);
 
     state.trace = mainTrace;
@@ -448,28 +522,89 @@
     applySubstep(0);
   }
 
-  function startPlay() {
+  function getColoringEndIdx() {
+    if (state.timeline.length <= 1) return 0;
+    const evacIdx = state.timeline.findIndex((e) => e.evacuate);
+    return evacIdx > 0 ? evacIdx - 1 : state.timeline.length - 1;
+  }
+
+  function startColoring() {
     if (state.playing || state.timeline.length <= 1) return;
+    if (director) director.stopMovie();
+    if (bridge.view3D && typeof bridge.view3D.setTagFocusOnly === 'function') {
+      bridge.view3D.setTagFocusOnly(false);
+    }
     state.playing = true;
-    els.btnPlay.textContent = '⏸ Jeda';
-    if (state.substepIdx >= state.timeline.length - 1) {
+    syncPlayButton();
+
+    const endIdx = getColoringEndIdx();
+    if (state.substepIdx >= endIdx) {
       applySubstep(0);
     }
+
+    const algoLabel = state.selectedAlgo === 'dsatur' ? 'DSATUR' : 'Greedy';
+    const polLabel = state.selectedPolicy === 'local_repair' ? 'Local Repair' : 'Full Recolor';
+    if (director && typeof director.speakCue === 'function') {
+      director.speakCue(
+        `Memulai proses pewarnaan graf menggunakan algoritma ${algoLabel} dengan kebijakan ${polLabel} pada skenario ${state.selectedScenario}.`,
+        {
+          tone: 'calm',
+          badge: `COLORING · ${state.selectedScenario}`,
+          title: `Proses Pewarnaan Graf (${algoLabel})`,
+          subtitle: 'Mewarnai simpul zona satu per satu agar tidak ada konflik sesi.',
+          queue: `Kebijakan: ${polLabel}`
+        }
+      );
+    }
+
     state.timerId = setInterval(() => {
-      if (state.substepIdx >= state.timeline.length - 1) {
+      if (state.substepIdx >= endIdx) {
         stopPlay();
+        const doneEntry = state.timeline[endIdx];
+        const nColors = doneEntry && doneEntry.frame ? doneEntry.frame.n_colors : 0;
+        if (director && typeof director.speakCue === 'function') {
+          director.speakCue(
+            `Proses pewarnaan selesai. Terbentuk ${nColors} sesi evakuasi tanpa konflik.`,
+            {
+              tone: 'safe',
+              badge: `COLORING SELESAI · ${nColors} SESI`,
+              title: `Pewarnaan ${algoLabel} Selesai`,
+              subtitle: `Seluruh zona sudah mendapat sesi (${nColors} warna). Klik Putar Film untuk simulasi evakuasi.`,
+              queue: 'Siap menjalankan film simulasi evakuasi 3D'
+            }
+          );
+        }
         return;
       }
       applySubstep(state.substepIdx + 1);
-    }, 340);
+    }, 360);
   }
 
   function stopPlay() {
     state.playing = false;
-    els.btnPlay.textContent = '▶ Putar';
     if (state.timerId) {
       clearInterval(state.timerId);
       state.timerId = null;
+    }
+    syncPlayButton();
+  }
+
+  function handleMainPlayClick() {
+    if (state.playbackMode === 'movie' && state.mode === '3d') {
+      if (!director) return;
+      if (director._playingMovie) {
+        director.stopMovie();
+        return;
+      }
+      stopPlay();
+      state.activeSessionFilter = null;
+      director.playMovie(2);
+      return;
+    }
+    if (state.playing) {
+      stopPlay();
+    } else {
+      startColoring();
     }
   }
 
@@ -504,9 +639,9 @@
 
   async function init() {
     const [case16Data, osm3dData, osm2dData] = await Promise.all([
-      fetchJson('/api/scenario/case16'),
-      fetchJson('./scene3d/redhill_osm.json').catch(() => fetchJson('/api/osm').catch(() => null)),
-      fetchJson('/api/osm').catch(() => null),
+      fetchWithStaticFallback('/api/scenario/case16', './data/scenario_case16.json'),
+      fetchJson('./scene3d/redhill_osm.json').catch(() => fetchWithStaticFallback('/api/osm', './data/osm_redhill.json').catch(() => null)),
+      fetchWithStaticFallback('/api/osm', './data/osm_redhill.json').catch(() => null),
     ]);
     state.scenarioData = case16Data;
     state.osmData = osm3dData;
@@ -531,16 +666,14 @@
 
     els.btnMode2d.onclick = () => setMode('2d');
     els.btnMode3d.onclick = () => setMode('3d');
-    els.btnPlay.onclick = () => (state.playing ? stopPlay() : startPlay());
+    els.btnPlayMain.onclick = () => handleMainPlayClick();
+    els.btnPbColoring.onclick = () => setPlaybackMode('coloring');
+    els.btnPbMovie.onclick = () => setPlaybackMode('movie');
     els.btnResetColoring.onclick = () => {
       stopPlay();
       if (director) director.stopMovie();
       state.activeSessionFilter = null;
       applySubstep(0);
-    };
-    els.stepSlider.oninput = () => {
-      stopPlay();
-      applySubstep(Number(els.stepSlider.value));
     };
     els.btnResetView.onclick = () => {
       if (state.mode === '2d') {

@@ -1,0 +1,24 @@
+PETUNJUK AKSES VISUALISASI WEB
+Proyek Matematika Diskrit Lanjut - Case 16
+
+1. AKSES ONLINE
+Visualisasi proyek dapat dibuka langsung melalui browser dengan alamat berikut:
+https://dwdun.github.io/matdis-tubes-2026-case16/
+
+Cara mengakses:
+- Buka Google Chrome, Microsoft Edge, atau browser lainnya.
+- Salin dan tempel alamat di atas pada kolom alamat browser.
+- Tekan Enter untuk membuka visualisasi.
+
+2. AKSES SECARA LOKAL
+Jika ingin menjalankan visualisasi dari komputer sendiri:
+- Buka terminal pada folder utama repository.
+- Aktifkan virtual environment jika digunakan.
+- Jalankan perintah:
+  python -m visualizer.app
+- Buka browser dan akses:
+  http://127.0.0.1:8000
+- Untuk menghentikan server, tekan Ctrl + C pada terminal.
+
+Catatan:
+Akses online menggunakan GitHub Pages. Akses lokal menjalankan server dari komputer pengguna.

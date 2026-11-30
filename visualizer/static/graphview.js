@@ -504,7 +504,7 @@
 
     _renderLegend() {
       if (!this._legendEl) return;
-      this._legendEl.innerHTML = `
+      const html = `
         <div class="gv-legend-title">Legenda</div>
         <div class="gv-legend-row">
           <span class="gv-legend-item"><span class="gv-line-sample gv-line-narrow"></span>Jalur sempit</span>
@@ -514,6 +514,7 @@
           <span class="gv-legend-item"><span class="gv-swatch" style="background:#dc2626;color:#fff;transform:rotate(45deg);border-radius:2px"><span style="transform:rotate(-45deg)">!</span></span>Sarang</span>
         </div>
       `;
+      this._legendEl.innerHTML = html;
     }
 
     _showTooltip(e, node, colorNum, isRecolored, isGoal, isHazard) {
