@@ -1,0 +1,94 @@
+# Graf uji 3: Graf acak sedang (20 node, seed=42)
+meta: {case_id: bench_random20, title: "Graf Acak 20 Node (seed 42)", version: "0.1", ref_lat: 1.285, ref_lon: 103.807}
+goal_node: T01
+nodes:
+  - {id: Z01, label: "Zona 01", kind: zone, pos: [3.0, 2.0], basis: asumsi, src: "r-Z01"}
+  - {id: Z02, label: "Zona 02", kind: zone, pos: [6.0, 4.0], basis: asumsi, src: "r-Z02"}
+  - {id: Z03, label: "Zona 03", kind: zone, pos: [-4.0, 3.0], basis: asumsi, src: "r-Z03"}
+  - {id: Z04, label: "Zona 04", kind: zone, pos: [10.0, -2.0], basis: asumsi, src: "r-Z04"}
+  - {id: Z05, label: "Zona 05", kind: zone, pos: [14.0, 5.0], basis: asumsi, src: "r-Z05"}
+  - {id: Z06, label: "Zona 06", kind: zone, pos: [-8.0, -5.0], basis: asumsi, src: "r-Z06"}
+  - {id: Z07, label: "Zona 07", kind: zone, pos: [2.0, 9.0], basis: asumsi, src: "r-Z07"}
+  - {id: Z08, label: "Zona 08", kind: zone, pos: [18.0, 12.0], basis: asumsi, src: "r-Z08"}
+  - {id: Z09, label: "Zona 09", kind: zone, pos: [-12.0, 8.0], basis: asumsi, src: "r-Z09"}
+  - {id: Z10, label: "Zona 10", kind: zone, pos: [8.0, 16.0], basis: asumsi, src: "r-Z10"}
+  - {id: Z11, label: "Zona 11", kind: zone, pos: [-15.0, -10.0], basis: asumsi, src: "r-Z11"}
+  - {id: Z12, label: "Zona 12", kind: zone, pos: [22.0, -6.0], basis: asumsi, src: "r-Z12"}
+  - {id: Z13, label: "Zona 13", kind: zone, pos: [16.0, -14.0], basis: asumsi, src: "r-Z13"}
+  - {id: Z14, label: "Zona 14", kind: zone, pos: [-6.0, 18.0], basis: asumsi, src: "r-Z14"}
+  - {id: Z15, label: "Zona 15", kind: zone, pos: [24.0, 8.0], basis: asumsi, src: "r-Z15"}
+  - {id: Z16, label: "Zona 16", kind: zone, pos: [-20.0, 4.0], basis: asumsi, src: "r-Z16"}
+  - {id: Z17, label: "Zona 17", kind: zone, pos: [4.0, -16.0], basis: asumsi, src: "r-Z17"}
+  - {id: Z18, label: "Zona 18", kind: zone, pos: [26.0, 18.0], basis: asumsi, src: "r-Z18"}
+  - {id: Z19, label: "Zona 19", kind: zone, pos: [-18.0, 16.0], basis: asumsi, src: "r-Z19"}
+  - {id: Z20, label: "Zona 20", kind: zone, pos: [12.0, 24.0], basis: asumsi, src: "r-Z20"}
+  - {id: T01, label: "Tujuan", kind: tujuan, pos: [30.0, 24.0], basis: asumsi, src: "r-T01"}
+edges:
+  - {a: Z01, b: Z02, narrow: ya, width: 2.0, basis: asumsi, src: "r-e01"}
+  - {a: Z01, b: Z03, narrow: ya, width: 2.0, basis: asumsi, src: "r-e02"}
+  - {a: Z01, b: Z07, narrow: ya, width: 2.0, basis: asumsi, src: "r-e03"}
+  - {a: Z02, b: Z04, narrow: ya, width: 2.0, basis: asumsi, src: "r-e04"}
+  - {a: Z02, b: Z05, narrow: ya, width: 2.0, basis: asumsi, src: "r-e05"}
+  - {a: Z02, b: Z07, narrow: ya, width: 2.0, basis: asumsi, src: "r-e06"}
+  - {a: Z03, b: Z06, narrow: ya, width: 2.0, basis: asumsi, src: "r-e07"}
+  - {a: Z03, b: Z09, narrow: ya, width: 2.0, basis: asumsi, src: "r-e08"}
+  - {a: Z04, b: Z05, narrow: ya, width: 2.0, basis: asumsi, src: "r-e09"}
+  - {a: Z04, b: Z13, narrow: ya, width: 2.0, basis: asumsi, src: "r-e10"}
+  - {a: Z05, b: Z08, narrow: ya, width: 2.0, basis: asumsi, src: "r-e11"}
+  - {a: Z05, b: Z15, narrow: ya, width: 2.0, basis: asumsi, src: "r-e12"}
+  - {a: Z06, b: Z11, narrow: ya, width: 2.0, basis: asumsi, src: "r-e13"}
+  - {a: Z06, b: Z17, narrow: ya, width: 2.0, basis: asumsi, src: "r-e14"}
+  - {a: Z07, b: Z10, narrow: ya, width: 2.0, basis: asumsi, src: "r-e15"}
+  - {a: Z07, b: Z14, narrow: ya, width: 2.0, basis: asumsi, src: "r-e16"}
+  - {a: Z08, b: Z10, narrow: ya, width: 2.0, basis: asumsi, src: "r-e17"}
+  - {a: Z08, b: Z15, narrow: ya, width: 2.0, basis: asumsi, src: "r-e18"}
+  - {a: Z09, b: Z14, narrow: ya, width: 2.0, basis: asumsi, src: "r-e19"}
+  - {a: Z09, b: Z16, narrow: ya, width: 2.0, basis: asumsi, src: "r-e20"}
+  - {a: Z10, b: Z14, narrow: ya, width: 2.0, basis: asumsi, src: "r-e21"}
+  - {a: Z10, b: Z20, narrow: ya, width: 2.0, basis: asumsi, src: "r-e22"}
+  - {a: Z11, b: Z16, narrow: ya, width: 2.0, basis: asumsi, src: "r-e23"}
+  - {a: Z12, b: Z13, narrow: ya, width: 2.0, basis: asumsi, src: "r-e24"}
+  - {a: Z12, b: Z15, narrow: ya, width: 2.0, basis: asumsi, src: "r-e25"}
+  - {a: Z13, b: Z17, narrow: ya, width: 2.0, basis: asumsi, src: "r-e26"}
+  - {a: Z14, b: Z19, narrow: ya, width: 2.0, basis: asumsi, src: "r-e27"}
+  - {a: Z15, b: Z18, narrow: ya, width: 2.0, basis: asumsi, src: "r-e28"}
+  - {a: Z16, b: Z19, narrow: ya, width: 2.0, basis: asumsi, src: "r-e29"}
+  - {a: Z18, b: Z20, narrow: ya, width: 2.0, basis: asumsi, src: "r-e30"}
+conflict:
+  - {a: Z01, b: Z02, rule: R1}
+  - {a: Z01, b: Z03, rule: R1}
+  - {a: Z01, b: Z07, rule: R1}
+  - {a: Z02, b: Z04, rule: R1}
+  - {a: Z02, b: Z05, rule: R1}
+  - {a: Z02, b: Z07, rule: R1}
+  - {a: Z03, b: Z06, rule: R1}
+  - {a: Z03, b: Z09, rule: R1}
+  - {a: Z04, b: Z05, rule: R1}
+  - {a: Z04, b: Z13, rule: R1}
+  - {a: Z05, b: Z08, rule: R1}
+  - {a: Z05, b: Z15, rule: R1}
+  - {a: Z06, b: Z11, rule: R1}
+  - {a: Z06, b: Z17, rule: R1}
+  - {a: Z07, b: Z10, rule: R1}
+  - {a: Z07, b: Z14, rule: R1}
+  - {a: Z08, b: Z10, rule: R1}
+  - {a: Z08, b: Z15, rule: R1}
+  - {a: Z09, b: Z14, rule: R1}
+  - {a: Z09, b: Z16, rule: R1}
+  - {a: Z10, b: Z14, rule: R1}
+  - {a: Z10, b: Z20, rule: R1}
+  - {a: Z11, b: Z16, rule: R1}
+  - {a: Z12, b: Z13, rule: R1}
+  - {a: Z12, b: Z15, rule: R1}
+  - {a: Z13, b: Z17, rule: R1}
+  - {a: Z14, b: Z19, rule: R1}
+  - {a: Z15, b: Z18, rule: R1}
+  - {a: Z16, b: Z19, rule: R1}
+  - {a: Z18, b: Z20, rule: R1}
+hazards:
+  - {id: H01, pos: [0.0, 0.0], basis: asumsi, src: "r-H01"}
+events:
+  - {id: EV1, type: hazard_disturbed, target: H01, step: 3, radius: 10.0, rule: R2, basis: asumsi, src: "r-EV1"}
+scenarios:
+  - {id: S0, events: []}
+  - {id: S1, events: [EV1], radius: 10.0}

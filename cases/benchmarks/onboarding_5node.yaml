@@ -1,0 +1,29 @@
+# Graf uji 2: Graf kecil contoh PDF onboarding (segitiga + 2 node, minimal 3 warna)
+meta: {case_id: bench_onboarding, title: "Graf Contoh Onboarding (5 Node)", version: "0.1", ref_lat: 1.285, ref_lon: 103.807}
+goal_node: T01
+nodes:
+  - {id: Z01, label: "Sudut segitiga 1", kind: zone, pos: [2.0, 0.0], basis: asumsi, src: "o-Z01"}
+  - {id: Z02, label: "Sudut segitiga 2", kind: zone, pos: [0.0, 2.0], basis: asumsi, src: "o-Z02"}
+  - {id: Z03, label: "Sudut segitiga 3", kind: zone, pos: [2.0, 2.0], basis: asumsi, src: "o-Z03"}
+  - {id: Z04, label: "Cabang timur", kind: zone, pos: [8.0, 2.0], basis: asumsi, src: "o-Z04"}
+  - {id: Z05, label: "Ujung timur", kind: zone, pos: [12.0, 2.0], basis: asumsi, src: "o-Z05"}
+  - {id: T01, label: "Tujuan", kind: tujuan, pos: [16.0, 2.0], basis: asumsi, src: "o-T01"}
+edges:
+  - {a: Z01, b: Z02, narrow: ya, width: 2.0, basis: asumsi, src: "o-e1"}
+  - {a: Z02, b: Z03, narrow: ya, width: 2.0, basis: asumsi, src: "o-e2"}
+  - {a: Z01, b: Z03, narrow: ya, width: 2.0, basis: asumsi, src: "o-e3"}
+  - {a: Z03, b: Z04, narrow: ya, width: 2.0, basis: asumsi, src: "o-e4"}
+  - {a: Z04, b: Z05, narrow: ya, width: 2.0, basis: asumsi, src: "o-e5"}
+conflict:
+  - {a: Z01, b: Z02, rule: R1}
+  - {a: Z02, b: Z03, rule: R1}
+  - {a: Z01, b: Z03, rule: R1}
+  - {a: Z03, b: Z04, rule: R1}
+  - {a: Z04, b: Z05, rule: R1}
+hazards:
+  - {id: H01, pos: [0.0, 0.0], basis: asumsi, src: "o-H01"}
+events:
+  - {id: EV1, type: hazard_disturbed, target: H01, step: 3, radius: 3.5, rule: R2, basis: asumsi, src: "o-EV1"}
+scenarios:
+  - {id: S0, events: []}
+  - {id: S1, events: [EV1], radius: 3.5}

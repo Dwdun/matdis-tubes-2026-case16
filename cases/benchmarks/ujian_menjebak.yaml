@@ -1,0 +1,34 @@
+# Graf uji 1: Ujian menjebak (Graf Bipartit K_{3,3} - M / 6 simpul)
+# Bipartit {Z01, Z03, Z05} vs {Z02, Z04, Z06}: bilangan kromatik = 2.
+# Greedy (urut ID Z01..Z06) memakai 3 warna, sedangkan DSATUR memakai 2 warna.
+meta: {case_id: bench_trap, title: "Ujian Menjebak (Greedy 3 vs DSATUR 2)", version: "0.1", ref_lat: 1.285, ref_lon: 103.807}
+goal_node: T01
+nodes:
+  - {id: Z01, label: "Sisi A1", kind: zone, pos: [2.0, 0.0], basis: asumsi, src: "b-Z01"}
+  - {id: Z02, label: "Sisi B1", kind: zone, pos: [10.0, 0.0], basis: asumsi, src: "b-Z02"}
+  - {id: Z03, label: "Sisi A2", kind: zone, pos: [2.0, 5.0], basis: asumsi, src: "b-Z03"}
+  - {id: Z04, label: "Sisi B2", kind: zone, pos: [10.0, 5.0], basis: asumsi, src: "b-Z04"}
+  - {id: Z05, label: "Sisi A3", kind: zone, pos: [12.0, 10.0], basis: asumsi, src: "b-Z05"}
+  - {id: Z06, label: "Sisi B3", kind: zone, pos: [14.0, 12.0], basis: asumsi, src: "b-Z06"}
+  - {id: T01, label: "Tujuan", kind: tujuan, pos: [20.0, 10.0], basis: asumsi, src: "b-T01"}
+edges:
+  - {a: Z01, b: Z04, narrow: ya, width: 2.0, basis: asumsi, src: "b-e1"}
+  - {a: Z01, b: Z06, narrow: ya, width: 2.0, basis: asumsi, src: "b-e2"}
+  - {a: Z03, b: Z02, narrow: ya, width: 2.0, basis: asumsi, src: "b-e3"}
+  - {a: Z03, b: Z06, narrow: ya, width: 2.0, basis: asumsi, src: "b-e4"}
+  - {a: Z05, b: Z02, narrow: ya, width: 2.0, basis: asumsi, src: "b-e5"}
+  - {a: Z05, b: Z04, narrow: ya, width: 2.0, basis: asumsi, src: "b-e6"}
+conflict:
+  - {a: Z01, b: Z04, rule: R1}
+  - {a: Z01, b: Z06, rule: R1}
+  - {a: Z03, b: Z02, rule: R1}
+  - {a: Z03, b: Z06, rule: R1}
+  - {a: Z05, b: Z02, rule: R1}
+  - {a: Z05, b: Z04, rule: R1}
+hazards:
+  - {id: H01, pos: [0.0, 0.0], basis: asumsi, src: "b-H01"}
+events:
+  - {id: EV1, type: hazard_disturbed, target: H01, step: 3, radius: 6.0, rule: R2, basis: asumsi, src: "b-EV1"}
+scenarios:
+  - {id: S0, events: []}
+  - {id: S1, events: [EV1], radius: 6.0}

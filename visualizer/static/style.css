@@ -1,0 +1,474 @@
+/* visualizer/static/style.css
+ * Desain minimalis ala Figma: kanvas penuh bergrid, kartu kiri atas transparan,
+ * dan toolbox mengambang terpadu di tengah bawah.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-canvas: #ffffff;
+  --glass-bg: rgba(36, 28, 24, 0.9);
+  --glass-border: rgba(255, 245, 235, 0.14);
+  --text-primary: #faf7f4;
+  --text-secondary: #bfb5ac;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.18);
+  --shadow-float: 0 14px 36px rgba(24, 18, 14, 0.22), 0 2px 6px rgba(24, 18, 14, 0.12);
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, #f0f1f4 1px, transparent 1px),
+    linear-gradient(to bottom, #f0f1f4 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-workspace {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Stage full-bleed tanpa container pembungkus */
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s;
+}
+
+.stage-layer.is-hidden {
+  opacity: 0;
+  transform: scale(0.985);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.stage-layer.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.full-mount {
+  width: 100%;
+  height: 100%;
+}
+
+/* Judul mengambang tengah atas dengan hierarki tipografi */
+.top-title-pill {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 38;
+  text-align: center;
+  padding: 9px 20px;
+  border-radius: 16px;
+  pointer-events: none;
+  max-width: calc(100vw - 640px);
+}
+
+.title-eyebrow {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0284c7;
+  margin-bottom: 2px;
+}
+
+.title-main {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.title-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Kartu info kiri atas (transparan frosted glass, selaras dengan 3D) */
+.hud-top-left {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 286px;
+  max-width: calc(100vw - 36px);
+  pointer-events: none;
+}
+
+.glass-card {
+  pointer-events: auto;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-float);
+}
+
+.hud-heading-lg {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin: 0 0 10px 0;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255, 245, 235, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hud-heading {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0 0 8px 0;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 245, 235, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hud-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  padding: 3px 0;
+}
+
+.hud-key {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.hud-val {
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.hud-val-text {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+
+/* Jadwal sesi interaktif di kartu kiri atas */
+.session-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 235, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: var(--font-mono);
+}
+
+.session-pill:hover,
+.session-pill.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.session-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.step-narration {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 245, 235, 0.14);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #e7dfd8;
+}
+
+/* Toolbox mengambang di tengah bawah (ala Figma + 3D) */
+.floating-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  pointer-events: auto;
+}
+
+.dock-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-float);
+}
+
+.dock-row.compact {
+  padding: 5px 10px;
+  border-radius: 14px;
+}
+
+.dock-select {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 245, 235, 0.18);
+  border-radius: 11px;
+  padding: 6px 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.dock-select option {
+  background: #241c18;
+  color: #faf7f4;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 245, 235, 0.16);
+  margin: 0 2px;
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 245, 235, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3ede7;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.dock-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 245, 235, 0.3);
+  transform: translateY(-1px);
+}
+
+.dock-btn.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+.dock-btn.active-blue {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+.dock-btn.primary {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #1f1713;
+  font-weight: 700;
+}
+
+.dock-btn.primary:hover {
+  background: #fbbf24;
+}
+
+.dock-slider {
+  width: 170px;
+  accent-color: #f59e0b;
+  cursor: pointer;
+}
+
+.dock-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #e7dfd8;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+/* Segmented 2D / 3D toggle */
+.mode-pill {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 245, 235, 0.12);
+}
+
+.mode-pill button {
+  border: none;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: 9px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.mode-pill button.active {
+  background: #faf7f4;
+  color: #241c18;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Sembunyikan overlay duplikat dari demo3d/scene3d jika muncul di dalam stage-3d agar kontrol terpadu di dock */
+#scene3d-container .scene3d-legend,
+#scene3d-container .scene3d-hud {
+  display: none;
+}
+
+/* Banner narasi 3D (top-center) & menu POV mengambang */
+.director-banner {
+  position: fixed;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 320px;
+  max-width: 520px;
+  padding: 10px 16px;
+  pointer-events: none;
+  font-size: 12px;
+  transition: opacity 0.35s ease;
+}
+
+.director-banner.is-visible {
+  display: flex;
+}
+
+.pov-popover {
+  position: fixed;
+  bottom: 112px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 230px;
+  padding: 8px;
+}
+
+.pov-popover.is-open {
+  display: flex;
+}
+
+.pov-item {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border-radius: 9px;
+  padding: 7px 10px;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pov-item:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.pov-item.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: #fde68a;
+}
+
+.dock-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 720px) {
+  .hud-top-left {
+    width: calc(100vw - 24px);
+    top: 12px;
+    left: 12px;
+  }
+  .dock-slider {
+    width: 110px;
+  }
+}
