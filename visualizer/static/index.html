@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Case 16 — Pewarnaan Graf Redhill Market</title>
-  <link rel="stylesheet" href="./graphview.css?v=20261129a" />
-  <link rel="stylesheet" href="./style.css?v=20261129a" />
+  <link rel="stylesheet" href="./graphview.css?v=20261130c" />
+  <link rel="stylesheet" href="./style.css?v=20261130c" />
 </head>
 <body>
   <div class="app-workspace">
@@ -68,16 +68,29 @@
       </div>
     </aside>
 
-    <!-- Toolbox Mengambang Terpadu di Tengah Bawah (ala Figma & 3D) -->
+    <!-- Toolbox Mengambang Terpadu di Tengah Bawah -->
     <nav class="floating-dock" aria-label="Toolbox Visualisasi">
-      <div class="dock-row compact">
-        <button id="btn-play" class="dock-btn primary" type="button" title="Putar / Jeda step-by-step">▶ Putar</button>
-        <button id="btn-reset-coloring" class="dock-btn" type="button" title="Ulangi tahapan pewarnaan dari awal">↺</button>
-        <input id="step-slider" class="dock-slider" type="range" min="0" max="0" value="0" aria-label="Langkah pewarnaan dan evakuasi" />
-        <span id="step-badge" class="dock-badge">0 / 0</span>
-      </div>
-
       <div class="dock-row">
+        <button id="btn-play-main" class="dock-btn dock-icon primary" type="button" aria-label="Putar Simulasi" data-tip="Putar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+        </button>
+
+        <div id="playback-mode-pill" class="mode-pill is-hidden-2d" role="tablist" aria-label="Mode Putar: Coloring atau Movie">
+          <button id="btn-pb-coloring" class="active" type="button">Coloring</button>
+          <button id="btn-pb-movie" type="button">Movie</button>
+        </div>
+
+        <button id="btn-reset-coloring" class="dock-btn dock-icon" type="button" aria-label="Ulangi Pewarnaan dari Awal" data-tip="Ulangi pewarnaan dari awal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+
+        <div class="dock-divider"></div>
+
         <select id="sel-algo-policy" class="dock-select" aria-label="Pilih Algoritma dan Kebijakan">
           <option value="dsatur__local_repair">DSATUR · Local Repair</option>
           <option value="dsatur__full_recolor">DSATUR · Full Recolor</option>
@@ -87,10 +100,33 @@
 
         <div class="dock-divider"></div>
 
-        <!-- Tombol Skenario ala 3D -->
-        <button class="dock-btn sc-btn" data-sc="S0" type="button" title="S0: Sarang Tenang">S0</button>
-        <button class="dock-btn sc-btn active" data-sc="S1" type="button" title="S1: Sarang Terganggu (R=42m)">S1</button>
-        <button class="dock-btn sc-btn" data-sc="S2" type="button" title="S2: Radius Diperbesar (R=46m)">S2</button>
+        <!-- Tombol Skenario dengan simbol 3D + tooltip -->
+        <button class="dock-btn dock-icon sc-btn" data-sc="S0" type="button" aria-label="S0: Kondisi Normal (Sarang Tenang)" data-tip="S0 · Kondisi Normal (Sarang Tenang)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </button>
+        <button class="dock-btn dock-icon sc-btn active" data-sc="S1" type="button" aria-label="S1: Tawon Terganggu (Radius 42 m)" data-tip="S1 · Tawon Terganggu (Radius 42 m)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="14" rx="3.5" ry="5.5"/>
+            <circle cx="12" cy="6.5" r="2"/>
+            <path d="M9 13h6M9.3 16h5.4"/>
+            <path d="M9.5 10C6 7.5 3.5 9 4.5 11.5c1 2 4.5 1 5 .5"/>
+            <path d="M14.5 10c3.5-2.5 6-1 5 1.5-1 2-4.5 1-5 .5"/>
+            <path d="M10.5 4.8L9 3M13.5 4.8L15 3"/>
+          </svg>
+        </button>
+        <button class="dock-btn dock-icon sc-btn" data-sc="S2" type="button" aria-label="S2: Serangan Luas (Radius 46 m)" data-tip="S2 · Serangan Luas (Radius 46 m)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="14" rx="3" ry="4.8"/>
+            <circle cx="12" cy="7.2" r="1.8"/>
+            <path d="M9.4 13.5h5.2M9.8 16h4.4"/>
+            <path d="M9.5 10.5C6.5 8.5 5 10 6 12c.8 1.5 3.5.8 3.8.3"/>
+            <path d="M14.5 10.5c3-2 4.5-.5 3.5 1.5-.8 1.5-3.5.8-3.8.3"/>
+            <path d="M3.5 7.5a10 10 0 0 0 0 9M20.5 7.5a10 10 0 0 1 0 9"/>
+          </svg>
+        </button>
 
         <div class="dock-divider"></div>
 
@@ -100,14 +136,27 @@
           <button id="btn-mode-3d" type="button">3D</button>
         </div>
 
-        <button id="btn-pov" class="dock-btn" type="button" title="POV First-Person Warga (Mode 3D)" disabled>POV</button>
-        <button id="btn-mute" class="dock-btn" type="button" title="Suara & Narasi (Mode 3D)" disabled>🔊</button>
-        <button id="btn-reset-view" class="dock-btn" type="button" title="Reset posisi kamera / kanvas">⌖</button>
+        <div class="pov-wrap">
+          <button id="btn-pov" class="dock-btn" type="button" data-tip="POV First-Person Warga (Mode 3D)" disabled>POV</button>
+          <div id="pov-popover" class="pov-popover glass-card"></div>
+        </div>
+        <button id="btn-mute" class="dock-btn dock-icon" type="button" aria-label="Suara dan Narasi" data-tip="Suara & Narasi" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+        <button id="btn-reset-view" class="dock-btn dock-icon" type="button" aria-label="Reset Posisi Kamera" data-tip="Reset posisi kamera / kanvas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="7"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+          </svg>
+        </button>
       </div>
     </nav>
 
     <div id="director-banner" class="director-banner glass-card" aria-live="polite"></div>
-    <div id="pov-popover" class="pov-popover glass-card"></div>
   </div>
 
   <!-- Vendor & modul 3D -->
@@ -118,12 +167,12 @@
   <script src="./scene3d/actors.js"></script>
   <script src="./scene3d/interaction.js"></script>
   <script src="./scene3d/simulation.js"></script>
-  <script src="./scene3d/director.js"></script>
-  <script src="./scene3d.js"></script>
-  <script src="./scene3d/bridge.js"></script>
+  <script src="./scene3d/director.js?v=20261130a"></script>
+  <script src="./scene3d.js?v=20261130a"></script>
+  <script src="./scene3d/bridge.js?v=20261130a"></script>
 
   <!-- Komponen 2D & pengendali utama -->
-  <script src="./graphview.js?v=20261129b"></script>
-  <script src="./app.js?v=20261129b"></script>
+  <script src="./graphview.js?v=20261130a"></script>
+  <script src="./app.js?v=20261130e"></script>
 </body>
 </html>
