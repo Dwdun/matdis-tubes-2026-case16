@@ -296,6 +296,17 @@
       });
     }
 
+    /**
+     * Mengucapkan narasi singkat (mis. tahap pewarnaan/coloring) beserta banner opsional.
+     */
+    async speakCue(text, bannerOpts = null) {
+      this._seqToken = (this._seqToken || 0) + 1;
+      const myToken = this._seqToken;
+      if (global.speechSynthesis) global.speechSynthesis.cancel();
+      if (bannerOpts) this._renderBanner(bannerOpts);
+      await this._speakAsync(text, myToken);
+    }
+
     _clearWaveTimers() {
       for (const t of this._waveTimers) clearTimeout(t);
       this._waveTimers = [];

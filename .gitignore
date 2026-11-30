@@ -9,6 +9,7 @@ venv/
 # Output & referensi (PDF paper berhak cipta, jangan di-push)
 output/*
 !output/.gitkeep
+visualizer/static/data/
 ref/*
 !ref/.gitkeep
 *.pdf
