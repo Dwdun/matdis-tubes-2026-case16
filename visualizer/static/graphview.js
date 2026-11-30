@@ -504,19 +504,8 @@
 
     _renderLegend() {
       if (!this._legendEl) return;
-      const colors = (this._frame && this._frame.colors) || {};
-      const used = Array.from(new Set(Object.values(colors).filter((v) => v != null))).sort((a, b) => a - b);
-
-      let html = '<div class="gv-legend-title">Legenda</div>';
-      if (used.length > 0) {
-        html += '<div class="gv-legend-row">';
-        for (const num of used) {
-          const pal = colorForSession(num);
-          html += `<span class="gv-legend-item"><span class="gv-swatch" style="background:${pal.bg};color:${pal.fg}">${num}</span>Sesi ${num}</span>`;
-        }
-        html += '</div>';
-      }
-      html += `
+      const html = `
+        <div class="gv-legend-title">Legenda</div>
         <div class="gv-legend-row">
           <span class="gv-legend-item"><span class="gv-line-sample gv-line-narrow"></span>Jalur sempit</span>
           <span class="gv-legend-item"><span class="gv-line-sample gv-line-wide"></span>Jalur lebar</span>
