@@ -118,7 +118,6 @@
       els.stage3d.classList.toggle('is-visible', is3d);
       els.stage3d.classList.toggle('is-hidden', !is3d);
       els.btnPov.disabled = !is3d;
-      els.btnMute.disabled = !is3d;
       if (els.playbackModePill) {
         els.playbackModePill.classList.toggle('is-hidden-2d', !is3d);
       }
